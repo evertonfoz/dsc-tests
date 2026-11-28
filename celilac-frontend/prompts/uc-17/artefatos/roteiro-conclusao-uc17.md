@@ -16,7 +16,7 @@
 | 7 | Documento de apoio (parte 5.1) e prompt (parte 5.2) | Feito e validado; commits `c6a5519` e `4a7bac4` |
 | 8 | Resumo, este roteiro e mapa de fontes (parte 5.3) | Feito e validado; commit `98ce7bf` |
 | 9 | Enviar a branch `docs/uc17-materiais` e abrir o PR, citando a #171 sem fechá-la | Feito (PR #176) <!-- links:ignore --> |
-| 10 | Revisar e integrar o PR #176 | Aberto para revisão; merge pendente (estudante) |
+| 10 | Integrar o PR #176, dos materiais | Feito (`4c72b6a`, com autorização de `evertonfoz`); sem revisão formal no GitHub |
 | 11 | Corrigir na issue #171 a frase sobre a especificação não publicada | Pendente (estudante) |
 | 12 | Aprovar ou ajustar a descrição prévia (`prompts/uc-17/artefatos/02-descricao-previa-uc17.md`) | Pendente (estudante) |
 | 13 | Decidir o gate da fase B em `docs/uc/uc17/state.yaml` | Pendente (estudante) |
