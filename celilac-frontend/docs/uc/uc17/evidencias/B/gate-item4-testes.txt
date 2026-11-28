@@ -1,0 +1,31 @@
+**O que foi executado:** `out=$(pnpm exec vitest run --reporter=verbose) || exit 1; printf "%s\n" "$out"; echo "--- nomes citados em cada relatório comparados com os executados"; re="should [A-Za-z0-9 ._/-]+\(CA[0-9]+\)"; for r in A B; do diff <(grep -ohE "$re" docs/uc/uc17/relatorios/$r.md | sort -u) <(printf "%s\n" "$out" | grep -oE "$re" | sort -u) && echo "$r.md: mesmos nomes" || exit 1; done; echo "nomes executados: $(printf "%s\n" "$out" | grep -oE "$re" | sort -u | wc -l | tr -d " ")"`<br>
+**Data e hora UTC:** 2026-11-28T20:10:07Z<br>
+**Commit de base:** 39036b289403168e44fef6e837349947e796a486<br>
+**Diretório/ambiente:** `celilac-frontend/`<br>
+**Código de saída:** 0<br>
+
+```text
+Not implemented: HTMLFormElement's requestSubmit() method
+
+ RUN  v5.1.2 <caminho-local>/celilac-frontend
+
+ ✓ src/api/apiClient.test.ts > Endereço base da API (base do projeto) > should expose the API base URL from VITE_API_BASE_URL (CA05) 3ms
+ ✓ src/indexHtml.test.ts > Documento HTML da aplicação (base do projeto) > should declare the page language as Brazilian Portuguese (CA08) 2ms
+ ✓ src/indexHtml.test.ts > Documento HTML da aplicação (base do projeto) > should use CeliLac as the page title (CA08) 0ms
+ ✓ src/routes/AppRoutes.test.tsx > Telas iniciais (F01) > should redirect the root path to the login page (CA01) 45ms
+ ✓ src/routes/AppRoutes.test.tsx > Telas iniciais (F01) > should show the dashboard page at /dashboard (CA03) 4ms
+ ✓ src/routes/AppRoutes.test.tsx > Telas iniciais (F01) > should show the access denied page at /unauthorized (CA04) 3ms
+ ✓ src/pages/LoginPage.test.tsx > Formulário de login (F02) > should show the e-mail and password fields and the submit button (CA02) 45ms
+ ✓ src/pages/LoginPage.test.tsx > Formulário de login (F02) > should not send any request when the login form is submitted (CA07) 99ms
+
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+   Start at  17:10:07
+   Duration  1.18s (environment 59%, setup 30%, tests 6%, import 3%, transform 2%)
+--- nomes citados em cada relatório comparados com os executados
+A.md: mesmos nomes
+B.md: mesmos nomes
+nomes executados: 8
+```
+
+**Leitura do resultado:** Os testes citados nos relatórios das fases A e B são os mesmos que existem e passam. A conferência é de nomes e de resultado: não mostra que os testes cubram todo o comportamento.

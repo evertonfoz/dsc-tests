@@ -112,6 +112,11 @@ Revisão feita antes do merge por quem escreveu o código: **não é independent
 - *Executado nesta fase:* com autorização de `evertonfoz`, as issues #172 e #173 foram fechadas, com o PR e as evidências no comentário, e movidas para `Done`. A issue #171 continua aberta.
 - A fase B **continua aberta**: o gate não foi validado e o item de CI não pode ser aprovado (ADR-003).
 
+### 2.10. Gate e pendências decididas
+- Em 2026-11-28, `evertonfoz` aprovou um a um os itens 1, 2 e 4 do gate (seção 4) e manteve o item de CI como pendente. As conferências dos itens 2 e 4 foram executadas de novo antes de serem registradas.
+- *Executado nesta fase:* com autorização de `evertonfoz`, a frase da issue #171 sobre a especificação foi corrigida, e as branches do UC17, já integradas, foram apagadas, inclusive a `feature/uc17-telas-iniciais`.
+- `evertonfoz` decidiu **manter a issue #171 aberta**.
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -162,19 +167,21 @@ Revisão feita antes do merge por quem escreveu o código: **não é independent
 | 45 | Divergência do estado logo depois do merge | Executado nesta fase | `docs/uc/uc17/evidencias/B/integracao-estado-antes.txt` |
 | 46 | Merge do PR #174 e ausência de revisão formal no GitHub | Executado nesta fase | `docs/uc/uc17/evidencias/B/integracao.txt` |
 | 47 | Issues #172 e #173 fechadas, Project e estado conferidos | Executado nesta fase | `docs/uc/uc17/evidencias/B/integracao-fechamento.txt` |
+| 48 | Gate, item 2: RED e GREEN em commits separados | Executado nesta fase | `docs/uc/uc17/evidencias/B/gate-item2-commits.txt` |
+| 49 | Gate, item 4: testes citados e testes executados | Executado nesta fase | `docs/uc/uc17/evidencias/B/gate-item4-testes.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
 |---|---|---|---|
-| Todas as fatias integradas, com PR, revisor e evidências | `check-state.sh --remote` | pendente de validação; PR #174 integrado, F01 e F02 `integrada` com revisor em modo solo (seção 2.9) | — |
-| Cada fatia com teste RED e GREEN em commits separados | histórico e evidências | pendente de validação; CA07 não tem RED (seção 2.3); CA05, da base, também não tem RED válido (seção 2.4) | — |
-| CI verde na branch principal | resultado do CI | não poderá ser aprovado (ADR-003) | — |
-| Tabela fatia → teste confere com o código | este relatório | pendente | — |
+| Todas as fatias integradas, com PR, revisor e evidências | `check-state.sh --remote` | aprovado, com ressalva: PR #174, revisor em modo solo, sem revisão independente (seção 2.9) | `evertonfoz`, 2026-11-28 |
+| Cada fatia com teste RED e GREEN em commits separados | histórico e evidências | aprovado, com ressalva: CA07 não tem RED (seção 2.3). O CA05, da base, também não tem RED válido (seção 2.4) | `evertonfoz`, 2026-11-28 |
+| CI verde na branch principal | resultado do CI | **pendente**: não há CI do frontend (ADR-003) | — (mantido pendente por `evertonfoz`, 2026-11-28) |
+| Tabela fatia → teste confere com o código | este relatório | aprovado: nomes e resultados conferidos; não mede o alcance dos testes | `evertonfoz`, 2026-11-28 |
 
 ## 5. Decisões e hipóteses
 - Sem decisões novas.
 
 ## 6. Pendências e riscos
-- O gate de saída da fase B aguarda decisão de `evertonfoz`; a CI do frontend depende do apoio C.
+- O item de CI do gate segue pendente e a fase B continua em andamento; a CI do frontend depende do apoio C.
 - P1 e P3 foram observadas no navegador e continuam em aberto; P2 não foi exercitada.
 - Os testes automatizados rodam em navegador simulado; a conferência no Chrome é um passo à parte, fora do `scripts/verify.sh`.

@@ -1,6 +1,6 @@
 # Resumo da execução do UC17 — Autenticar usuário (base da interface)
 
-> Escrito para o estudante. Só fatos desta execução (2026-11-28). **Situação:** a base da interface e os materiais desta pasta estão **integrados na `main`** (PRs #174 a #176). O caso de uso **continua aberto**: não há login e o gate da fase B está pendente.
+> Escrito para o estudante. Só fatos desta execução (2026-11-28). **Situação:** a base da interface e os materiais desta pasta estão **integrados na `main`** (PRs #174 a #176). O caso de uso **continua aberto**: não há login, e o item de CI do gate da fase B está pendente.
 > Siglas: UC (caso de uso), PR (*Pull Request*, proposta de mudança no GitHub), API (*Application Programming Interface*, a interface pela qual outros programas usam o sistema), ADR (*Architecture Decision Record*, registro de decisão arquitetural), CA (critério de aceite), RF (requisito funcional), TDD (*Test-Driven Development*, desenvolvimento guiado por testes), CI (*Continuous Integration*, integração contínua), PDF (*Portable Document Format*, formato de documento).
 
 ## 1. Ponto de partida
@@ -23,6 +23,11 @@ O prompt [`uc-autenticar.md`](./uc-autenticar.md) **não existia** durante a exe
 | PR #174 | revisar e corrigir os achados antes do merge |
 | Integração | merge dos PRs #174 e #175 e fechamento de #172 e #173 |
 | Materiais | partes 5.1 (documento de apoio), 5.2 (prompt) e 5.3 (resumo, roteiro e mapa de fontes) validadas em 2026-11-28 |
+| Descrição prévia | aprovada, depois da implementação |
+| Gate da fase B | itens 1, 2 e 4 aprovados; item de CI mantido pendente |
+| Arquétipo `autenticar` | manter como esboço, com três pontos na matriz do frontend |
+| Branches do UC17 | apagar as já integradas |
+| Issue #171 | manter aberta |
 
 ## 3. O que foi feito
 
@@ -63,6 +68,7 @@ Nesta pasta: o [documento de apoio sobre testes e TDD](./uc-autenticar-testes-e-
 | PR #175 | integrado em `c808390` |
 | Commits principais | planejamento `0d960b2`; base `fa92d75`; F01 `24ce794`, `f4d4e6e`, `f220388`; F02 `f302821`, `dc4effd`, `f4cb4bc`; CA05 `f7ea182`, `3b6e3b5`; CA08 `5c49149`, `87ed4a5`; correção da revisão `a0f2059` |
 | PR #176 (materiais) | integrado em `4c72b6a` |
+| PR #177 (registro do merge) | integrado em `39036b2` |
 | Commits dos materiais | `c6a5519` (apoio), `4a7bac4` (prompt), `98ce7bf` (resumo, roteiro e mapa), `8e61d18` (validação da parte 5.3) e `5368599` (registro do PR) |
 
 ## 5. Resultados verificados
@@ -70,7 +76,7 @@ Nesta pasta: o [documento de apoio sobre testes e TDD](./uc-autenticar-testes-e-
 - **Verificação local:** `scripts/verify.sh --remote` passou nos sete passos (instalação travada, análise estática, testes, build, testes dos validadores, links e estado).
 - **Estado:** válido localmente e contra o GitHub, com dois avisos de revisor igual ao responsável.
 - **Navegador:** quatro endereços conferidos em um Google Chrome sem janela ([saída](../../docs/uc/uc17/evidencias/B/conf-navegador.txt)).
-- **GitHub:** a verificação de segredos (GitGuardian) passou nos PRs #174 a #176. Nenhum build ou teste do frontend rodou lá (ADR-003).
+- **GitHub:** a verificação de segredos (GitGuardian) passou nos PRs #174 a #177. Nenhum build ou teste do frontend rodou lá (ADR-003).
 - **Depois do merge dos materiais:** `scripts/verify.sh --remote` passou nos sete passos na `main` em `4c72b6a`.
 - **Cobertura:** a [tabela](../../docs/uc/uc17/relatorios/A.md) liga cada item a um teste, a um comando, a uma ADR ou a uma pergunta aberta.
 
@@ -86,6 +92,7 @@ Nesta pasta: o [documento de apoio sobre testes e TDD](./uc-autenticar-testes-e-
 | Afirmação de que o PR não teria verificação automática | o GitGuardian rodou | registros e descrição do PR corrigidos |
 | Programa do navegador quebrava sem explicação quando o Chrome não era encontrado | revisão de apoio | corrigido, sem teste automatizado |
 | Registro chamando de propostas as ADRs já aceitas | revisão de apoio | corrigido |
+| Lista de branches a decidir sem duas branches locais | busca depois da exclusão | informadas e apagadas com nova autorização |
 | Caminho da pasta temporária da máquina, com nome de usuário, em duas evidências | varredura antes do envio | removido e o commit refeito **antes** de qualquer envio |
 
 ### 6.2. Diferenças em relação ao material
@@ -95,7 +102,7 @@ Uso do `pnpm` e não do `npm`; pacote `react-router` no lugar de `react-router-d
 - A base do projeto veio **depois** do planejamento, embora o playbook da fase A peça a fundação pronta (ADR-003).
 - Um só PR para as duas fatias, aberto depois delas; o playbook da fase B pede um PR por fatia, aberto como rascunho depois do RED.
 - Sem CI no frontend.
-- A descrição prévia foi redigida pelo assistente.
+- A descrição prévia foi redigida pelo assistente e aprovada só depois da implementação.
 
 ### 6.4. Outros tropeços
 - No gate da fase A, a conferência de links acusava um script que ainda não existia. O gate foi validado com essa ressalva, resolvida na etapa 4.
@@ -104,7 +111,7 @@ Uso do `pnpm` e não do `npm`; pacote `react-router` no lugar de `react-router-d
 - A instalação usou o `pnpm` 12.23.0; a verificação local usa o do sistema, 12.8.1.
 
 ## 7. O que afetou o seu ambiente e o GitHub
-- **GitHub, com autorização:** rótulos, três issues, o Project #7, envio de branches, PRs #174 e #175, os dois merges, o acréscimo do CA08 na issue #171, o fechamento de #172 e #173, o envio da branch dos materiais, a abertura do PR #176 e o seu merge.
+- **GitHub, com autorização:** rótulos, três issues, o Project #7, envio de branches, PRs #174 e #175, os dois merges, o acréscimo do CA08 na issue #171, o fechamento de #172 e #173, o envio da branch dos materiais, a abertura do PR #176 e o seu merge, o PR #177 e o seu merge, a correção de uma frase na issue #171 e a exclusão das branches integradas.
 - **Máquina:** dependências instaladas na pasta do projeto, um `.env` local fora do Git, servidor de desenvolvimento e Chrome sem janela usados nas conferências.
 - **Não alterados:** o código do backend, bancos de dados e os contêineres que ocupavam portas.
 
@@ -120,12 +127,12 @@ Uso do `pnpm` e não do `npm`; pacote `react-router` no lugar de `react-router-d
 ## 9. O que foi diferente do esboço do arquétipo `autenticar`
 O [esboço](../../method/playbooks/matriz-arquetipos.md) prevê credenciais válidas e inválidas, usuário inexistente, limite de tentativas e *token*. **Nada disso foi exercitado.**
 
-**Proposta, sem alteração no método:**
+**Aprovado em 2026-11-28 e registrado na matriz do frontend** (a do backend não mudou):
 1. Manter o arquétipo como **esboço**. Não há base para promovê-lo.
 2. Registrar que, sem login na API, a primeira entrega pode ser a **base da interface**, com a autenticação adiada em uma ADR.
 3. Registrar três observações para quando o login for feito:
    - critério do tipo "não envia nada" tende a gerar teste de caracterização;
-   - o formulário recarrega a página no envio; dar `name` aos campos sem tratar o envio levaria a senha para o endereço (P3);
+   - o formulário recarrega a página no envio; dar `name` aos campos sem tratar o envio levaria a senha para o endereço (dedução, não reproduzida; ver P3);
    - variáveis expostas ao navegador não servem para segredos.
 
 ## 10. Onde está tudo
@@ -133,17 +140,14 @@ O [esboço](../../method/playbooks/matriz-arquetipos.md) prevê credenciais vál
 | O quê | Onde |
 |---|---|
 | Código, método e registros da entrega | repositório `evertonfoz/dsc-tests`, `main`, pasta `celilac-frontend/` |
-| Branches mantidas no GitHub | `feature/uc17-telas-iniciais`, `docs/uc17-fase-b-integracao` e `docs/uc17-materiais` <!-- links:ignore --> |
+| Branches do UC17 | apagadas em 2026-11-28, depois de integradas; os commits estão na `main` |
 | Materiais desta pasta (apoio, prompt, resumo, roteiro) | `main`, pasta `celilac-frontend/prompts/uc-17/` <!-- links:ignore --> |
 | `.env` | somente na sua máquina |
 | Material em PDF | fora do repositório |
 
 ## 11. O que ficou pendente
-- Decidir o gate da fase B; o item de CI não pode ser aprovado sem CI.
+- Item de CI do gate da fase B, que depende de existir CI.
 - Login, proteção do dashboard e perfis (RF06 a RF08, ADR-001), que dependem da API.
 - Pendências P1 a P4.
-- A descrição prévia ainda está marcada como proposta; não há registro de aprovação.
-- A issue #171 diz que a especificação não está publicada, o que deixou de ser verdade.
 - O Git ignora `.env`, mas não `.env.development` nem `.env.production`.
-- Decidir sobre a proposta da seção 9.
 - Próximo módulo do curso: [módulo 3](../../../celilac-backend/method/didatico/curso/m03-fatia-e-main-verde.md).
