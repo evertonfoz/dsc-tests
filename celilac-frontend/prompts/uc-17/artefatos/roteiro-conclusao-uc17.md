@@ -14,7 +14,7 @@
 | 5 | Marcar F01 e F02 como `integrada` e integrar o PR #175 (`c808390`) | Feito |
 | 6 | Fechar #172 e #173, com PR e evidências, e movê-las para `Done` | Feito |
 | 7 | Documento de apoio (parte 5.1) e prompt (parte 5.2) | Feito e validado; commits locais `c6a5519` e `4a7bac4` |
-| 8 | Resumo, este roteiro e mapa de fontes (parte 5.3) | Aberto para revisão |
+| 8 | Resumo, este roteiro e mapa de fontes (parte 5.3) | Feito e validado; commit `98ce7bf` |
 | 9 | Enviar a branch `docs/uc17-materiais` e abrir o PR, citando a #171 sem fechá-la | Pendente (estudante) <!-- links:ignore --> |
 | 10 | Integrar o PR dos materiais | Pendente (estudante) |
 | 11 | Corrigir na issue #171 a frase sobre a especificação não publicada | Pendente (estudante) |

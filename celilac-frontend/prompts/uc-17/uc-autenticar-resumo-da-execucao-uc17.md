@@ -22,7 +22,7 @@ O prompt [`uc-autenticar.md`](./uc-autenticar.md) **não existia** durante a exe
 | Achado do idioma e do título da página | corrigir, com o novo critério CA08 |
 | PR #174 | revisar e corrigir os achados antes do merge |
 | Integração | merge dos PRs #174 e #175 e fechamento de #172 e #173 |
-| Materiais | partes 5.1 (documento de apoio) e 5.2 (prompt) validadas em 2026-11-28 |
+| Materiais | partes 5.1 (documento de apoio), 5.2 (prompt) e 5.3 (resumo, roteiro e mapa de fontes) validadas em 2026-11-28 |
 
 ## 3. O que foi feito
 
@@ -62,7 +62,7 @@ Nesta pasta: o [documento de apoio sobre testes e TDD](./uc-autenticar-testes-e-
 | PR #174 | integrado em `0aba6fe` |
 | PR #175 | integrado em `c808390` |
 | Commits principais | planejamento `0d960b2`; base `fa92d75`; F01 `24ce794`, `f4d4e6e`, `f220388`; F02 `f302821`, `dc4effd`, `f4cb4bc`; CA05 `f7ea182`, `3b6e3b5`; CA08 `5c49149`, `87ed4a5`; correção da revisão `a0f2059` |
-| Materiais (locais) | `c6a5519` (apoio) e `4a7bac4` (prompt) |
+| Materiais (locais) | `c6a5519` (apoio), `4a7bac4` (prompt) e `98ce7bf` (resumo, roteiro e mapa) |
 
 ## 5. Resultados verificados
 - **Testes:** 8 passam em 4 arquivos ([saída](../../docs/uc/uc17/evidencias/B/ca08-green.txt)).
