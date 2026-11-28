@@ -1,6 +1,6 @@
 # Resumo da execução do UC17 — Autenticar usuário (base da interface)
 
-> Escrito para o estudante. Só fatos desta execução (2026-11-28). **Situação:** a base da interface está **integrada na `main`** (PRs #174 e #175). O caso de uso **continua aberto**: não há login, o gate da fase B está pendente e os materiais desta pasta ainda não foram enviados ao GitHub.
+> Escrito para o estudante. Só fatos desta execução (2026-11-28). **Situação:** a base da interface está **integrada na `main`** (PRs #174 e #175). O caso de uso **continua aberto**: não há login, o gate da fase B está pendente e, na data deste resumo, os materiais desta pasta estavam no PR #176, aguardando a decisão de integração.
 > Siglas: UC (caso de uso), PR (*Pull Request*, proposta de mudança no GitHub), API (*Application Programming Interface*, a interface pela qual outros programas usam o sistema), ADR (*Architecture Decision Record*, registro de decisão arquitetural), CA (critério de aceite), RF (requisito funcional), TDD (*Test-Driven Development*, desenvolvimento guiado por testes), CI (*Continuous Integration*, integração contínua), PDF (*Portable Document Format*, formato de documento).
 
 ## 1. Ponto de partida
@@ -62,7 +62,7 @@ Nesta pasta: o [documento de apoio sobre testes e TDD](./uc-autenticar-testes-e-
 | PR #174 | integrado em `0aba6fe` |
 | PR #175 | integrado em `c808390` |
 | Commits principais | planejamento `0d960b2`; base `fa92d75`; F01 `24ce794`, `f4d4e6e`, `f220388`; F02 `f302821`, `dc4effd`, `f4cb4bc`; CA05 `f7ea182`, `3b6e3b5`; CA08 `5c49149`, `87ed4a5`; correção da revisão `a0f2059` |
-| Materiais (locais) | `c6a5519` (apoio), `4a7bac4` (prompt) e `98ce7bf` (resumo, roteiro e mapa) |
+| Materiais (PR #176) | `c6a5519` (apoio), `4a7bac4` (prompt), `98ce7bf` (resumo, roteiro e mapa) e `8e61d18` (validação da parte 5.3) |
 
 ## 5. Resultados verificados
 - **Testes:** 8 passam em 4 arquivos ([saída](../../docs/uc/uc17/evidencias/B/ca08-green.txt)).
@@ -102,7 +102,7 @@ Uso do `pnpm` e não do `npm`; pacote `react-router` no lugar de `react-router-d
 - A instalação usou o `pnpm` 12.23.0; a verificação local usa o do sistema, 12.8.1.
 
 ## 7. O que afetou o seu ambiente e o GitHub
-- **GitHub, com autorização:** rótulos, três issues, o Project #7, envio de branches, PRs #174 e #175, os dois merges, o acréscimo do CA08 na issue #171 e o fechamento de #172 e #173.
+- **GitHub, com autorização:** rótulos, três issues, o Project #7, envio de branches, PRs #174 e #175, os dois merges, o acréscimo do CA08 na issue #171, o fechamento de #172 e #173, o envio da branch dos materiais e a abertura do PR #176.
 - **Máquina:** dependências instaladas na pasta do projeto, um `.env` local fora do Git, servidor de desenvolvimento e Chrome sem janela usados nas conferências.
 - **Não alterados:** o código do backend, bancos de dados e os contêineres que ocupavam portas.
 
@@ -132,12 +132,12 @@ O [esboço](../../method/playbooks/matriz-arquetipos.md) prevê credenciais vál
 |---|---|
 | Código, método e registros da entrega | repositório `evertonfoz/dsc-tests`, `main` em `c808390`, pasta `celilac-frontend/` |
 | Branches mantidas no GitHub | `feature/uc17-telas-iniciais` e `docs/uc17-fase-b-integracao` <!-- links:ignore --> |
-| Materiais desta pasta (apoio, prompt, resumo, roteiro) | **somente na sua máquina**, branch `docs/uc17-materiais` <!-- links:ignore --> |
+| Materiais desta pasta (apoio, prompt, resumo, roteiro) | PR #176, branch `docs/uc17-materiais`; ainda fora da `main` na data deste resumo <!-- links:ignore --> |
 | `.env` | somente na sua máquina |
 | Material em PDF | fora do repositório |
 
 ## 11. O que ficou pendente
-- Enviar a branch dos materiais, abrir o PR e integrar.
+- Revisar e integrar o PR #176, dos materiais.
 - Decidir o gate da fase B; o item de CI não pode ser aprovado sem CI.
 - Login, proteção do dashboard e perfis (RF06 a RF08, ADR-001), que dependem da API.
 - Pendências P1 a P4.
