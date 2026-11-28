@@ -25,7 +25,7 @@
 | Apoio do módulo 1 | sim | `prompts/uc-15/uc-alterar-cobertura-real.md` <!-- links:ignore --> |
 | Apoio do módulo 2 | sim | `prompts/uc-16/uc-remover-estado-como-fonte.md` <!-- links:ignore --> |
 | Apoio B do curso e prática | sim | `method/didatico/curso/apoio-b-testes-e-tdd.md` e `apoio-b-pratica.md` <!-- links:ignore --> |
-| Documento de apoio próprio sobre o apoio B | **não existe** | a escrever nesta entrega |
+| Documento de apoio próprio sobre o apoio B | não existia no início; escrito nesta entrega | `prompts/uc-17/uc-autenticar-testes-e-tdd.md`, neste projeto |
 | Método (playbooks, modelos, validadores) | sim | copiado para `method/` deste projeto, sem o curso |
 
 ## Estrutura de documentação
@@ -35,6 +35,6 @@
 | `docs/planejamento/uc17-autenticar-usuario/uc-17.md` | criado na etapa 1 |
 | `docs/uc/uc17/` (estado, relatório da fase A e evidências) | criado na etapa 1 |
 | `docs/adr/` | ADR-001 a ADR-003 aceitas por `evertonfoz` em 2026-11-28 |
-| `prompts/uc-17/` (apoio, prompt, resumo, roteiro) | a escrever depois, com base no que for executado |
+| `prompts/uc-17/` (apoio, prompt e resumo) e `prompts/uc-17/artefatos/roteiro-conclusao-uc17.md` | escritos na etapa 5, depois da execução, a partir dela |
 
 A especificação e a tabela de cobertura **não são repetidas** nesta pasta (no UC16 havia os artefatos 03 e 04): ficam só em `docs/`, para não existirem duas versões.
