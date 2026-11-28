@@ -1,7 +1,7 @@
 # Um teste que nunca falhou prova pouco: testes e TDD no UC17
 
 > **Público:** estudantes de Ciência da Computação com Git e GitHub em nível básico, que vão trabalhar um caso de uso do próprio domínio com ajuda de um assistente de IA (inteligência artificial).
-> **Documento de apoio de:** o prompt do UC17, o caso de uso (UC, do inglês *use case*) "Autenticar usuário". O método vale para qualquer caso de uso; o UC17 é o exemplo desta execução.
+> **Documento de apoio de:** [`uc-autenticar.md`](./uc-autenticar.md), o prompt do UC17, o caso de uso (UC, do inglês *use case*) "Autenticar usuário". O método vale para qualquer caso de uso; o UC17 é o exemplo desta execução.
 > **Material do curso:** [apoio B — testes automatizados e TDD](../../../celilac-backend/method/didatico/curso/apoio-b-testes-e-tdd.md). TDD (*Test-Driven Development*, desenvolvimento guiado por testes) é escrever o teste antes do código.
 > **Continua:** [`uc-remover-estado-como-fonte.md`](../../../celilac-backend/prompts/uc-16/uc-remover-estado-como-fonte.md). Lá você aprendeu a registrar **onde** o caso de uso está. Aqui você aprende a mostrar **que ele se comporta como pedido**.
 > **Você vai:** escrever um teste que falha pelo motivo certo, fazê-lo passar, provar que ele continua capaz de falhar e reconhecer o que a sua suíte de testes **não** enxerga.
