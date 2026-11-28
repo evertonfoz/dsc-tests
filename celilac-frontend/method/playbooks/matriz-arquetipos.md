@@ -57,6 +57,11 @@
 - **Muda:** segurança passa a ser requisito de primeira classe: armazenamento de credenciais, segredos fora do repositório e dos relatórios, mensagens de erro uniformes. A Fase F inclui revisão de segurança.
 - **Riscos:** vazamento de segredos em logs/evidências; enumeração de usuários.
 - **A validar:** o que as evidências podem registrar sem expor segredos (regra 10 do `AGENTS.md`).
+- **Observado no UC17 (frontend), sem exercitar o arquétipo:** a API não oferecia login. A primeira entrega foi a base da interface (telas, rotas e formulário sem envio à API), com a autenticação adiada em uma ADR do projeto. Nenhuma das fatias típicas acima foi executada, e o arquétipo **continua esboço**.
+- **Alertas para quando houver login:**
+  1. um critério do tipo "não envia nada" tende a gerar teste de caracterização, sem RED (CA07 do UC17);
+  2. o formulário sem tratamento recarrega a página no envio (observado no UC17); dar `name` aos campos sem tratar o envio colocaria a senha no endereço (dedução pelo comportamento padrão do navegador, **não reproduzida**);
+  3. variáveis expostas ao navegador não servem para guardar segredos.
 
 ## 4. Como promover um esboço a "validado"
 1. Executar um UC real do arquétipo seguindo o playbook.

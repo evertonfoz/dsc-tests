@@ -1,6 +1,6 @@
 # 02 — Descrição prévia do UC17 (módulo 0)
 
-> **Situação:** redigida pelo assistente a partir do material e das decisões desta execução. É **proposta** até a revisão e aprovação do estudante.
+> **Situação:** redigida pelo assistente a partir do material e das decisões desta execução. **Aprovada por `evertonfoz` em 2026-11-28, depois da implementação**; até então era proposta. As candidatas a situação de falha (P1 e P2) continuam em aberto.
 > Siglas: UC (caso de uso), API (*Application Programming Interface*, a interface pela qual outros programas usam o sistema), ADR (*Architecture Decision Record*, registro de decisão arquitetural).
 
 ## Quem usa

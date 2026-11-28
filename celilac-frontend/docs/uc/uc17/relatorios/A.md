@@ -119,10 +119,10 @@ O teste de CA07 tende a passar sem falhar antes: se isso ocorrer, será registra
 - **Aceitas por `evertonfoz` em 2026-11-28:** ADR-001, ADR-002 e ADR-003.
 - **Aprovados na mesma data:** o recorte desta entrega e os critérios CA01 a CA07. P1, P2 e P3 mantidas em aberto.
 - **Base do projeto (etapa 2) validada por `evertonfoz` em 2026-11-28.**
-- **Hipóteses:** código `UC17`; especificação e descrição prévia redigidas pelo assistente; acréscimo de um mínimo de CSS para o formulário, que o material não traz.
+- **Hipóteses:** código `UC17`; especificação e descrição prévia redigidas pelo assistente (a descrição prévia foi aprovada por `evertonfoz` em 2026-11-28, depois da implementação); acréscimo de um mínimo de CSS para o formulário, que o material não traz.
 
 ## 8. Pendências e riscos
-- A especificação citada na issue #171 está na `main` desde o merge do PR #174. A issue ainda a descreve como não publicada.
+- A especificação citada na issue #171 está na `main` desde o merge do PR #174. A frase da issue que a descrevia como não publicada foi corrigida em 2026-11-28, com autorização de `evertonfoz`.
 - Resolvido na etapa 4: as duas citações ao script `scripts/verify.sh`, feitas pelo método copiado, faziam o `check-links.mjs` e um teste do validador falharem. O script foi criado (`docs/uc/uc17/evidencias/B/conf-validador.txt`).
 - O validador diz se o arquivo é coerente, não se o trabalho foi feito.
 - Revisão em modo solo não é revisão independente.

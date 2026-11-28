@@ -1,0 +1,50 @@
+**O que foi executado:** `for h in 24ce794 f4d4e6e f302821 dc4effd f4cb4bc; do git log -1 --format="== %h %s" $h; git show --name-status --format= $h; git merge-base --is-ancestor $h origin/main && echo "(está na main)"; done; git merge-base --is-ancestor 24ce794 f4d4e6e && echo "F01: o RED vem antes do GREEN"; git merge-base --is-ancestor f302821 dc4effd && echo "F02: o RED vem antes do GREEN"; cd docs/uc/uc17/evidencias/B && grep -E "Código de saída|^ +Tests " f01-red.txt f01-green.txt f02-red.txt f02-green.txt f02-caracterizacao-ca07.txt`<br>
+**Data e hora UTC:** 2026-11-28T20:10:07Z<br>
+**Commit de base:** 39036b289403168e44fef6e837349947e796a486<br>
+**Diretório/ambiente:** `celilac-frontend/`<br>
+**Código de saída:** 0<br>
+
+```text
+== 24ce794 test(frontend): RED das telas iniciais, CA01, CA03 e CA04 (refs #172)
+A	celilac-frontend/docs/uc/uc17/evidencias/B/f01-red.txt
+A	celilac-frontend/src/routes/AppRoutes.test.tsx
+(está na main)
+== f4d4e6e feat(frontend): rotas e telas iniciais, GREEN de CA01, CA03 e CA04 (refs #172)
+A	celilac-frontend/docs/uc/uc17/evidencias/B/f01-build-lint.txt
+A	celilac-frontend/docs/uc/uc17/evidencias/B/f01-green.txt
+D	celilac-frontend/src/App.test.tsx
+M	celilac-frontend/src/App.tsx
+D	celilac-frontend/src/pages/.gitkeep
+A	celilac-frontend/src/pages/DashboardPage.tsx
+A	celilac-frontend/src/pages/LoginPage.tsx
+A	celilac-frontend/src/pages/UnauthorizedPage.tsx
+D	celilac-frontend/src/routes/.gitkeep
+A	celilac-frontend/src/routes/AppRoutes.tsx
+(está na main)
+== f302821 test(frontend): RED do formulário de login, CA02 (refs #173)
+A	celilac-frontend/docs/uc/uc17/evidencias/B/f02-red.txt
+A	celilac-frontend/src/pages/LoginPage.test.tsx
+(está na main)
+== dc4effd feat(frontend): formulário de login sem autenticação, GREEN de CA02 (refs #173)
+A	celilac-frontend/docs/uc/uc17/evidencias/B/f02-green.txt
+M	celilac-frontend/src/pages/LoginPage.tsx
+(está na main)
+== f4cb4bc test(frontend): caracterização do envio sem requisição, CA07 (refs #173)
+A	celilac-frontend/docs/uc/uc17/evidencias/B/f02-caracterizacao-ca07.txt
+M	celilac-frontend/src/pages/LoginPage.test.tsx
+(está na main)
+F01: o RED vem antes do GREEN
+F02: o RED vem antes do GREEN
+f01-red.txt:**Código de saída:** 1<br>
+f01-red.txt:      Tests  3 failed | 1 passed (4)
+f01-green.txt:**Código de saída:** 0<br>
+f01-green.txt:      Tests  3 passed (3)
+f02-red.txt:**Código de saída:** 1<br>
+f02-red.txt:      Tests  1 failed | 3 passed (4)
+f02-green.txt:**Código de saída:** 0<br>
+f02-green.txt:      Tests  4 passed (4)
+f02-caracterizacao-ca07.txt:**Código de saída:** 0<br>
+f02-caracterizacao-ca07.txt:      Tests  5 passed (5)
+```
+
+**Leitura do resultado:** F01 e F02 têm RED e GREEN em commits separados, nessa ordem e na main. O CA07 não tem RED: o teste do commit f4cb4bc passou de primeira (caracterização). O commit GREEN da F01 também remove o teste de fumaça. A conferência não avalia o motivo de cada falha, que está nas saídas citadas.

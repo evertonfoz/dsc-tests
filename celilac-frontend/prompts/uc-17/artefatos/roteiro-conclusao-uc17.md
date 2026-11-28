@@ -17,20 +17,20 @@
 | 8 | Resumo, este roteiro e mapa de fontes (parte 5.3) | Feito e validado; commit `98ce7bf` |
 | 9 | Enviar a branch `docs/uc17-materiais` e abrir o PR, citando a #171 sem fechá-la | Feito (PR #176) <!-- links:ignore --> |
 | 10 | Integrar o PR #176, dos materiais | Feito (`4c72b6a`, com autorização de `evertonfoz`); sem revisão formal no GitHub |
-| 11 | Corrigir na issue #171 a frase sobre a especificação não publicada | Pendente (estudante) |
-| 12 | Aprovar ou ajustar a descrição prévia (`prompts/uc-17/artefatos/02-descricao-previa-uc17.md`) | Pendente (estudante) |
-| 13 | Decidir o gate da fase B em `docs/uc/uc17/state.yaml` | Pendente (estudante) |
-| 14 | Decidir sobre a proposta para o arquétipo `autenticar` (resumo, seção 9) | Pendente (estudante) |
-| 15 | Decidir se as branches remotas já integradas continuam no GitHub | Pendente (estudante) |
-| 16 | Fechar a issue principal #171 | Pendente (estudante); **não recomendado agora**, pois RF06 a RF08 seguem adiados |
+| 11 | Corrigir na issue #171 a frase sobre a especificação não publicada | Feito (2026-11-28, com autorização) |
+| 12 | Aprovar a descrição prévia (`prompts/uc-17/artefatos/02-descricao-previa-uc17.md`) | Feito (aprovada depois da implementação) |
+| 13 | Decidir o gate da fase B em `docs/uc/uc17/state.yaml` | Feito: itens 1, 2 e 4 aprovados; CI pendente; fase `em_andamento` |
+| 14 | Decidir sobre a proposta para o arquétipo `autenticar` | Feito: segue esboço, com três pontos na matriz do frontend |
+| 15 | Decidir o destino das branches integradas | Feito: seis branches do UC17 apagadas (quatro no GitHub e na máquina, duas só locais) |
+| 16 | Decidir sobre a issue principal #171 | Feito: `evertonfoz` decidiu **mantê-la aberta** |
 
 ## O gate da fase B
-| Item | O que há |
+| Item | Resultado (`evertonfoz`, 2026-11-28) |
 |---|---|
-| Fatias integradas, com PR, revisor e evidências | atendido pelo registro; revisor em modo solo, não independente |
-| RED e GREEN em commits separados | CA07 não tem RED (caracterização); o CA05, da base do projeto, não tem RED válido |
-| CI verde na branch principal | **não pode ser aprovado**: não há CI do frontend (ADR-003) |
-| Tabela de fatias e testes confere com o código | aguarda conferência do estudante |
+| Fatias integradas, com PR, revisor e evidências | aprovado; revisor em modo solo, não independente |
+| RED e GREEN em commits separados | aprovado; CA07 não tem RED (caracterização); o CA05, da base do projeto, não tem RED válido |
+| CI verde na branch principal | **pendente**: não há CI do frontend (ADR-003) |
+| Tabela de fatias e testes confere com o código | aprovado; conferiu nomes e resultados |
 
 Enquanto o item de CI não puder ser atendido, a fase B continua `em_andamento`.
 
@@ -47,6 +47,12 @@ Enquanto o item de CI não puder ser atendido, a fase B continua `em_andamento`.
 - Conferência de navegador em um só navegador, sem janela, no servidor de desenvolvimento.
 - Login, proteção de rotas e perfis não existem. O dashboard abre sem autenticação: adequado apenas ao ambiente local didático.
 - O prompt desta pasta não foi executado do começo ao fim.
+
+## O que falta para fechar o UC17
+- CI do frontend (apoio C), para o item pendente do gate.
+- Autenticação, proteção do dashboard e perfis (RF06 a RF08, ADR-001), que dependem de a API oferecer login.
+- Decisões sobre as pendências P1 a P4 da especificação.
+- Rever o que o Git ignora: `.env.development` e `.env.production` não estão cobertos.
 
 ## Encerramento
 Em aberto. Esta seção será preenchida, com a data, quando o estudante confirmar a conclusão.
