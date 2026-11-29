@@ -38,11 +38,24 @@ export class AuthService {
     private readonly tokenIssuer: TokenIssuer,
   ) {}
 
-  async login(_command: LoginCommand): Promise<LoginResult> {
-    // Ainda sem comportamento: o login aceito (CA01) vem depois do teste.
+  async login(command: LoginCommand): Promise<LoginResult> {
+    // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
+    const user = (await this.usersRepository.findByEmail(command.email))!;
+    await this.passwordVerifier.verify(command.password, user.passwordHash);
+
+    const accessToken = await this.tokenIssuer.issue({
+      sub: user.id,
+      role: user.role,
+    });
+
     return {
-      accessToken: '',
-      user: { id: '', name: '', email: '', role: 'user' },
+      accessToken,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
     };
   }
 }
