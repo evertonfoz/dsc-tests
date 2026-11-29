@@ -7,9 +7,10 @@ import {
 
 @Injectable()
 export class JwtTokenIssuerAdapter implements TokenIssuer {
-  constructor(readonly jwtService: JwtService) {}
+  constructor(private readonly jwtService: JwtService) {}
 
-  async issue(_payload: TokenPayload): Promise<string> {
-    return '';
+  async issue({ sub, role }: TokenPayload): Promise<string> {
+    // Somente o identificador e o perfil vão para o token (ADR-014).
+    return this.jwtService.signAsync({ sub, role });
   }
 }
