@@ -10,7 +10,7 @@
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
 | Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (em revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a` |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -157,16 +157,18 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 - *Executado nesta fase:* PR #207 em rascunho, com a CI vermelha no job de qualidade, GitGuardian sem segredos e #185 em `In Progress`.
 - *Executado nesta fase:* **GREEN** — o serviço consulta o usuário com o e-mail sem os espaços das pontas e em minúsculas; a senha segue como foi informada. Testes sem mudança: 112 aprovados (commit `6af138a`).
 - *Executado nesta fase:* **prova por mutação** com mudanças temporárias, desfeitas e não commitadas. Cinco foram acusadas: sem converter para minúsculas, sem retirar os espaços, com a senha alterada, com o token vazio e com o identificador vazio.
-- *Pendente de correção:* uma sexta mudança, de sondagem, **não foi acusada**: devolver o e-mail como foi digitado, e não o cadastrado, passa em todos os testes. O código devolve o cadastrado; falta o teste que confira isso com um e-mail digitado diferente.
+- *Executado nesta fase:* uma sexta mudança, de sondagem, **não foi acusada** na primeira rodada: devolver o e-mail como foi digitado, e não o cadastrado, passava em todos os testes. A lacuna foi corrigida em seguida (ver abaixo).
 - **Sem REFACTOR:** a conversão tem um único uso; separá-la em uma função faz sentido quando o comando que cria o usuário de teste também precisar dela (ADR-020, fase C).
 - *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `6af138a`; GitGuardian sem segredos.
 - *Executado nesta fase:* descrição do PR #207 atualizada, PR marcado como pronto e #185 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
 - **Alerta do GitGuardian (falso positivo):** no commit dos registros (`c09f1e5`), incidente 42431528, duas ocorrências em `f13-mutacao.txt`. Uma captura do painel, enviada por `evertonfoz`, mostrou que o valor marcado é o começo, cortado pela ferramenta de testes, do valor fictício de resumo usado no teste. Nenhum segredo foi exposto. A captura não foi guardada no repositório.
-- **Tratamento do alerta:** `evertonfoz` informou, em 2026-11-29, ter marcado o incidente como ignorado, por falso positivo. *Aguardando evidência:* a confirmação por uma nova varredura; o estado no painel não foi consultado nesta execução.
+- **Tratamento do alerta:** `evertonfoz` informou, em 2026-11-29, ter marcado o incidente como ignorado, por falso positivo. *Executado nesta fase:* no commit `4cb17ec`, a nova varredura não detectou segredo nos 5 commits do PR #207, e a CI passou; a descrição do PR passou a citar o alerta. O estado no painel não foi consultado nesta execução.
+- *Executado nesta fase:* **lacuna corrigida**, por escolha de `evertonfoz` em 2026-11-29. O teste do CA18 passou a conferir que a resposta traz o e-mail cadastrado (commit `ae52097`). O código já fazia isso, então a conferência passou de primeira: é **caracterização, não RED**. Provada por mutação: devolver temporariamente o e-mail digitado derrubou o teste. A evidência foi gravada sem os trechos de código da saída.
+- *Executado nesta fase:* verificação local rápida (6 de 6), CI verde e GitGuardian sem segredos no commit `ae52097`; descrição do PR #207 atualizada.
 
 | Critério | Teste | Situação |
 |---|---|---|
-| CA18 e RN04, no login | `should accept the email when it differs only in case and surrounding spaces (CA18)` | passa; teve RED; conversão, senha, token e identificador provados por mutação |
+| CA18 e RN04, no login | `should accept the email when it differs only in case and surrounding spaces (CA18)` | passa; teve RED; conversão, senha, token e identificador provados por mutação; e-mail cadastrado na resposta é caracterização, provada por mutação |
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -236,6 +238,10 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 63 | F13: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-suite.txt` |
 | 64 | F13: CI verde, descrição atualizada, PR pronto e #185 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-green-publicacao.txt` |
 | 65 | F13: alerta do GitGuardian no commit dos registros | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-alerta-gitguardian.txt` |
+| 66 | F13: nova varredura sem segredos, CI verde e descrição do PR #207 com o alerta | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-alerta-publicacao.txt` |
+| 67 | F13: conferência do e-mail cadastrado, caracterização e prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-caracterizacao.txt` |
+| 68 | F13: regressão pela verificação local rápida com a conferência nova | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-caracterizacao-suite.txt` |
+| 69 | F13: CI verde e descrição do PR #207 com a conferência nova | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-caracterizacao-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -252,9 +258,8 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 ## 6. Pendências e riscos
 - *Proposta, a confirmar:* não excluir arquivos de teste da varredura e reutilizar nas próximas fatias os mesmos dois valores fictícios. Segundo a [documentação do GitGuardian](https://docs.gitguardian.com/internal-monitoring/detect/incident-statuses), uma nova ocorrência de um incidente ignorado não o reabre nem gera alerta; um valor diferente pode gerar um alerta novo.
 - A igualdade de custo entre e-mail inexistente e senha errada depende do adaptador e precisa ser provada na fase C (ADR-024).
-- Nenhum teste confere que a resposta do login devolve o e-mail cadastrado quando o digitado é diferente (F13).
 - *Aguardando evidência:* em casos raros a conversão para minúsculas aumenta o e-mail (a letra `İ` vira dois caracteres), e o limite do CA19 é conferido antes dela. No login isso só leva à recusa; precisa ser decidido no adaptador de banco e no comando que cria o usuário (#195).
-- *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados.
+- *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados. Aplicado na evidência da conferência acrescentada na F13.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.

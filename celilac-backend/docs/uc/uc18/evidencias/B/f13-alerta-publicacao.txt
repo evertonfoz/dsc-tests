@@ -1,0 +1,35 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio do registro do alerta e da atualização da descrição do PR #207, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T21:26:10Z<br>
+**Commit de base:** 4cb17ece1c247a60ef8e8680f1c8273dbe322ebe<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f13-email-normalizado
+f701831 docs(uc18): registra o merge e o encerramento da F04 (refs #184)
+6e9c59f test(auth): e-mail com maiúsculas ou espaços é aceito (refs #185)
+6af138a feat(auth): aceita o e-mail com maiúsculas ou espaços (refs #185)
+c09f1e5 docs(uc18): registra o RED, o GREEN e a revisão da F13 (refs #185)
+4cb17ec docs(uc18): registra o alerta do GitGuardian na F13 (refs #185)
+
+$ gh run view 46311956426  (CI no commit do registro do alerta)
+4cb17ec: completed, success
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+
+$ gh api .../check-runs  (nova varredura do GitGuardian)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+**5** commits were scanned without uncovering any secrets.
+
+
+$ gh pr view 207
+PR #207: OPEN, rascunho=false, ponta 4cb17ec, MERGEABLE/CLEAN, revisões registradas: 0, issues que o merge fecharia: 0
+seção na descrição: ## Alerta do GitGuardian (falso positivo)
+
+$ gh api graphql  (estado da #185 no Project)
+#185: OPEN
+Project #8: In Review
+```
+
+**Leitura do resultado:** registro do alerta enviado, CI com os três jobs aprovados e nova varredura do GitGuardian sem segredos nos 5 commits do PR, o que é compatível com a classificação informada. Descrição do PR #207 com a seção do alerta; PR pronto, sem conflito e não integrado; #185 em `In Review`.
