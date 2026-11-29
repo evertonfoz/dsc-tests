@@ -1,0 +1,66 @@
+**O que foi executado:** GREEN local da F14: análise estática, compilação e testes rápidos<br>
+**Data e hora UTC:** 2026-11-29T20:16:41Z<br>
+**Commit de base:** ab229377ec3c336cd8a7d817ede7560378976744<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git diff --stat -- src  (em relação ao commit do RED)
+ celilac-backend/src/modules/auth/services/auth.service.ts | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+$ git diff -- src/modules/auth/services/auth.service.ts
+diff --git a/celilac-backend/src/modules/auth/services/auth.service.ts b/celilac-backend/src/modules/auth/services/auth.service.ts
+index bb37e4b..5454a34 100644
+--- a/celilac-backend/src/modules/auth/services/auth.service.ts
++++ b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -28,6 +28,9 @@ export interface LoginResult {
+   user: AuthenticatedUser;
+ }
+
++const MAX_EMAIL_LENGTH = 254;
++const MAX_PASSWORD_LENGTH = 128;
++
+ @Injectable()
+ export class AuthService {
+   constructor(
+@@ -45,6 +48,14 @@ export class AuthService {
+       throw new InvalidLoginDataException();
+     }
+
++    // RN05 (ADR-021): o e-mail é contado sem os espaços das pontas.
++    if (
++      command.email.trim().length > MAX_EMAIL_LENGTH ||
++      command.password.length > MAX_PASSWORD_LENGTH
++    ) {
++      throw new InvalidLoginDataException();
++    }
++
+     // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
+     const user = (await this.usersRepository.findByEmail(command.email))!;
+     await this.passwordVerifier.verify(command.password, user.passwordHash);
+
+$ pnpm lint  (avisos que citam o módulo auth ou a exceção nova)
+(nenhum)
+avisos no total: 16 | código de saída: 0
+
+$ pnpm build
+$ nest build
+código de saída: 0
+
+$ pnpm test (sem as falhas conhecidas, ADR-001)
+$ vitest run --exclude '**/orders.services.spec.ts'
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.11 <raiz>/celilac-backend
+
+
+ Test Files  15 passed (15)
+      Tests  109 passed (109)
+   Start at  17:16:43
+   Duration  2.73s (transform 1.35s, setup 0ms, import 12.60s, tests 2.64s, environment 1ms)
+
+código de saída: 0
+```
+
+**Leitura do resultado:** GREEN. Com os dois limites no serviço, os 109 testes passaram, sem mudança no teste, com análise estática e compilação sem erro. O e-mail é contado sem os espaços das pontas e a senha como foi recebida; nenhum dos dois é alterado.

@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (em revisão) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -74,6 +74,28 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 - *Executado nesta fase:* PR #203 integrado no commit `0a3508d`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 104 testes. Branch mantida.
 - *Executado nesta fase:* #181 encerrada como concluída, com comentário que liga o PR e as evidências, e movida para `Done`. **F02 concluída.**
 
+### 2.4. F14 — campo acima do limite (#182)
+Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o teste e os cinco casos apresentados antes. A continuação, do GREEN até a revisão, foi autorizada depois do RED.
+
+- *Executado nesta fase:* **RED** com o teste `should reject the login without querying users when a field is too long (CA19)`, em dois casos (e-mail com 255 caracteres e senha com 129). Rodaram 109 testes: 107 passaram e 2 falharam pelo comportamento ausente. Análise estática e compilação passaram.
+- O e-mail longo terminava em `TypeError`, por não achar o usuário; a senha longa era aceita.
+- A conferência de que usuários não são consultados vem depois da primeira no teste e **não foi alcançada no RED**; precisa ser conferida no GREEN.
+- **Caracterização, não RED:** `should accept a field when its length is at the limit (CA19)` (e-mail com 254, senha com 128 e e-mail com 254 mais espaços nas pontas) passou de primeira; falta a prova por mutação.
+- Não houve código novo antes do teste (commit `ab22937`).
+- *Executado nesta fase:* PR #204 em rascunho, com a CI vermelha no job de qualidade pelos mesmos 2 casos, GitGuardian sem segredos e #182 em `In Progress`.
+- *Executado nesta fase:* **GREEN** com os dois limites no serviço, sem mudança no teste: 109 testes aprovados (commit `a3df074`). E-mail e senha não são alterados.
+- *Executado nesta fase:* **REFACTOR** — as conferências de campo obrigatório e de tamanho passaram para o método `assertValidCommand`, como já se faz em produtos. Testes sem mudança: 109 aprovados (commit `d05df42`).
+- *Executado nesta fase:* **prova por mutação** no código refatorado, com três mudanças temporárias, desfeitas e não commitadas: recusar já no limite derrubou os 3 casos no limite; contar os espaços do e-mail derrubou o caso com espaços; consultar usuários antes de recusar derrubou os 6 casos recusados (F02 e F14).
+- *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `d05df42`; GitGuardian sem segredos.
+- *Executado nesta fase:* descrição do PR #204 atualizada, PR marcado como pronto e #182 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Estado intermediário:** senha errada (F03) e e-mail inexistente (F04) continuam sem tratamento. Nenhuma rota chega a esse serviço.
+- Os limites estão no serviço; o comando que cria o usuário de teste, que deve recusar os mesmos excessos (ADR-021), ainda não existe.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA19, RN05 e FA03, na API | `should reject the login without querying users when a field is too long (CA19)`, 2 casos | passa; teve RED; a conferência de consulta foi provada por mutação |
+| CA19, valores no limite | `should accept a field when its length is at the limit (CA19)`, 3 casos | passa; **não teve RED** (caracterização); provado por mutação |
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -107,6 +129,13 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 28 | F02: descrição atualizada e conferência do PR #203 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-antes-do-merge.txt` |
 | 29 | F02: integração do PR #203, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-integracao.txt` |
 | 30 | F02: encerramento da #181 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-encerramento.txt` |
+| 31 | F14: RED local e caracterização dos limites | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-red.txt` |
+| 32 | F14: PR #204 em rascunho, CI vermelha pelo RED e #182 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-red-publicacao.txt` |
+| 33 | F14: GREEN | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-green.txt` |
+| 34 | F14: REFACTOR sem mudança nos testes | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-refactor.txt` |
+| 35 | F14: prova por mutação dos limites e da ordem | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-mutacao.txt` |
+| 36 | F14: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-suite.txt` |
+| 37 | F14: CI verde, descrição atualizada, PR pronto e #182 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-green-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
