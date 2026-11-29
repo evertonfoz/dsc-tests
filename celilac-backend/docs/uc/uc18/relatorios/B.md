@@ -161,6 +161,8 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 - **Sem REFACTOR:** a conversão tem um único uso; separá-la em uma função faz sentido quando o comando que cria o usuário de teste também precisar dela (ADR-020, fase C).
 - *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `6af138a`; GitGuardian sem segredos.
 - *Executado nesta fase:* descrição do PR #207 atualizada, PR marcado como pronto e #185 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Alerta do GitGuardian (falso positivo):** no commit dos registros (`c09f1e5`), incidente 42431528, duas ocorrências em `f13-mutacao.txt`. Uma captura do painel, enviada por `evertonfoz`, mostrou que o valor marcado é o começo, cortado pela ferramenta de testes, do valor fictício de resumo usado no teste. Nenhum segredo foi exposto. A captura não foi guardada no repositório.
+- **Tratamento do alerta:** `evertonfoz` informou, em 2026-11-29, ter marcado o incidente como ignorado, por falso positivo. *Aguardando evidência:* a confirmação por uma nova varredura; o estado no painel não foi consultado nesta execução.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -233,6 +235,7 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 62 | F13: prova por mutação e lacuna no e-mail devolvido | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-mutacao.txt` |
 | 63 | F13: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-suite.txt` |
 | 64 | F13: CI verde, descrição atualizada, PR pronto e #185 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-green-publicacao.txt` |
+| 65 | F13: alerta do GitGuardian no commit dos registros | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-alerta-gitguardian.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -251,6 +254,7 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - A igualdade de custo entre e-mail inexistente e senha errada depende do adaptador e precisa ser provada na fase C (ADR-024).
 - Nenhum teste confere que a resposta do login devolve o e-mail cadastrado quando o digitado é diferente (F13).
 - *Aguardando evidência:* em casos raros a conversão para minúsculas aumenta o e-mail (a letra `İ` vira dois caracteres), e o limite do CA19 é conferido antes dela. No login isso só leva à recusa; precisa ser decidido no adaptador de banco e no comando que cria o usuário (#195).
+- *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.

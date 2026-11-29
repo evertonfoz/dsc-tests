@@ -1,0 +1,35 @@
+**O que foi executado:** conferência, somente em leitura, do alerta do GitGuardian no commit dos registros da F13<br>
+**Data e hora UTC:** 2026-11-29T21:16:37Z<br>
+**Commit de base:** c09f1e53cd83747489dddec4548e9ba481172550<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh api .../check-runs  (GitGuardian no commit dos registros)
+GitGuardian Security Checks: neutral, título: 2 secrets uncovered!
+
+$ ... tabela do check: incidente, estado, tipo, arquivo e linha
+incidente 42431528 | Triggered | Generic Password | celilac-backend/docs/uc/uc18/evidencias/B/f13-mutacao.txt | linha 61
+incidente 42431528 | Triggered | Generic Password | celilac-backend/docs/uc/uc18/evidencias/B/f13-mutacao.txt | linha 109
+
+$ linhas apontadas, com os argumentos da chamada omitidos nesta evidência
+linha 61:     168|     expect(verify).toHaveBeenCalledExactlyOnceWith(<argumentos omitidos>
+linha 109:     168|     expect(verify).toHaveBeenCalledExactlyOnceWith(<argumentos omitidos>
+
+$ as duas linhas são iguais entre si?
+sim
+
+$ o segundo argumento é o começo do valor fictício do teste, cortado pela ferramenta de testes?
+sim: texto cortado com reticências; o valor completo está no arquivo de teste da main
+
+$ gh pr view 207
+PR #207: OPEN, ponta c09f1e5, MERGEABLE/CLEAN
+
+$ gh run view  (CI no mesmo commit)
+c09f1e5: success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Qualidade (lint, build, testes rápidos, método): success
+  Integração e E2E (PostgreSQL de testes): success
+```
+
+**Leitura do resultado:** o GitGuardian apontou duas ocorrências de um incidente do tipo senha genérica no commit `c09f1e5`, nas linhas 61 e 109 da evidência de mutação. As duas linhas são iguais: um trecho do código do teste, na saída da falha, com o começo do valor fictício de resumo de senha cortado pela ferramenta. A leitura das linhas indica falso positivo; qual valor o serviço marcou precisa ser conferido no painel dele, e a classificação é de `evertonfoz`. O check ficou neutro e não bloqueia a integração; a CI passou.
