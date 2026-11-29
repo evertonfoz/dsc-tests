@@ -4,6 +4,10 @@ import { InvalidLoginDataException } from '../../../common/exceptions/invalid-lo
 import { UserLookupFailedException } from '../../../common/exceptions/user-lookup-failed.exception.js';
 import { User, UserRole } from '../entities/user.entity.js';
 import {
+  areCredentialsWithinRules,
+  normalizeEmail,
+} from '../entities/user.rules.js';
+import {
   USERS_REPOSITORY,
   type UsersRepository,
 } from '../repositories/users.repository.interface.js';
@@ -29,9 +33,6 @@ export interface LoginResult {
   accessToken: string;
   user: AuthenticatedUser;
 }
-
-const MAX_EMAIL_LENGTH = 254;
-const MAX_PASSWORD_LENGTH = 128;
 
 @Injectable()
 export class AuthService {
@@ -83,25 +84,14 @@ export class AuthService {
    */
   private async findUser(email: string): Promise<User | null> {
     try {
-      return await this.usersRepository.findByEmail(email.trim().toLowerCase());
+      return await this.usersRepository.findByEmail(normalizeEmail(email));
     } catch (error) {
       throw new UserLookupFailedException(error);
     }
   }
 
-  /**
-   * Campos obrigatórios (RN01) e tamanho máximo (RN05, ADR-021).
-   * Só confere, sem alterar os valores.
-   */
   private assertValidCommand({ email, password }: LoginCommand): void {
-    const emailLength = email.trim().length;
-
-    if (
-      emailLength === 0 ||
-      password.trim() === '' ||
-      emailLength > MAX_EMAIL_LENGTH ||
-      password.length > MAX_PASSWORD_LENGTH
-    ) {
+    if (!areCredentialsWithinRules(email, password)) {
       throw new InvalidLoginDataException();
     }
   }

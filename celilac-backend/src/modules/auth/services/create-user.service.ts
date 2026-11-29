@@ -3,6 +3,10 @@ import { Inject, Injectable } from '@nestjs/common';
 import { InvalidUserDataException } from '../../../common/exceptions/invalid-user-data.exception.js';
 import { User, type UserRole } from '../entities/user.entity.js';
 import {
+  areCredentialsWithinRules,
+  normalizeEmail,
+} from '../entities/user.rules.js';
+import {
   USERS_CREATOR,
   type UsersCreator,
 } from '../repositories/users-creator.interface.js';
@@ -19,8 +23,6 @@ export interface CreateUserCommand {
 }
 
 const MAX_NAME_LENGTH = 120;
-const MAX_EMAIL_LENGTH = 254;
-const MAX_PASSWORD_LENGTH = 128;
 
 const isUserRole = (role: string): role is UserRole =>
   role === 'admin' || role === 'user';
@@ -37,15 +39,11 @@ export class CreateUserService {
   /** Cria o usuário e devolve o identificador gerado (CA16). */
   async create(command: CreateUserCommand): Promise<string> {
     const { name, email, password, role } = command;
-    const emailLength = email.trim().length;
 
     if (
       name.trim() === '' ||
       name.length > MAX_NAME_LENGTH ||
-      emailLength === 0 ||
-      emailLength > MAX_EMAIL_LENGTH ||
-      password.trim() === '' ||
-      password.length > MAX_PASSWORD_LENGTH ||
+      !areCredentialsWithinRules(email, password) ||
       !isUserRole(role)
     ) {
       throw new InvalidUserDataException();
@@ -56,7 +54,7 @@ export class CreateUserService {
       new User(
         id,
         name,
-        email.trim().toLowerCase(),
+        normalizeEmail(email),
         role,
         await this.passwordHasher.hash(password),
       ),
