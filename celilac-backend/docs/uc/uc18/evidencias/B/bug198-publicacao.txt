@@ -1,0 +1,35 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio e da abertura do PR #209, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T22:05:14Z<br>
+**Commit de base:** e9b0caaa166df702cd0ef2f5d081db0a1ea1b6f4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/fix/198-migration-ordem-testes
+c2b1c9c docs(uc18): registra o merge e o encerramento da F05 (refs #186)
+b3bf586 test(products): desfaz e refaz a migration do UC13 diretamente (refs #198)
+e9b0caa docs(uc18): registra a reprodução e a correção do teste de migration (refs #198)
+
+$ gh pr view 209
+PR #209: OPEN, rascunho=false, ponta e9b0caa, MERGEABLE/CLEAN, 12 arquivos +476 -11, revisões registradas: 0, issues que o merge fecharia: 0, rótulos: bug, uc18
+
+$ gh run view 46315583114  (CI na ponta do PR)
+e9b0caa: completed, success
+  Qualidade (lint, build, testes rápidos, método): success
+  Integração e E2E (PostgreSQL de testes): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+$ gh run view 46315583114 --log  (totais de testes no job de integração e ponta a ponta)
+Test Files  1 passed (1)
+Tests  24 passed (24)
+Test Files  7 passed (7)
+Tests  25 passed (25)
+
+$ gh api .../check-runs  (GitGuardian na ponta do PR)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh api graphql  (estado da #198 e do Project)
+#198: OPEN
+sem item em Project
+```
+
+**Leitura do resultado:** PR #209 aberto para revisão, sem conflito e sem fechar issue; CI com os três jobs aprovados, com 24 testes de integração e 25 de ponta a ponta, e GitGuardian sem segredos. A #198 continua aberta e não está em Project. Não houve merge.

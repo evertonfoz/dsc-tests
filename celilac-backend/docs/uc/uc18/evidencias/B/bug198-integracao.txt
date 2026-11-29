@@ -1,0 +1,61 @@
+**O que foi executado:** integração do PR #209, CI da main e verificação local completa no commit de merge, com o banco temporário nº 4<br>
+**Data e hora UTC:** 2026-11-29T22:10:37Z<br>
+**Commit de base:** e9b0caaa166df702cd0ef2f5d081db0a1ea1b6f4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr merge 209 --merge --match-head-commit e9b0caa...  (executado antes; resultado consultado abaixo)
+PR #209: MERGED em 2026-11-29T22:08:51Z, commit de merge 2663a00
+pais do commit de merge: fa273df e9b0caa
+
+$ gh run view 46316123623  (CI da main)
+main em 2663a00: completed, success
+  Qualidade (lint, build, testes rápidos, método): success
+  Integração e E2E (PostgreSQL de testes): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+
+$ branch e issue
+branch remota da correção: e9b0caa
+#198: OPEN
+
+$ git rev-parse HEAD  (pasta de trabalho separada)
+2663a00bac3a38275fafe8cf2f83532c9795b0d4
+origin/main: 2663a00bac3a38275fafe8cf2f83532c9795b0d4
+arquivos alterados antes: 0
+
+(conexão: banco de testes na porta local 5448; senha pelo ambiente, não exibida)
+$ scripts/verify.sh --completo
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[07] Banco de testes acessível                                 OK    (0s)
+[08] Integração (banco real de testes)                        OK    (0s)
+[09] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (2s)
+----------------------------------------------------------------------
+RESULTADO: 9 passo(s), todos OK.
+código de saída do verify.sh: 0
+
+===== contagem de testes
+$ pnpm test (sem as falhas conhecidas)
+ Test Files  15 passed (15)
+      Tests  113 passed (113)
+$ pnpm test:integration
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+código de saída: 0
+
+$ pnpm test:e2e --exclude **/confirm-order.e2e-spec.ts
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+código de saída: 0
+
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** a `main` ficou em `2663a00`, com os três jobs da CI aprovados e a verificação local completa com 9 passos aprovados: 113 testes rápidos, 24 de integração e 25 de ponta a ponta, sem as falhas conhecidas. A verificação rodou em uma pasta de trabalho separada, no commit de merge; o commit de base do cabeçalho é o da pasta principal. Branch mantida; a #198 ainda estava aberta neste momento.
