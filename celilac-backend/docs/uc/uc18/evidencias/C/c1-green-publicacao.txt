@@ -1,0 +1,56 @@
+**O que foi executado:** Publicação do GREEN do adaptador C1: CI, GitGuardian, PR pronto para revisão e issue em revisão.<br>
+**Data e hora UTC:** 2026-11-29T23:30:24Z<br>
+**Commit de base:** ad71778bf5ec49295992ec9dcb0ea62946e3b5cc<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 211
+#211 [OPEN] rascunho: false | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0
+ponta: ad71778bf5ec49295992ec9dcb0ea62946e3b5cc
+https://github.com/evertonfoz/dsc-tests/pull/211
+
+$ git log --oneline origin/main..origin/feature/uc18-c1-adaptador-web
+ad71778 docs(uc18): registra o GREEN e as provas do adaptador C1 (refs #196)
+529231a test(auth): sem endereço configurado, a permissão fica desligada (refs #196)
+17750e2 feat(auth): permissão para a origem da tela (refs #196)
+ef44704 feat(auth): recusas e falhas do login no formato de erro da API (refs #196)
+0a22987 feat(auth): rota de login ligada ao serviço (refs #196)
+ca1f73d docs(uc18): registra o envio da decisão sobre o curinga (refs #196)
+49927b3 docs(uc18): registra a decisão sobre o curinga e a publicação do RED (refs #196)
+162d6d3 test(auth): curinga na origem não dá permissão (refs #196)
+c3e4700 docs(adr): define o que fazer com o curinga na origem permitida (refs #196)
+3e63f30 docs(uc18): registra o RED do adaptador C1 (refs #196)
+969b72b test(auth): permissão de origem para a tela, ainda falhando (refs #196)
+203d588 test(auth): rota de login, ainda falhando (refs #196)
+9ceb043 docs(uc18): registra o merge e o encerramento do adaptador C2 (refs #195)
+
+$ gh run view 46323324451 (CI do PR)
+conclusão: success | commit: ad71778bf5ec49295992ec9dcb0ea62946e3b5cc
+Integração e E2E (PostgreSQL de testes): success
+Smoke do Docker Compose (API + banco + run-checks): success
+Qualidade (lint, build, testes rápidos, método): success
+
+$ passos da verificação rápida no registro da CI
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:26:42.1486156Z [01] Lint                                                       OK    (1s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:26:43.9513821Z [02] Build                                                      OK    (1s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:26:47.7240965Z [03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (4s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:26:48.3237686Z [04] Testes dos validadores do método (estado e links)         OK    (1s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:26:48.3817073Z [05] Documentos: links e caminhos citados existem               OK    (0s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:26:48.5391315Z [06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:26:48.5404283Z RESULTADO: 6 passo(s), todos OK.
+
+$ totais de integração e E2E no registro da CI
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T23:26:54.9761359Z  Test Files  3 passed (3)
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T23:26:54.9762651Z       Tests  31 passed (31)
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T23:26:59.9286292Z  Test Files  8 passed (8)
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T23:26:59.9287372Z       Tests  26 passed (26)
+
+$ gh pr checks 211 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 196
+#196 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Review
+```
+
+**Leitura do resultado:** CI aprovada nos três jobs (31 testes de integração e 26 de ponta a ponta) e GitGuardian sem apontamento no commit `ad71778`. PR #211 pronto para revisão, sem revisão registrada no GitHub, e #196 em `In Review`. Nada foi integrado.
