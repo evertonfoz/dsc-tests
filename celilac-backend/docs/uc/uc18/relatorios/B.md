@@ -39,6 +39,9 @@ Autorizado por `evertonfoz` em 2026-11-29. Executado no commit de referência, e
 | 5 | Frontend: a quebra proposital é acusada | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-frontend-quebrado.txt` |
 | 6 | Frontend: testes passam depois de desfazer | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-frontend-restaurado.txt` |
 | 7 | Verificação local antes do commit dos registros | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-registros-verificacao.txt` |
+| 8 | Commit dos registros, envio, PR #201 e CI | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-registros-publicacao.txt` |
+| 9 | Conferência do PR #201 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-registros-antes-do-merge.txt` |
+| 10 | Integração do PR #201, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-registros-integracao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

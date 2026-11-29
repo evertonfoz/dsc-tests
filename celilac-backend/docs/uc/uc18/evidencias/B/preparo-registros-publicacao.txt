@@ -1,0 +1,19 @@
+**O que foi executado:** Com autorização de `evertonfoz`: commit, envio da branch `docs/uc18-preparo` e abertura do PR #201; estado conferido depois da CI<br>
+**Data e hora UTC:** 2026-11-29T17:39:09Z<br>
+**Commit de base:** 74e6b52075ed990b9ffbfc90fb9afbcd3b3e3ff5<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## commit enviado
+74e6b52 docs(uc18): registra a conclusão da base e o preparo dos testes (refs #179)
+## PR
+{"baseRefName":"main","changedFiles":15,"headRefName":"docs/uc18-preparo","isDraft":false,"issuesQueSeriamFechadas":0,"mergeStateStatus":"CLEAN","number":201,"state":"OPEN","url":"https://github.com/evertonfoz/dsc-tests/pull/201"}
+## verificações do PR
+GitGuardian Security Checks | pass | 1s
+Integração e E2E (PostgreSQL de testes) | pass | 39s
+Qualidade (lint, build, testes rápidos, método) | pass | 28s
+Smoke do Docker Compose (API + banco + run-checks) | pass | 58s
+```
+
+**Leitura do resultado:** O PR #201 está aberto, integrável, não integrado e não fecha issue. As três verificações da CI do backend e a do GitGuardian passaram.
