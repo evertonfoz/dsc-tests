@@ -1,0 +1,27 @@
+**O que foi executado:** Adaptador C2 (#195): login pelo serviço com os adaptadores reais e medição do tempo das duas recusas (ADR-024)<br>
+**Data e hora UTC:** 2026-11-29T22:47:40Z<br>
+**Commit de base:** e873ce5c38e2ee6c3faa0dbaaa23c6ece50d78e2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ node <script temporário de prova> (AuthService do AppModule compilado, banco celilac_c2_novo_test)
+login com a senha certa: aceito
+campos do usuário: email, id, name, role
+e-mail devolvido: pessoa@exemplo.com | perfil: admin
+cabeçalho do token: {"alg":"HS256","typ":"JWT"}
+campos do token: exp, iat, role, sub | validade em segundos: 3600
+sub igual ao id do usuário: true
+assinatura confere com o segredo configurado: true
+
+senha errada  -> InvalidCredentialsException: Invalid email or password.
+e-mail inexistente -> InvalidCredentialsException: Invalid email or password.
+
+tempo das recusas, 40 medições de cada, intercaladas (mediana | menor | maior, em ms)
+errada: 13.6 | 12.4 | 15.6
+inexistente: 13.4 | 12.5 | 27.3
+razão entre as medianas (inexistente / errada): 0.98
+código de saída: 0
+```
+
+**Leitura do resultado:** Com os adaptadores reais, o login aceitou o e-mail com espaços e maiúsculas, devolveu os quatro campos do usuário e um token HS256 com `sub`, `role`, `iat` e `exp`, válido por 3600 segundos e assinado com o segredo configurado. Senha errada e e-mail inexistente produziram a mesma recusa, com medianas próximas (razão 0,98). A medição vale para esta máquina e esta execução.

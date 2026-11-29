@@ -1,0 +1,38 @@
+**O que foi executado:** Adaptador C2 (#195): verificação local completa e totais por conjunto, no banco temporário com histórico<br>
+**Data e hora UTC:** 2026-11-29T22:48:29Z<br>
+**Commit de base:** e873ce5c38e2ee6c3faa0dbaaa23c6ece50d78e2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short src test
+e873ce5 refactor(auth): um só lugar para as regras do e-mail e da senha (refs #195)
+
+$ bash scripts/verify.sh --completo (banco celilac_test, com histórico, no servidor temporário)
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[07] Banco de testes acessível                                 OK    (0s)
+[08] Integração (banco real de testes)                        OK    (1s)
+[09] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (1s)
+----------------------------------------------------------------------
+RESULTADO: 9 passo(s), todos OK.
+código de saída: 0
+
+$ totais por conjunto (mesmos comandos do verify.sh)
+rápidos:       Test Files  20 passed (20)
+rápidos:            Tests  141 passed (141)
+integração:    Test Files  3 passed (3)
+integração:         Tests  31 passed (31)
+ponta a ponta: Test Files  7 passed (7)
+ponta a ponta:      Tests  25 passed (25)
+
+linhas em auth.users depois (os testes apagam o que criam): 0
+```
+
+**Leitura do resultado:** Os 9 passos passaram. Totais: 141 testes rápidos, 31 de integração e 25 de ponta a ponta, sem falhas; os testes de usuários não deixaram linhas no banco.

@@ -1,0 +1,70 @@
+**O que foi executado:** Adaptador C2 (#195): migration de usuários aplicada pelo comando de produção em um banco novo e em um banco com histórico, ambos no servidor temporário de testes<br>
+**Data e hora UTC:** 2026-11-29T22:47:09Z<br>
+**Commit de base:** e873ce5c38e2ee6c3faa0dbaaa23c6ece50d78e2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ pnpm build -> código de saída: 0
+
+===== 1. Banco novo (celilac_c2_novo_test)
+$ createdb celilac_c2_novo_test
+código de saída: 0
+$ pnpm migration:show:prod (antes)
+[ ] EnableUuidOssp1792519198707
+[ ] CreateOrders1792519198708
+[ ] CreateProductsTable1794255600000
+[ ] AddDeletedAtToProducts1794342000000
+[ ] CreateUsersTable1795990838196
+$ pnpm migration:run:prod
+0 migrations are already loaded in the database.
+5 migrations are new migrations must be executed.
+Migration EnableUuidOssp1792519198707 has been executed successfully.
+Migration CreateOrders1792519198708 has been executed successfully.
+Migration CreateProductsTable1794255600000 has been executed successfully.
+Migration AddDeletedAtToProducts1794342000000 has been executed successfully.
+Migration CreateUsersTable1795990838196 has been executed successfully.
+código de saída: 0
+$ pnpm migration:show:prod (depois)
+[X] 1 EnableUuidOssp1792519198707
+[X] 2 CreateOrders1792519198708
+[X] 3 CreateProductsTable1794255600000
+[X] 4 AddDeletedAtToProducts1794342000000
+[X] 5 CreateUsersTable1795990838196
+$ colunas e restrições de auth.users
+userId uuid nulo=NO
+name character varying(120) nulo=NO
+email text nulo=NO
+role character varying(5) nulo=NO
+passwordHash text nulo=NO
+CK_users_role | CHECK (((role)::text = ANY ((ARRAY['admin'::character varying, 'user'::character varying])::text[])))
+PK_users_userId | PRIMARY KEY ("userId")
+UQ_users_email | UNIQUE (email)
+
+===== 2. Banco com histórico (celilac_test)
+$ pnpm migration:show:prod (antes)
+[X] 3 EnableUuidOssp1792519198707
+[X] 4 CreateOrders1792519198708
+[X] 1 CreateProductsTable1794255600000
+[X] 2 AddDeletedAtToProducts1794342000000
+[ ] CreateUsersTable1795990838196
+products: 1 linha(s) | orders: 0 linha(s)
+$ pnpm migration:run:prod
+4 migrations are already loaded in the database.
+1 migrations are new migrations must be executed.
+Migration CreateUsersTable1795990838196 has been executed successfully.
+código de saída: 0
+$ pnpm migration:show:prod (depois)
+[X] 3 EnableUuidOssp1792519198707
+[X] 4 CreateOrders1792519198708
+[X] 1 CreateProductsTable1794255600000
+[X] 2 AddDeletedAtToProducts1794342000000
+[X] 5 CreateUsersTable1795990838196
+$ restrições de auth.users
+CK_users_role | CHECK (((role)::text = ANY ((ARRAY['admin'::character varying, 'user'::character varying])::text[])))
+PK_users_userId | PRIMARY KEY ("userId")
+UQ_users_email | UNIQUE (email)
+products: 1 linha(s) | orders: 0 linha(s)
+```
+
+**Leitura do resultado:** A *migration* aplicou do zero no banco novo (5 de 5) e, no banco com histórico, só a de usuários (4 já aplicadas), sem mudar a contagem de produtos e pedidos. Nos dois, `auth.users` ficou com chave primária, e-mail único e verificação do perfil.

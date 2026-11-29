@@ -1,0 +1,118 @@
+**O que foi executado:** Adaptador C2 (#195): mutações aplicadas uma a uma, com restauração; testes rápidos e integração de usuários no banco novo temporário<br>
+**Data e hora UTC:** 2026-11-29T22:49:40Z<br>
+**Commit de base:** e873ce5c38e2ee6c3faa0dbaaa23c6ece50d78e2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== M1: a conferência ignora os parâmetros gravados no resumo
+arquivo: src/infrastructure/security/argon2id-password.adapter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should use the parameters stored in the hash when it checks a password (CA14)
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M2: o resumo sem uso é gerado com uma iteração
+arquivo: src/infrastructure/security/argon2id-password.adapter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should use the same parameters for the unused hash when the adapter starts (CA04)
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M3: sal fixo em vez de aleatório
+arquivo: src/infrastructure/security/argon2id-password.adapter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should match only the original password when it is checked against its hash (CA14)
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M4: token válido por 2 horas
+arquivo: src/infrastructure/security/jwt-options.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should sign the token with the configured secret and one hour of validity when it is issued (CA15)
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M5: mínimo do segredo reduzido para 31
+arquivo: src/infrastructure/security/jwt-secret.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should refuse to start when the secret is missing or shorter than 32 characters (CA15): com 31 caracteres
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M6: segredo com exatamente 32 caracteres recusado (caracterização do RED)
+arquivo: src/infrastructure/security/jwt-secret.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should accept the secret when it has 32 characters (CA15)
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M7: o comando imprime a mensagem original da falha
+arquivo: src/scripts/create-user.runner.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should report the refusal without showing the password when the user cannot be created (CA16): falha inesperada
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M8: o comando termina com 0 ao recusar
+arquivo: src/scripts/create-user.runner.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should report the refusal without showing the password when the user cannot be created (CA16): e-mail já cadastrado
+  × should report the refusal without showing the password when the user cannot be created (CA16): dados inválidos
+  × should report the refusal without showing the password when the user cannot be created (CA16): falha inesperada
+  Tests  3 failed | 138 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M9: nome aceito com 121 caracteres
+arquivo: src/modules/auth/services/create-user.service.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should refuse the user when a field is above the limit (CA16): nome com 121 caracteres
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M10: e-mail sem conversão para minúsculas (regra comum ao login e à criação), testes rápidos
+arquivo: src/modules/auth/entities/user.rules.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should accept the email when it differs only in case and surrounding spaces (CA18)
+  Tests  1 failed | 140 passed (141)
+código de saída: 1 -> mutação detectada
+
+===== M11: a mesma mutação, integração de usuários
+arquivo: src/modules/auth/entities/user.rules.ts
+$ pnpm test:integration persistence/users
+  × should keep the existing user when the email is already registered (CA16)
+  × should store the email trimmed and in lower case when a user is created (CA16)
+  × should store the email when lower case makes it longer than the limit (CA16)
+  Tests  3 failed | 4 passed (7)
+código de saída: 1 -> mutação detectada
+
+===== M12: repositório deixa de traduzir o e-mail repetido
+arquivo: src/infrastructure/persistence/users/typeorm-users.repository.ts
+$ pnpm test:integration persistence/users
+  × should keep the existing user when the email is already registered (CA16)
+  × should refuse a second user when the email is already stored (CA14)
+  Tests  2 failed | 5 passed (7)
+código de saída: 1 -> mutação detectada
+
+===== M13: repositório sobrescreve o usuário de mesmo e-mail
+arquivo: src/infrastructure/persistence/users/typeorm-users.repository.ts
+$ pnpm test:integration persistence/users
+  × should keep the existing user when the email is already registered (CA16)
+  × should refuse a second user when the email is already stored (CA14)
+  Tests  2 failed | 5 passed (7)
+código de saída: 1 -> mutação detectada
+
+===== depois de restaurar
+$ git status --short src
+(sem mudanças)
+$ pnpm test --exclude **/orders.services.spec.ts
+  Tests  141 passed (141)
+código de saída: 0
+$ pnpm test:integration persistence/users
+  Tests  7 passed (7)
+código de saída: 0
+
+mutações: 13 | não detectadas: nenhuma
+```
+
+**Leitura do resultado:** As 13 mutações foram detectadas, e depois de restaurar o código não houve diferença e os testes voltaram a passar. A M6 valida o teste que passou de primeira no RED. As restrições da *migration* não foram mutadas: o RED mostrou os testes falhando sem elas. Uma primeira execução apontou M11 a M13 como não detectadas porque o ambiente dela misturava os nomes dos bancos e a trava do banco de testes pulou a integração; o ambiente foi corrigido e esta execução a substituiu.
