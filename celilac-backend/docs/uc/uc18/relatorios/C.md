@@ -1,6 +1,6 @@
 # Relatório da Fase C — UC18 Entrar com e-mail e senha
 
-> Siglas: UC (caso de uso), API (*Application Programming Interface*, interface de programação), ADR (*Architecture Decision Record*, registro de decisão arquitetural), CA (critério de aceite), RN (regra de negócio), PR (*Pull Request*, proposta de mudança), CI (integração contínua), JWT (*JSON Web Token*, credencial assinada), E2E (*end-to-end*, de ponta a ponta), UUID (*Universally Unique Identifier*, identificador único), RED (teste falhando pelo comportamento ausente), C1 (adaptador web) e C2 (adaptador de persistência e segurança).
+> Siglas: UC (caso de uso), API (*Application Programming Interface*, interface de programação), ADR (*Architecture Decision Record*, registro de decisão arquitetural), CA (critério de aceite), RN (regra de negócio), PR (*Pull Request*, proposta de mudança), CI (integração contínua), JWT (*JSON Web Token*, credencial assinada), E2E (*end-to-end*, de ponta a ponta), UUID (*Universally Unique Identifier*, identificador único), RED (teste falhando pelo comportamento ausente), GREEN (código que faz os testes passarem), HTTP (*Hypertext Transfer Protocol*, protocolo de comunicação da web), DTO (*Data Transfer Object*, objeto que transporta dados), CORS (*Cross-Origin Resource Sharing*, permissão para uma página de outro endereço chamar a API), C1 (adaptador web) e C2 (adaptador de persistência e segurança).
 
 | Campo | Valor |
 |---|---|
@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #195 (C2), #196 (C1) |
-| Branch / PR | `feature/uc18-c2-persistencia-e-seguranca` / #210 (integrado) |
-| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5`; merge `476a0d0` |
+| Branch / PR | C2: `feature/uc18-c2-persistencia-e-seguranca` / #210 (integrado); C1: `feature/uc18-c1-adaptador-web` / #211 (rascunho) |
+| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5`; merge `476a0d0`. C1: partida `476a0d0`; RED `203d588`, `969b72b` e `162d6d3`; complemento da ADR-018 `c3e4700` |
 
 ## 1. Objetivo da fase
 Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do JWT (C2) e à web (C1), somente no necessário para a tela chamar a API. A [ADR-023](../../../adr/ADR-023-adaptadores-alem-do-modulo-3-uc18.md) declara esta fase como trabalho além do módulo 3 e permite iniciá-la com a fase B aberta.
@@ -31,6 +31,30 @@ Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do
 - **Revisão:** `evertonfoz` declarou ter revisado o PR #210 e autorizou a integração e o encerramento da #195 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
 - **Executado nesta fase:** PR #210 integrado no commit `476a0d0`; CI da `main` com os três jobs aprovados e verificação local completa com 10 passos aprovados (141 testes rápidos, 31 de integração e 25 de ponta a ponta). Branch mantida.
 - **Executado nesta fase:** #195 encerrada como concluída e movida para `Done`. **Adaptador C2 integrado.**
+
+### 2.1. Adaptador web (C1)
+- **Executado nesta fase:** branch do C1 criada a partir da `main` (`476a0d0`, CI aprovada) e #196 movida para `In Progress`.
+- **Executado nesta fase (RED):** testes em dois commits (rota `203d588` e permissão de origem `969b72b`), com o código mínimo para compilar: a rota existe e não chama o serviço, e a função de permissão de origem não faz nada. Lint e build aprovados. Testes rápidos: 156 executados, 12 falharam por asserção e 144 passaram. E2E do login: 1 executado e falhou por asserção, no banco temporário de testes.
+- **Caracterização, não RED:** os 4 testes que negam a permissão (outra origem; variável ausente; variável vazia; curinga) passaram de primeira. A validação por mutação fica para o GREEN. **Aguardando evidência.**
+- **Executado nesta fase:** PR #211 aberto em rascunho; a CI falhou nos testes rápidos e no E2E, como esperado; integração (31 testes) e smoke do Docker Compose passaram; o GitGuardian não apontou segredo.
+
+| Teste | Tipo | Situação no RED |
+|---|---|---|
+| `should answer 200 with the token and the user when the login succeeds (CA12)` | rápido | falhou |
+| `should answer 400 without calling the service when a field is missing or not text (CA12)` (5 casos) | rápido | falharam |
+| `should answer 400 in the same format when the core refuses the login data (CA12)` | rápido | falhou |
+| `should answer 401 when the credentials are refused (CA12)` | rápido | falhou |
+| `should answer 500 without the cause when the user lookup fails (CA12)` | rápido | falhou |
+| `should log the cause on the server when the user lookup fails (CA12)` | rápido | falhou |
+| `should answer a generic 500 when an unexpected failure happens (CA12)` | rápido | falhou |
+| `should allow the configured origin when it calls the login (CA13)` | rápido | falhou |
+| `should not allow another origin when it calls the login (CA13)` | rápido | passou (caracterização) |
+| `should not allow any origin when the variable is missing (CA13)` (2 casos) | rápido | passaram (caracterização) |
+| `should not allow any origin when the variable is the wildcard (CA13)` | rápido | passou (caracterização) |
+| `should answer 200 with a token when a registered user sends valid credentials (CA12)` | E2E | falhou |
+
+- **Documentado:** `evertonfoz` decidiu em 2026-11-29 que `CORS_ORIGIN=*` vale como variável ausente; registrado como complemento da [ADR-018](../../../adr/ADR-018-origem-permitida-no-cors-uc18.md) (`c3e4700`).
+- **Executado nesta fase:** teste do curinga acrescentado (`162d6d3`). Testes rápidos: 157 executados, 12 falharam por asserção e 145 passaram. O E2E não mudou.
 
 ## 3. Plano do C2 (aprovado)
 
@@ -109,6 +133,10 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 | 13 | C2: conferência do PR #210 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-antes-do-merge.txt` |
 | 14 | C2: integração, CI da `main` e verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-integracao.txt` |
 | 15 | C2: encerramento | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-encerramento.txt` |
+| 16 | C1: branch, issue e Project | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-inicio.txt` |
+| 17 | C1: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-red.txt` |
+| 18 | C1: PR de rascunho, CI e GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-publicacao.txt` |
+| 19 | C1: teste do curinga na origem permitida | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-curinga.txt` |
 
 ## 5. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -126,8 +154,14 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 - Testes acrescentados à lista da seção 3.4, durante o RED: verificação do perfil no banco; resumo fora do formato (proposta 3); parâmetros gravados no resumo (ADR-013); e-mail que cresce em minúsculas (ADR-025); valores no limite; leitura das variáveis do comando.
 - Hipótese a confirmar: o nome é conferido e gravado como informado, sem retirar espaços das pontas; a ADR-025 não trata disso.
 
+- C1: a resposta de sucesso usa `access_token` (contrato da especificação, seção 11); o núcleo devolve `accessToken`, e a conversão fica no adaptador web.
+- C1: o DTO confere somente se os campos são texto. Vazio e tamanho continuam no núcleo, cuja recusa vira 400 no formato da ADR-016.
+
 ## 7. Pendências e riscos
 - Tamanho do PR: 1.042 linhas alteradas, 492 delas de testes. Referência: cerca de 300. As estimativas anteriores (800 e depois 950) ficaram abaixo.
 - Depois da integração, quem desenvolve precisa definir `JWT_SECRET` no `.env`.
 - O tempo das duas recusas foi medido em uma máquina e uma execução (medianas de 13,6 ms e 13,4 ms); não é um teste da suíte.
 - O nome do banco `celilac_test` é exigido pelo teste de produtos, o que impede rodar a integração inteira em um banco com outro nome.
+- C1: a descrição do PR #211 ainda informa os números do primeiro RED (16 testes, 3 de caracterização); será atualizada no GREEN.
+- C1: o RED já soma 327 linhas de código e testes, acima da referência de 300; o GREEN vai aumentar.
+- Achado fora do C1: a conferência de tipos sobre toda a base (`tsc --noEmit`) mostra 16 erros em testes antigos e na configuração do E2E. Lint, build e a verificação local não os acusam. Os arquivos do C1 não têm erros. Não foi corrigido.

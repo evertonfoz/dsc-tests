@@ -1,0 +1,60 @@
+**O que foi executado:** Publicação do RED do adaptador C1: PR em rascunho, CI, GitGuardian e issue.<br>
+**Data e hora UTC:** 2026-11-29T23:08:45Z<br>
+**Commit de base:** 3e63f305d36bb122462284f9f23bcc6e5f84dd0d<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 211
+#211 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18
+ponta: 3e63f305d36bb122462284f9f23bcc6e5f84dd0d
+https://github.com/evertonfoz/dsc-tests/pull/211
+
+$ git log --oneline origin/main..origin/feature/uc18-c1-adaptador-web
+3e63f30 docs(uc18): registra o RED do adaptador C1 (refs #196)
+969b72b test(auth): permissão de origem para a tela, ainda falhando (refs #196)
+203d588 test(auth): rota de login, ainda falhando (refs #196)
+9ceb043 docs(uc18): registra o merge e o encerramento do adaptador C2 (refs #195)
+
+$ gh run view 46321467345 (CI do PR)
+conclusão: failure | commit: 3e63f305d36bb122462284f9f23bcc6e5f84dd0d
+Qualidade (lint, build, testes rápidos, método): failure | passo que falhou: Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)
+Smoke do Docker Compose (API + banco + run-checks): success
+Integração e E2E (PostgreSQL de testes): failure | passo que falhou: E2E (banco de testes, sem as falhas conhecidas)
+
+$ passos da verificação rápida no registro da CI
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:06:48.5614850Z [01] Lint                                                       OK    (0s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:06:51.4418615Z [02] Build                                                      OK    (3s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:06:57.6244563Z [03] Testes rápidos (sem as falhas conhecidas, ADR-001)        FALHOU (6s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:06:58.4642372Z [04] Testes dos validadores do método (estado e links)         OK    (1s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:06:58.5528551Z [05] Documentos: links e caminhos citados existem               OK    (0s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:06:58.7726036Z [06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T23:06:58.7728733Z RESULTADO: 1 de 6 passo(s) falharam:
+
+$ testes rápidos reprovados que o registro da CI detalha (o passo mostra só o fim da saída)
+should answer 400 in the same format when the core refuses the login data (CA12) | AssertionError: expected 201 to be 400
+should answer 400 without calling the service when a field is missing or not text (CA12): e-mail que é número | AssertionError: expected 201 to be 400
+should answer 400 without calling the service when a field is missing or not text (CA12): sem corpo | AssertionError: expected 201 to be 400
+should answer 400 without calling the service when a field is missing or not text (CA12): sem e-mail | AssertionError: expected 201 to be 400
+should answer 400 without calling the service when a field is missing or not text (CA12): sem senha | AssertionError: expected 201 to be 400
+should answer 400 without calling the service when a field is missing or not text (CA12): senha que é lista | AssertionError: expected 201 to be 400
+should answer 401 when the credentials are refused (CA12) | AssertionError: expected 201 to be 401
+should answer 500 without the cause when the user lookup fails (CA12) | AssertionError: expected 201 to be 500
+should answer a generic 500 when an unexpected failure happens (CA12) | AssertionError: expected 201 to be 500
+should log the cause on the server when the user lookup fails (CA12) | AssertionError: expected '' to contain 'detalhe interno do banco'
+
+$ totais de integração e E2E no registro da CI
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T23:07:01.3205191Z  Test Files  3 passed (3)
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T23:07:01.3206383Z       Tests  31 passed (31)
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T23:07:05.0585319Z      × should answer 200 with a token when a registered user sends valid credentials (CA12) 44ms
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T23:07:06.0615244Z  Test Files  1 failed | 7 passed (8)
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T23:07:06.0616638Z       Tests  1 failed | 25 passed (26)
+
+$ gh pr checks 211 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 196
+#196 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** PR #211 em rascunho, com a CI reprovada como esperado nos testes rápidos e no E2E, pelos testes do C1; os 31 testes de integração e o smoke do Docker Compose passaram, e o GitGuardian não acusou nada. O registro da CI detalha 10 dos 12 testes rápidos reprovados, porque o passo mostra só o fim da saída; os outros 2 aparecem na execução local (`c1-red.txt`). A #196 está em `In Progress`.
