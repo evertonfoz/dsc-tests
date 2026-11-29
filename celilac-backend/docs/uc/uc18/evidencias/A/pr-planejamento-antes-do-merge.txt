@@ -1,0 +1,30 @@
+**O que foi executado:** Antes da integração do PR #197: verificação local do frontend na branch atualizada com a `main` (ADR-007 do frontend) e verificações do PR<br>
+**Data e hora UTC:** 2026-11-29T15:55:09Z<br>
+**Commit de base:** f7d0d7b9cd5082ac0706d6ac636e6fa87efb1659<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## branch atualizada com a main
+docs/uc18-planejamento
+origin/main contida na branch
+## frontend
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+## verificações do PR
+GitGuardian Security Checks	pass	1s
+Integração e E2E (PostgreSQL de testes)	pass	41s
+Qualidade (lint, build, testes rápidos, método)	pass	26s
+Smoke do Docker Compose (API + banco + run-checks)	pass	1m1s
+```
+
+**Leitura do resultado:** A verificação local do frontend e as verificações do PR passaram antes da integração.

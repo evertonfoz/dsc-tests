@@ -1,0 +1,88 @@
+**O que foi executado:** Os mesmos testes rápidos, 100 vezes, em uma cópia isolada da `main` (sem as dependências novas), fora do repositório<br>
+**Data e hora UTC:** 2026-11-29T16:19:12Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+cópia isolada da main: 071416508111a6c0cefcbcde506285e374af5390
+ocorrências de @nestjs/jwt no package.json desta cópia: 0
+## execução 26 falhou
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), erros na fronteira > should answer 500 with a generic message when listing fails, without leaking details (CA09)
+Error: expected 500 "Internal Server Error", got 404 "Not Found"
+      Tests  1 failed | 98 passed (99)
+## execução 31 falhou
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), erros na fronteira > should answer 400 in the single ValidationPipe format for ?limit=abc without calling the service (CA06)
+AssertionError: expected {} to match object { statusCode: 400, …(1) }
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço simulado > should return 500 with a generic message and no cause details (CA10)
+Error: expected 500 "Internal Server Error", got 400 "Bad Request"
+      Tests  2 failed | 97 passed (99)
+## execução 32 falhou
+ FAIL  src/modules/products/controllers/products.controller.spec.ts > ProductsController (HTTP) > should not expose internal properties from domain/service in the HTTP response
+Error: expected 201 "Created", got 400 "Bad Request"
+ FAIL  src/modules/products/controllers/products.error-mapping.spec.ts > ProductsController — mapeamento de erros do núcleo (HTTP) > should reject a blank name at the HTTP boundary without calling the service (400)
+AssertionError: expected {} to deeply equal ObjectContaining{…}
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 200 with only productId and the new name, and persist it (CA01, CA02, CA03)
+Error: expected 200 "OK", got 400 "Bad Request"
+      Tests  3 failed | 96 passed (99)
+## execução 33 falhou
+ FAIL  src/modules/products/controllers/products.remove.controller.spec.ts > DELETE /products/:productId (UC16), com serviço real e repositório em memória > should return 404 on the second of two consecutive removals (CA08, RN07)
+Error: expected 204 "No Content", got 400 "Bad Request"
+      Tests  1 failed | 98 passed (99)
+## execução 38 falhou
+ FAIL  src/modules/products/controllers/products.error-mapping.spec.ts > ProductsController — mapeamento de erros do núcleo (HTTP) > should accept a name with exactly 120 characters at the HTTP boundary (201)
+Error: expected 201 "Created", got 400 "Bad Request"
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), erros na fronteira > should answer 400 in the single ValidationPipe format for ?page=1.5 without calling the service (CA06)
+AssertionError: expected {} to match object { statusCode: 400, …(1) }
+      Tests  2 failed | 97 passed (99)
+## execução 39 falhou
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 400 in the ValidationPipe format for a name that is only spaces and keep the old name (CA08)
+AssertionError: expected undefined to be 400 // Object.is equality
+      Tests  1 failed | 98 passed (99)
+## execução 40 falhou
+ FAIL  src/modules/products/controllers/products.error-mapping.spec.ts > ProductsController — mapeamento de erros do núcleo (HTTP) > should map InvalidProductNameException to 400 at the HTTP boundary
+AssertionError: expected {} to deeply equal { statusCode: 400, …(2) }
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 400 in the ValidationPipe format for a name that is 121 characters and keep the old name (CA08)
+AssertionError: expected undefined to be 400 // Object.is equality
+      Tests  2 failed | 97 passed (99)
+## execução 41 falhou
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 200 with only productId and the new name, and persist it (CA01, CA02, CA03)
+Error: expected 200 "OK", got 400 "Bad Request"
+      Tests  1 failed | 98 passed (99)
+## execução 42 falhou
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), erros na fronteira > should answer 400 in the single ValidationPipe format for ?page=1.5 without calling the service (CA06)
+AssertionError: expected {} to match object { statusCode: 400, …(1) }
+ FAIL  src/modules/products/controllers/products.remove.controller.spec.ts > DELETE /products/:productId (UC16), com serviço real e repositório em memória > should ignore any body sent with the request (CA10, FA04)
+Error: expected 200 "OK", got 400 "Bad Request"
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should ignore productId and deletedAt sent in the body (CA04, FA05)
+Error: expected 200 "OK", got 400 "Bad Request"
+      Tests  3 failed | 96 passed (99)
+## execução 46 falhou
+ FAIL  src/modules/products/controllers/products.remove.controller.spec.ts > DELETE /products/:productId (UC16), com serviço real e repositório em memória > should return 404 for an already removed product and keep its deletedAt (CA08, FA02)
+Error: expected 404 "Not Found", got 400 "Bad Request"
+      Tests  1 failed | 98 passed (99)
+## execução 55 falhou
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 400 in the ValidationPipe format for a name that is only spaces and keep the old name (CA08)
+Error: expected 400 "Bad Request", got 404 "Not Found"
+      Tests  1 failed | 98 passed (99)
+## execução 58 falhou
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 404 for a removed product and leave it unchanged (CA06)
+AssertionError: expected undefined to be 'ProductNotFoundException' // Object.is equality
+      Tests  1 failed | 98 passed (99)
+## execução 61 falhou
+ FAIL  src/modules/products/controllers/products.error-mapping.spec.ts > ProductsController — mapeamento de erros do núcleo (HTTP) > should reject a name longer than 120 characters at the HTTP boundary (400)
+AssertionError: expected {} to deeply equal ObjectContaining{…}
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), erros na fronteira > should answer 400 in the single ValidationPipe format for ?limit=101 without calling the service (CA06)
+AssertionError: expected {} to match object { statusCode: 400, …(1) }
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 200 with only productId and the new name, and persist it (CA01, CA02, CA03)
+Error: expected 200 "OK", got 400 "Bad Request"
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should ignore productId and deletedAt sent in the body (CA04, FA05)
+Error: expected 200 "OK", got 400 "Bad Request"
+## execução 68 falhou
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 400 in the ValidationPipe format for a name that is empty and keep the old name (CA08)
+Error: expected 200 "OK", got 404 "Not Found"
+      Tests  1 failed | 98 passed (99)
+## resultado: 14 falha(s) em 100 execuções dos testes rápidos
+```
+
+**Leitura do resultado:** Sem as dependências novas, 14 das 100 execuções falharam. A instabilidade já existia na `main`; a diferença entre 10 e 14 não permite concluir que uma versão falha menos que a outra.

@@ -1,0 +1,63 @@
+**O que foi executado:** Resumo de 100 rodadas dos testes rápidos (sem o arquivo de falhas conhecidas de pedidos), executadas logo antes em uma cópia isolada da main, com um gancho de diagnóstico; nomes de outros programas da máquina e corpos das respostas foram omitidos<br>
+**Data e hora UTC:** 2026-11-29T16:55:04Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+--- gancho de diagnóstico usado (só na cópia isolada; caminho do registro omitido)
+// Diagnóstico temporário, só na cópia isolada: marca as respostas dos servidores abertos pelo
+// próprio processo de teste e registra qualquer resposta recebida sem essa marca.
+import http from 'node:http';
+import { appendFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import request from 'supertest';
+import { expect } from 'vitest';
+const LOG = '<pasta temporária>/diag.jsonl';
+const MARCA = String(process.pid) + '-' + Math.random().toString(36).slice(2);
+if (!globalThis.__diagMarca) {
+  const emit = http.Server.prototype.emit;
+  http.Server.prototype.emit = function (evento, ...args) {
+    if (evento === 'request') args[1].setHeader('x-diag-teste', globalThis.__diagMarca);
+    return emit.call(this, evento, ...args);
+  };
+}
+globalThis.__diagMarca = MARCA;
+const original = request.Test.prototype.assert;
+request.Test.prototype.assert = function (resError, res, fn) {
+  if (res?.headers?.['x-diag-teste'] !== globalThis.__diagMarca) {
+    const porta = new URL(this.url).port;
+    let donos = '';
+    try { donos = execFileSync('lsof', ['-nP', '-iTCP:' + porta, '-sTCP:LISTEN', '-Fcn'], { encoding: 'utf8' }); } catch {}
+    appendFileSync(LOG, JSON.stringify({ arquivo: expect.getState().testPath?.split('/').pop(), status: res?.status ?? null, erro: resError ? String(resError.code ?? resError.message) : null, express: res?.headers?.['x-powered-by'] === 'Express', donos, meuPid: process.pid }) + '\n');
+  }
+  return original.call(this, resError, res, fn);
+};
+
+--- 100 rodadas com as especificações da main (await app.init())
+rodadas: 100 | com falha: 8
+rodada falhou | recebeu resposta que não veio da API do teste | rodadas
+          sim |                                             sim | 7
+          sim |                                             não | 1
+          não |                                             sim | 0
+          não |                                             não | 92
+respostas que não vieram da API do teste: 11
+  com a porta ocupada por outro processo em 127.0.0.1: 11
+  vindas de outro programa que também usa Express: 1
+  códigos recebidos: {200: 1, 400: 8, 401: 1, 404: 1}
+mensagens de erro nas rodadas com falha:
+  2  AssertionError: expected {} to match object { statusCode: 400, …(1) }
+  2  Error: expected 200 "OK", got 400 "Bad Request"
+  2  Error: expected 201 "Created", got 400 "Bad Request"
+  1  Error: expected 500 "Internal Server Error", got 404 "Not Found"
+  1  Error: expected 404 "Not Found", got 200 "OK"
+  1  Error: expected 200 "OK", got 401 "Unauthorized"
+  1  AssertionError: expected {} to deeply equal { statusCode: 400, …(2) }
+  1  Error: expected 404 "Not Found", got 400 "Bad Request"
+  1  Error: Test timed out in 5000ms.
+--- rodada 99: falhou sem resposta registrada
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 200 with only productId and the new name, and persist it (CA01, CA02, CA03)
+Error: Test timed out in 5000ms.
+```
+
+**Leitura do resultado:** Das 8 rodadas com falha, 7 receberam resposta de outro processo da máquina, que escutava em 127.0.0.1 a porta dada ao servidor do teste; nenhuma rodada aprovada recebeu resposta assim (11 respostas no total, uma delas de outro programa que também usa Express). A oitava falha é um estouro de 5 segundos sem resposta registrada: é compatível com um programa que aceita a conexão e não responde, mas isso NÃO foi provado, porque o gancho só registra pedidos que recebem resposta. Uma medição anterior de 100 rodadas, com um gancho que reconhecia a API pelo cabeçalho do Express, teve 13 falhas, 12 delas com resposta alheia; ela foi substituída por esta.

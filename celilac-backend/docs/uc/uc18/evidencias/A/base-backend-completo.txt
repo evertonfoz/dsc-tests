@@ -1,0 +1,23 @@
+**O que foi executado:** `bash scripts/verify.sh --completo`, em `celilac-backend/`, com as variáveis `TEST_DB_*` apontando para o contêiner temporário (porta 5445)<br>
+**Data e hora UTC:** 2026-11-29T16:09:49Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (2s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[07] Banco de testes acessível                                 OK    (0s)
+[08] Integração (banco real de testes)                        OK    (1s)
+[09] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (1s)
+----------------------------------------------------------------------
+RESULTADO: 9 passo(s), todos OK.
+```
+
+**Leitura do resultado:** Linha de base do backend antes de qualquer código do UC18. As falhas conhecidas do exercício de pedidos ficam excluídas (ADR-001).

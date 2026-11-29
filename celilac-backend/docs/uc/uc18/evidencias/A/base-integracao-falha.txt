@@ -1,0 +1,35 @@
+**O que foi executado:** Repetição do teste de integração que falhou, no contêiner temporário já usado pelos testes de ponta a ponta, e leitura do banco<br>
+**Data e hora UTC:** 2026-11-29T16:10:13Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+## repetição só do teste que falhou
+ FAIL  src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts > TypeOrmProductsRepository — persistência real no PostgreSQL > should revert and reapply the UC13 migration, keeping existing products (CA11)
+TypeORMError: No migration CreateOrders1792519198708 was found in the source code. Make sure you have this migration in your codebase and its included in the connection options.
+ ❯ MigrationExecutor.undoLastMigration node_modules/.pnpm/typeorm@1.1.2_pg@8.23.1_supports-color@7.2.0_ts-node@10.9.2_@types+node@24.19.0_typescript@6.0.3_/src/migration/MigrationExecutor.ts:439:18
+ ❯ DataSource.undoLastMigration node_modules/.pnpm/typeorm@1.1.2_pg@8.23.1_supports-color@7.2.0_ts-node@10.9.2_@types+node@24.19.0_typescript@6.0.3_/src/data-source/DataSource.ts:424:8
+ ❯ src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts:213:7
+    211|     try {
+    212|       // Banco de testes validado em beforeAll (TEST_DB_ALLOW_DESTRUCT…
+    213|       await dataSource.undoLastMigration();
+       |       ^
+    214|       expect(await columnExists()).toBe(false);
+    215|     } finally {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  13:10:14
+   Duration  528ms (transform 61ms, setup 0ms, import 351ms, tests 96ms, environment 0ms)
+[ELIFECYCLE] Command failed with exit code 1.
+## última migration registrada no banco temporário
+5|CreateOrders1792519198708
+## tabelas e coluna depois da repetição
+migrations
+productId
+name
+deletedAt
+```
+
+**Leitura do resultado:** A falha se repete em um banco que já recebeu as migrations do teste de ponta a ponta. Nenhum código do UC18 existe neste momento.

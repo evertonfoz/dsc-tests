@@ -1,0 +1,37 @@
+**O que foi executado:** Resumo das rodadas dos testes rápidos (sem o arquivo de falhas conhecidas de pedidos) com o servidor de cada teste escutando só em 127.0.0.1, executadas em uma cópia isolada da main; a mudança não foi aplicada no repositório<br>
+**Data e hora UTC:** 2026-11-29T16:55:04Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+--- mudança aplicada somente na cópia isolada
+src/modules/products/controllers/products.controller.spec.ts: -    await app.init();
+src/modules/products/controllers/products.controller.spec.ts: +    await app.listen(0, '127.0.0.1');
+src/modules/products/controllers/products.error-mapping.spec.ts: -    await app.init();
+src/modules/products/controllers/products.error-mapping.spec.ts: +    await app.listen(0, '127.0.0.1');
+src/modules/products/controllers/products.get.controller.spec.ts: -  await app.init();
+src/modules/products/controllers/products.get.controller.spec.ts: +  await app.listen(0, '127.0.0.1');
+src/modules/products/controllers/products.list.controller.spec.ts: -  await app.init();
+src/modules/products/controllers/products.list.controller.spec.ts: +  await app.listen(0, '127.0.0.1');
+src/modules/products/controllers/products.remove.controller.spec.ts: -  await app.init();
+src/modules/products/controllers/products.remove.controller.spec.ts: +  await app.listen(0, '127.0.0.1');
+src/modules/products/controllers/products.update.controller.spec.ts: -  await app.init();
+src/modules/products/controllers/products.update.controller.spec.ts: +  await app.listen(0, '127.0.0.1');
+src/modules/products/products.integration.spec.ts: -    await app.init();
+src/modules/products/products.integration.spec.ts: +    await app.listen(0, '127.0.0.1');
+
+--- 200 rodadas com a mudança, mesmo gancho de diagnóstico
+rodadas: 200 | com falha: 0
+rodada falhou | recebeu resposta que não veio da API do teste | rodadas
+          sim |                                             sim | 0
+          sim |                                             não | 0
+          não |                                             sim | 0
+          não |                                             não | 200
+respostas que não vieram da API do teste: 0
+
+--- 200 rodadas anteriores com a mesma mudança (primeira versão do gancho)
+rodadas: 200 | com falha: 0
+```
+
+**Leitura do resultado:** Com a mudança, 400 rodadas em duas medições de 200, sem nenhuma falha; na medição com o gancho preciso, nenhuma resposta veio de fora da API do teste. Os testes de ponta a ponta e de integração não foram medidos com a mudança, e o comportamento no Linux da integração contínua não foi testado.

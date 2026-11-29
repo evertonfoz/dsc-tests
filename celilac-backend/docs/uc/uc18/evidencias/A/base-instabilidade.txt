@@ -1,0 +1,83 @@
+**O que foi executado:** Testes rápidos do backend repetidos 100 vezes na branch `chore/uc18-base`, após a falha única registrada em `base-depois-backend.txt`<br>
+**Data e hora UTC:** 2026-11-29T16:16:57Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## execução 2 falhou
+ ❯ src/modules/products/controllers/products.error-mapping.spec.ts (5 tests | 1 failed) 230ms
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts (12 tests | 1 failed) 5259ms
+ FAIL  src/modules/products/controllers/products.error-mapping.spec.ts > ProductsController — mapeamento de erros do núcleo (HTTP) > should reject a blank name at the HTTP boundary without calling the service (400)
+AssertionError: expected {} to deeply equal ObjectContaining{…}
+ ❯ src/modules/products/controllers/products.error-mapping.spec.ts:62:27
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should ignore productId and deletedAt sent in the body (CA04, FA05)
+Error: Test timed out in 5000ms.
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts:68:3
+      Tests  2 failed | 97 passed (99)
+## execução 3 falhou
+ ❯ src/modules/products/controllers/products.get.controller.spec.ts (5 tests | 1 failed) 185ms
+ FAIL  src/modules/products/controllers/products.get.controller.spec.ts > GET /products/:productId (UC14), com serviço real e repositório em memória > should return 404 in the domain error format when the product does not exist (CA03)
+Error: expected 404 "Not Found", got 400 "Bad Request"
+ ❯ src/modules/products/controllers/products.get.controller.spec.ts:65:8
+      Tests  1 failed | 98 passed (99)
+## execução 5 falhou
+ ❯ src/modules/products/controllers/products.list.controller.spec.ts (13 tests | 1 failed) 202ms
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts (12 tests | 1 failed) 215ms
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), com serviço real e repositório em memória > should return 200 with the page envelope and only productId and name per item (CA01, CA07)
+Error: expected 200 "OK", got 400 "Bad Request"
+ ❯ src/modules/products/controllers/products.list.controller.spec.ts:54:8
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 400 in the ValidationPipe format for a name that is not a string and keep the old name (CA08)
+AssertionError: expected undefined to be 400 // Object.is equality
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts:144:40
+      Tests  2 failed | 97 passed (99)
+## execução 6 falhou
+ ❯ src/modules/products/controllers/products.list.controller.spec.ts (13 tests | 2 failed) 221ms
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), erros na fronteira > should answer 400 in the single ValidationPipe format for ?page=0 without calling the service (CA06)
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), erros na fronteira > should answer 400 in the single ValidationPipe format for ?limit=101 without calling the service (CA06)
+AssertionError: expected {} to match object { statusCode: 400, …(1) }
+ ❯ src/modules/products/controllers/products.list.controller.spec.ts:130:29
+      Tests  2 failed | 97 passed (99)
+## execução 8 falhou
+ ❯ src/modules/products/controllers/products.get.controller.spec.ts (5 tests | 1 failed) 171ms
+ FAIL  src/modules/products/controllers/products.get.controller.spec.ts > GET /products/:productId (UC14), com serviço real e repositório em memória > should return 404 in the domain error format when the product does not exist (CA03)
+Error: expected 404 "Not Found", got 400 "Bad Request"
+ ❯ src/modules/products/controllers/products.get.controller.spec.ts:65:8
+      Tests  1 failed | 98 passed (99)
+## execução 11 falhou
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts (12 tests | 1 failed) 174ms
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 200 with only productId and the new name, and persist it (CA01, CA02, CA03)
+Error: expected 200 "OK", got 400 "Bad Request"
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts:64:8
+      Tests  1 failed | 98 passed (99)
+## execução 14 falhou
+ ❯ src/modules/products/products.integration.spec.ts (2 tests | 1 failed) 103ms
+ FAIL  src/modules/products/products.integration.spec.ts > POST /products — integração > deve rejeitar nome vazio na fronteira HTTP
+AssertionError: expected undefined to be 400 // Object.is equality
+ ❯ src/modules/products/products.integration.spec.ts:89:38
+      Tests  1 failed | 98 passed (99)
+## execução 23 falhou
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts (12 tests | 1 failed) 231ms
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 400 in the ValidationPipe format for a name that is only spaces and keep the old name (CA08)
+AssertionError: expected undefined to be 'Leite sem lactose' // Object.is equality
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts:150:32
+      Tests  1 failed | 98 passed (99)
+## execução 24 falhou
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts (12 tests | 1 failed) 251ms
+ FAIL  src/modules/products/controllers/products.update.controller.spec.ts > PUT /products/:productId (UC15), com serviço real e repositório em memória > should return 400 in the ValidationPipe format for a name that is only spaces and keep the old name (CA08)
+AssertionError: expected undefined to be 400 // Object.is equality
+ ❯ src/modules/products/controllers/products.update.controller.spec.ts:144:40
+      Tests  1 failed | 98 passed (99)
+## execução 25 falhou
+ ❯ src/modules/products/controllers/products.remove.controller.spec.ts (7 tests | 2 failed) 195ms
+ FAIL  src/modules/products/controllers/products.remove.controller.spec.ts > DELETE /products/:productId (UC16), com serviço real e repositório em memória > should return 204 without a body and make the product disappear (CA01, CA02)
+Error: expected 204 "No Content", got 400 "Bad Request"
+ ❯ src/modules/products/controllers/products.remove.controller.spec.ts:55:8
+ FAIL  src/modules/products/controllers/products.remove.controller.spec.ts > DELETE /products/:productId (UC16), com serviço real e repositório em memória > should return 404 in the domain error format when the product does not exist (CA07, FA01)
+Error: expected 404 "Not Found", got 400 "Bad Request"
+ ❯ src/modules/products/controllers/products.remove.controller.spec.ts:78:8
+      Tests  2 failed | 97 passed (99)
+## resultado: 10 falha(s) em 100 execuções dos testes rápidos
+```
+
+**Leitura do resultado:** 10 das 100 execuções falharam, em testes de controle de produtos, com respostas trocadas ou vazias e um estouro de tempo. É o sintoma descrito na issue #27.

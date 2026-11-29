@@ -1,0 +1,71 @@
+**O que foi executado:** Diferença aplicada na branch `fix/27-testes-em-127-0-0-1` (pasta de trabalho separada, criada a partir da main)<br>
+**Data e hora UTC:** 2026-11-29T16:58:44Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## mudança, ainda sem commit, na branch
+fix/27-testes-em-127-0-0-1
+ .../src/modules/products/controllers/products.controller.spec.ts        | 2 +-
+ .../src/modules/products/controllers/products.error-mapping.spec.ts     | 2 +-
+ .../src/modules/products/controllers/products.get.controller.spec.ts    | 2 +-
+ .../src/modules/products/controllers/products.list.controller.spec.ts   | 2 +-
+ .../src/modules/products/controllers/products.remove.controller.spec.ts | 2 +-
+ .../src/modules/products/controllers/products.update.controller.spec.ts | 2 +-
+ celilac-backend/src/modules/products/products.integration.spec.ts       | 2 +-
+ celilac-backend/test/app.e2e-spec.ts                                    | 2 +-
+ celilac-backend/test/orders/confirm-order.e2e-spec.ts                   | 2 +-
+ celilac-backend/test/products/alterar-produto.e2e-spec.ts               | 2 +-
+ celilac-backend/test/products/buscar-produto.e2e-spec.ts                | 2 +-
+ celilac-backend/test/products/inventario-contrato.e2e-spec.ts           | 2 +-
+ celilac-backend/test/products/rejeicao-nao-grava.e2e-spec.ts            | 2 +-
+ celilac-backend/test/products/remover-produto.e2e-spec.ts               | 2 +-
+ 14 files changed, 14 insertions(+), 14 deletions(-)
++++ b/celilac-backend/src/modules/products/controllers/products.controller.spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/src/modules/products/controllers/products.error-mapping.spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/src/modules/products/controllers/products.get.controller.spec.ts
+-  await app.init();
++  await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/src/modules/products/controllers/products.list.controller.spec.ts
+-  await app.init();
++  await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/src/modules/products/controllers/products.remove.controller.spec.ts
+-  await app.init();
++  await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/src/modules/products/controllers/products.update.controller.spec.ts
+-  await app.init();
++  await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/src/modules/products/products.integration.spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/test/app.e2e-spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/test/orders/confirm-order.e2e-spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/test/products/alterar-produto.e2e-spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/test/products/buscar-produto.e2e-spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/test/products/inventario-contrato.e2e-spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/test/products/rejeicao-nao-grava.e2e-spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
++++ b/celilac-backend/test/products/remover-produto.e2e-spec.ts
+-    await app.init();
++    await app.listen(0, '127.0.0.1');
+## arquivos que usam supertest e ainda chamam app.init()
+nenhum
+```
+
+**Leitura do resultado:** Nos 14 arquivos de teste que usam o supertest, a única mudança é trocar `await app.init()` por `await app.listen(0, '127.0.0.1')`. Nenhum arquivo de código da API muda.

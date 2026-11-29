@@ -1,0 +1,22 @@
+**O que foi executado:** Verificação local do frontend na branch `chore/uc18-base`, já atualizada com a main, antes de abrir o PR da base (ADR-007 do frontend)<br>
+**Data e hora UTC:** 2026-11-29T17:15:38Z<br>
+**Commit de base:** 50ea994a8c62f063b6f852fd13221b03691e8edc<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+branch: chore/uc18-base | HEAD: 50ea994 | main remota: 50ea994
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+```
+
+**Leitura do resultado:** Os 7 passos passaram com a dependência nova e a branch atualizada com a main. O frontend não tem CI: esta é a verificação disponível antes do merge. Uma primeira chamada deste registro usou a opção `--instalar`, que o script do frontend não aceita, e foi substituída por esta.
