@@ -20,6 +20,9 @@ const OTHER_ID = '22222222-2222-4222-8222-222222222222';
 // Os espaços são de propósito: a senha não pode ser alterada (RN01).
 const PASSWORD = ' senha de teste ';
 
+const emailOfLength = (length: number): string =>
+  '@exemplo.com'.padStart(length, 'a');
+
 describe('UC18 — AuthService.login', () => {
   let findByEmail: MockInstance<UsersRepository['findByEmail']>;
   let verify: Mock<PasswordVerifier['verify']>;
@@ -81,6 +84,43 @@ describe('UC18 — AuthService.login', () => {
         InvalidLoginDataException,
       );
       expect(findByEmail).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    ['e-mail com 255 caracteres', emailOfLength(255), PASSWORD],
+    ['senha com 129 caracteres', 'pessoa@exemplo.com', 'a'.repeat(129)],
+  ])(
+    'should reject the login without querying users when a field is too long (CA19): %s',
+    async (_case, email, password) => {
+      await expect(service.login({ email, password })).rejects.toBeInstanceOf(
+        InvalidLoginDataException,
+      );
+      expect(findByEmail).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    ['e-mail com 254 caracteres', emailOfLength(254), PASSWORD],
+    ['senha com 128 caracteres', 'pessoa@exemplo.com', 'a'.repeat(128)],
+    [
+      'e-mail com 254 caracteres e espaços nas pontas',
+      `  ${emailOfLength(254)}  `,
+      PASSWORD,
+    ],
+  ])(
+    'should accept a field when its length is at the limit (CA19): %s',
+    async (_case, email, password) => {
+      // A consulta devolve um usuário qualquer: aqui só o tamanho importa.
+      findByEmail.mockResolvedValue(
+        new User(USER_ID, 'Pessoa de Teste', email, 'user', 'resumo-guardado'),
+      );
+
+      await expect(service.login({ email, password })).resolves.toHaveProperty(
+        'accessToken',
+        'token-emitido',
+      );
+      expect(findByEmail).toHaveBeenCalledOnce();
     },
   );
 });
