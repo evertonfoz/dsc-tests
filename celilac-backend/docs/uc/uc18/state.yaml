@@ -31,7 +31,7 @@ fases:
       - { item: "CI do frontend verde na branch principal", resultado: pendente }
       - { item: "Cada fatia com teste RED e GREEN em commits separados", resultado: pendente }
       - { item: "Tabela fatia → teste confere com o código", resultado: pendente }
-    evidencias: [evidencias/B/preparo-backend-verde.txt, evidencias/B/preparo-backend-quebrado.txt, evidencias/B/preparo-backend-restaurado.txt, evidencias/B/preparo-frontend-verde.txt, evidencias/B/preparo-frontend-quebrado.txt, evidencias/B/preparo-frontend-restaurado.txt, evidencias/B/preparo-registros-verificacao.txt, evidencias/B/preparo-registros-publicacao.txt, evidencias/B/preparo-registros-antes-do-merge.txt, evidencias/B/preparo-registros-integracao.txt, evidencias/B/f01-red.txt, evidencias/B/f01-red-publicacao.txt, evidencias/B/f01-green.txt, evidencias/B/f01-suite.txt, evidencias/B/f01-green-publicacao.txt]
+    evidencias: [evidencias/B/preparo-backend-verde.txt, evidencias/B/preparo-backend-quebrado.txt, evidencias/B/preparo-backend-restaurado.txt, evidencias/B/preparo-frontend-verde.txt, evidencias/B/preparo-frontend-quebrado.txt, evidencias/B/preparo-frontend-restaurado.txt, evidencias/B/preparo-registros-verificacao.txt, evidencias/B/preparo-registros-publicacao.txt, evidencias/B/preparo-registros-antes-do-merge.txt, evidencias/B/preparo-registros-integracao.txt, evidencias/B/f01-red.txt, evidencias/B/f01-red-publicacao.txt, evidencias/B/f01-green.txt, evidencias/B/f01-suite.txt, evidencias/B/f01-green-publicacao.txt, evidencias/B/f01-alerta-gitguardian.txt, evidencias/B/f01-alerta-verificacao.txt]
   C:
     status: pendente
     relatorio: null
@@ -59,7 +59,7 @@ fatias:
     status: em_revisao
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f01-red.txt, evidencias/B/f01-red-publicacao.txt, evidencias/B/f01-green.txt, evidencias/B/f01-suite.txt, evidencias/B/f01-green-publicacao.txt]
+    evidencias: [evidencias/B/f01-red.txt, evidencias/B/f01-red-publicacao.txt, evidencias/B/f01-green.txt, evidencias/B/f01-suite.txt, evidencias/B/f01-green-publicacao.txt, evidencias/B/f01-alerta-gitguardian.txt, evidencias/B/f01-alerta-verificacao.txt]
   - id: F02
     comportamento: "API: campo vazio é recusado sem consultar usuários"
     criterios: [CA02, RN01, RF04, FA01]

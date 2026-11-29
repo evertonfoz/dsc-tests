@@ -40,7 +40,9 @@ Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apres
 - *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `50bd762`.
 - *Executado nesta fase:* PR #202 marcado como pronto e #180 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
 - **Estado intermediário:** o serviço consulta a conferência de senha, mas não recusa o login (F03), e um e-mail inexistente termina em erro não tratado (F04). Nenhuma rota chega a esse serviço.
-- **Alerta do GitGuardian:** possível segredo no arquivo de teste do commit `892700b`. Por leitura do código, é a senha fictícia do teste; o valor apontado pelo serviço não foi visto. A leitura da evidência 12 foi corrigida: ela dizia que não havia resultado.
+- **Alerta do GitGuardian (falso positivo):** no arquivo de teste do commit `892700b`, o serviço apontou o e-mail fictício `pessoa@exemplo.com` (linha 49) como usuário e o texto fictício `resumo-guardado` (linha 53) como senha. Nenhum segredo foi exposto. Os valores foram vistos em uma captura do painel enviada por `evertonfoz`.
+- **Duas leituras corrigidas sobre o alerta:** a evidência 12 dizia que não havia resultado; depois, a suposição de que o valor apontado era a senha fictícia do teste (linha 11) também se mostrou errada.
+- **Tratamento do alerta:** `evertonfoz` informou, em 2026-11-29, ter marcado o incidente 42425872 como ignorado, por ser credencial de teste. *Aguardando evidência:* a varredura exibida no PR é anterior à marcação.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -64,6 +66,8 @@ Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apres
 | 13 | F01: GREEN | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-green.txt` |
 | 14 | F01: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-suite.txt` |
 | 15 | F01: CI verde, PR pronto, #180 em revisão e alerta do GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-green-publicacao.txt` |
+| 16 | F01: trecho apontado pelo GitGuardian e situação no GitHub depois da marcação informada | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-alerta-gitguardian.txt` |
+| 17 | F01: verificação local rápida antes do commit dos registros do alerta | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-alerta-verificacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -78,7 +82,8 @@ Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apres
 As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md).
 
 ## 6. Pendências e riscos
-- Alerta do GitGuardian no PR #202 por tratar antes da integração.
+- Alerta do GitGuardian no PR #202: confirmar a marcação com uma nova varredura antes da integração.
+- *Proposta, a confirmar:* não excluir arquivos de teste da varredura e reutilizar nas próximas fatias os mesmos dois valores fictícios. Segundo a [documentação do GitGuardian](https://docs.gitguardian.com/internal-monitoring/detect/incident-statuses), uma nova ocorrência de um incidente ignorado não o reabre nem gera alerta; um valor diferente pode gerar um alerta novo.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.

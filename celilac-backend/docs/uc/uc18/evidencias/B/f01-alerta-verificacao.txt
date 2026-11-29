@@ -1,0 +1,27 @@
+**O que foi executado:** verificação local rápida antes do commit dos registros do alerta<br>
+**Data e hora UTC:** 2026-11-29T19:39:21Z<br>
+**Commit de base:** 1f236b68c7ce94262dfb88f531a3cdd0086ee8ca<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git status --short celilac-backend/docs/uc celilac-backend/src
+ M celilac-backend/docs/uc/uc18/relatorios/B.md
+ M celilac-backend/docs/uc/uc18/state.yaml
+?? celilac-backend/docs/uc/uc18/evidencias/B/f01-alerta-gitguardian.txt
+
+$ (cd celilac-backend && scripts/verify.sh)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (1s)
+[02] Build                                                      OK    (2s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+----------------------------------------------------------------------
+RESULTADO: 6 passo(s), todos OK.
+código de saída do verify.sh: 0
+```
+
+**Leitura do resultado:** verificação rápida com os 6 passos aprovados, sem mudança em código. Não inclui os testes que usam banco.
