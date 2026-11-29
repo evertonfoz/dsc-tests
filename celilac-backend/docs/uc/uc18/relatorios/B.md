@@ -10,7 +10,7 @@
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
 | Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (rascunho) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf` |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -226,6 +226,17 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 - O teste observa o transporte do cliente HTTP, trocado no próprio teste: nenhuma requisição sai da máquina. Antes dele entrou somente a instância única do cliente, que a tela ainda não usa.
 - O teste do CA07 do UC17 foi substituído, e a especificação do UC17 recebeu somente as notas junto à RN02 e ao CA07 (commit `46aa376`; ADR-008 do frontend).
 - *Executado nesta fase:* PR #212 em rascunho, com o GitGuardian sem segredos. A CI do backend passou, mas não executa o frontend (ADR-007).
+- `evertonfoz` autorizou a continuação, do GREEN até a revisão, em 2026-11-29.
+- *Executado nesta fase:* **GREEN** — campos ligados ao estado, serviço de login com o contrato da especificação e envio sem recarregar a página. Testes sem mudança: 8 aprovados; análise estática e compilação sem erro (commit `e4ea237`).
+- **REFACTOR:** não houve.
+- *Executado nesta fase:* **prova por mutação**, com 11 mudanças temporárias, desfeitas e não commitadas, todas acusadas pelo teste do CA06. Uma delas retira o cancelamento do envio e prova a parte que o RED não alcançou.
+- *Executado nesta fase:* verificação local do frontend na branch, com 7 passos aprovados e 8 testes.
+- *Aguardando evidência:* o envio feito por um navegador à API real.
+- **Limite até a F08 e a F10:** a tela não trata a recusa nem a falha da API. Pelo código, o erro fica sem tratamento e o navegador o escreve no console, com os dados do pedido, entre eles a senha digitada. Não foi conferido em navegador.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA06 e RF03, na tela | `should send the credentials when the filled form is submitted (CA06)` | passa; teve RED; envio sem recarregar provado por mutação |
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -325,6 +336,8 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 | 93 | F06: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-inicio.txt` |
 | 94 | F06: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-red.txt` |
 | 95 | F06: PR #212 em rascunho e #187 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-red-publicacao.txt` |
+| 96 | F06: prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-mutacao.txt` |
+| 97 | F06: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-suite.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
