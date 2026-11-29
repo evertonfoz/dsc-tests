@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (em revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (em revisão) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -119,6 +119,30 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 |---|---|---|
 | CA03, RF05 e FA02, na API, para a senha errada; RN02 em parte | `should reject the login when the password is wrong (CA03)` | passa; teve RED; mensagem e ausência de token provadas por mutação |
 
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #205 e autorizou a integração e o encerramento da #183 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* PR #205 integrado no commit `46483a0`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 110 testes. Branch mantida.
+- *Executado nesta fase:* #183 encerrada como concluída, com comentário que liga o PR e as evidências, e movida para `Done`. **F03 concluída.**
+
+### 2.6. F04 — e-mail inexistente (#184)
+`evertonfoz` escolheu a origem do resumo sem uso e autorizou o início, até o RED, em 2026-11-29. A continuação, do GREEN até a revisão, foi autorizada depois do RED.
+
+- **Decisão:** [ADR-024](../../../adr/ADR-024-resumo-sem-uso-para-email-inexistente-uc18.md) — a interface de conferência de senha fornece o resumo sem uso, na propriedade `unusedHash`; o serviço não conhece o formato (commit `a1ef644`).
+- *Executado nesta fase:* **RED** com o teste `should reject with the same error when the email is unknown (CA04)`. Rodaram 111 testes: 110 passaram e 1 falhou pelo comportamento ausente: com e-mail inexistente, o serviço rejeitava com um `TypeError`. Análise estática e compilação passaram.
+- O teste faz a conferência simulada **confirmar** a senha, para a recusa não poder depender dela.
+- A mensagem, a conferência contra o resumo sem uso e a ausência de token **não foram alcançadas no RED**; precisam ser conferidas no GREEN.
+- Antes do teste entrou somente o item `unusedHash` na interface e na simulação, sem mudança no serviço (commit `5cd9d54`, junto do teste).
+- *Executado nesta fase:* PR #206 em rascunho, com a CI vermelha no job de qualidade pelo mesmo teste, GitGuardian sem segredos e #184 em `In Progress`.
+- *Executado nesta fase:* **GREEN** — sem usuário, o serviço confere a senha contra o resumo sem uso e recusa com o mesmo erro da senha errada, qualquer que seja o resultado da conferência. Testes sem mudança: 111 aprovados (commit `488cab4`).
+- *Executado nesta fase:* **prova por mutação** das conferências não alcançadas no RED, com três mudanças temporárias, desfeitas e não commitadas: recusar sem conferir a senha derrubou a conferência contra o resumo sem uso; fazer a recusa depender só da conferência derrubou o erro esperado; emitir um token antes de recusar derrubou a ausência de token (CA03 e CA04).
+- **Sem REFACTOR:** a mudança é de poucas linhas e não foi identificada melhoria que justificasse mudar o código ou o teste.
+- *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `488cab4`; GitGuardian sem segredos.
+- *Executado nesta fase:* descrição do PR #206 atualizada, PR marcado como pronto e #184 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Limite:** os testes não medem o tempo de resposta; a igualdade de custo depende do adaptador (fase C, ADR-024).
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA04, RN02, RF05 e FA02, na API | `should reject with the same error when the email is unknown (CA04)` | passa; teve RED; conferência de senha e ausência de token provadas por mutação |
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -168,6 +192,15 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 44 | F03: prova por mutação da mensagem e da ausência de token | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-mutacao.txt` |
 | 45 | F03: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-suite.txt` |
 | 46 | F03: CI verde, descrição atualizada, PR pronto e #183 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-green-publicacao.txt` |
+| 47 | F03: conferência do PR #205 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-antes-do-merge.txt` |
+| 48 | F03: integração do PR #205, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-integracao.txt` |
+| 49 | F03: encerramento da #183 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-encerramento.txt` |
+| 50 | F04: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f04-red.txt` |
+| 51 | F04: PR #206 em rascunho, CI vermelha pelo RED e #184 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f04-red-publicacao.txt` |
+| 52 | F04: GREEN | Executado nesta fase | `docs/uc/uc18/evidencias/B/f04-green.txt` |
+| 53 | F04: prova por mutação das conferências não alcançadas no RED | Executado nesta fase | `docs/uc/uc18/evidencias/B/f04-mutacao.txt` |
+| 54 | F04: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f04-suite.txt` |
+| 55 | F04: CI verde, descrição atualizada, PR pronto e #184 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f04-green-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -179,10 +212,11 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | Tabela fatia → teste confere com o código | cobertura do relatório A | pendente | — |
 
 ## 5. Decisões e hipóteses
-As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md).
+As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Nesta fase entrou a [ADR-024](../../../adr/ADR-024-resumo-sem-uso-para-email-inexistente-uc18.md), sobre o resumo de senha sem uso.
 
 ## 6. Pendências e riscos
 - *Proposta, a confirmar:* não excluir arquivos de teste da varredura e reutilizar nas próximas fatias os mesmos dois valores fictícios. Segundo a [documentação do GitGuardian](https://docs.gitguardian.com/internal-monitoring/detect/incident-statuses), uma nova ocorrência de um incidente ignorado não o reabre nem gera alerta; um valor diferente pode gerar um alerta novo.
+- A igualdade de custo entre e-mail inexistente e senha errada depende do adaptador e precisa ser provada na fase C (ADR-024).
 - O frontend não tem CI: o item dele no gate fica pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.

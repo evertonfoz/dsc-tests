@@ -1,0 +1,78 @@
+**O que foi executado:** prova, por três mudanças temporárias desfeitas em seguida, das conferências da F04 que o RED não alcançou<br>
+**Data e hora UTC:** 2026-11-29T20:48:09Z<br>
+**Commit de base:** 488cab43a9369a3362a88b152ec4410aeffd3bb4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== Mudança 1: recusar o e-mail inexistente sem conferir a senha. Esperado: falha o teste do CA04 na conferência de senha
+$ git diff  (mudança temporária)
+@@ -49,2 +49,5 @@ export class AuthService {
+     const user = await this.usersRepository.findByEmail(command.email);
++    if (!user) {
++      throw new InvalidCredentialsException();
++    }
+
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+     × should reject with the same error when the email is unknown (CA04) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called once with arguments: [ Array(2) ]
+    153|     await expect(result).rejects.toBeInstanceOf(InvalidCredentialsExce…
+    154|     await expect(result).rejects.toThrow('Invalid email or password.');
+    155|     expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, UNUSED_HA…
+    156|     expect(issue).not.toHaveBeenCalled();
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+arquivo restaurado: igual ao do commit 488cab4
+
+===== Mudança 2: a recusa depender só da conferência. Esperado: falha o teste do CA04 no erro
+$ git diff  (mudança temporária)
+@@ -57,3 +57,3 @@ export class AuthService {
+
+-    if (!user || !passwordMatches) {
++    if (!passwordMatches) {
+       throw new InvalidCredentialsException();
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+     × should reject with the same error when the email is unknown (CA04) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected TypeError: Cannot read properties of null… to be an instance of InvalidCredentialsException
+    153|     await expect(result).rejects.toBeInstanceOf(InvalidCredentialsExce…
+    154|     await expect(result).rejects.toThrow('Invalid email or password.');
+    155|     expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, UNUSED_HA…
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+arquivo restaurado: igual ao do commit 488cab4
+
+===== Mudança 3: emitir um token antes de recusar. Esperado: falham os testes das recusas (CA03 e CA04) na ausência de token
+$ git diff  (mudança temporária)
+@@ -57,2 +57,4 @@ export class AuthService {
+
++    await this.tokenIssuer.issue({ sub: user?.id ?? '', role: 'user' });
++
+     if (!user || !passwordMatches) {
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+     × should reject the login when the password is wrong (CA03) 2ms
+     × should reject with the same error when the email is unknown (CA04) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+    141|     await expect(result).rejects.toBeInstanceOf(InvalidCredentialsExce…
+    142|     await expect(result).rejects.toThrow('Invalid email or password.');
+    143|     expect(issue).not.toHaveBeenCalled();
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+    154|     await expect(result).rejects.toThrow('Invalid email or password.');
+    155|     expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, UNUSED_HA…
+    156|     expect(issue).not.toHaveBeenCalled();
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+arquivo restaurado: igual ao do commit 488cab4
+
+$ pnpm test src/modules/auth  (depois das restaurações)
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+código de saída: 0
+```
+
+**Leitura do resultado:** os testes acusaram as três mudanças como esperado: recusar sem conferir a senha derrubou a conferência contra o resumo sem uso; fazer a recusa depender só da conferência derrubou o erro esperado no e-mail inexistente; emitir um token antes de recusar derrubou a ausência de token nos testes do CA03 e do CA04. Depois de cada mudança o arquivo voltou a ser igual ao do commit, e os 12 testes do serviço passaram. Nenhuma mudança temporária foi commitada. É prova por mutação, não um RED.
