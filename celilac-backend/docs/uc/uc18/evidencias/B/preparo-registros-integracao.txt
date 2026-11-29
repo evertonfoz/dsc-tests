@@ -1,0 +1,31 @@
+**O que foi executado:** Com autorização de `evertonfoz`: integração do PR #201 com commit de merge, sem apagar a branch; CI da main e verificação local rápida do backend no commit integrado<br>
+**Data e hora UTC:** 2026-11-29T17:41:45Z<br>
+**Commit de base:** aa14cc878db991ef386b91bb21d378ed4f6ff508<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## integração
+{"merge":"aa14cc878db991ef386b91bb21d378ed4f6ff508","mergedAt":"2026-11-29T17:40:20Z","state":"MERGED"}
+aa14cc8 pais: 14fa68f 74e6b52 | Merge pull request #201 from evertonfoz/docs/uc18-preparo
+## CI da main no commit do merge
+{"conclusion":"success","headSha":"aa14cc878db991ef386b91bb21d378ed4f6ff508","jobs":[{"conclusion":"success","name":"Qualidade (lint, build, testes rápidos, método)"},{"conclusion":"success","name":"Smoke do Docker Compose (API + banco + run-checks)"},{"conclusion":"success","name":"Integração e E2E (PostgreSQL de testes)"}],"status":"completed"}
+## issue e branch mantidas
+{"number":179,"state":"OPEN"}
+74e6b52075ed990b9ffbfc90fb9afbcd3b3e3ff5	refs/heads/docs/uc18-preparo
+## verificação local rápida do backend no commit integrado
+commit: aa14cc8 | alterações locais: 0
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Instalar dependências (lockfile congelado)                OK    (0s)
+[02] Lint                                                       OK    (0s)
+[03] Build                                                      OK    (1s)
+[04] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[05] Testes dos validadores do método (estado e links)         OK    (1s)
+[06] Documentos: links e caminhos citados existem               OK    (0s)
+[07] Estado dos casos de uso (state.yaml)                       OK    (0s)
+----------------------------------------------------------------------
+RESULTADO: 7 passo(s), todos OK.
+```
+
+**Leitura do resultado:** O PR #201 foi integrado no commit de merge `aa14cc8`. A CI da main passou nos três jobs, e a verificação local rápida do backend passou nos 7 passos no mesmo commit. A issue #179 continua aberta e a branch continua no repositório.

@@ -1,0 +1,23 @@
+**O que foi executado:** consulta, somente em leitura, do trecho apontado pelo GitGuardian e do que o GitHub mostra depois da marcação do incidente<br>
+**Data e hora UTC:** 2026-11-29T18:50:58Z<br>
+**Commit de base:** 1f236b68c7ce94262dfb88f531a3cdd0086ee8ca<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git show 892700b:<teste>  (linhas 49 e 53, apontadas no painel)
+49:         email: 'pessoa@exemplo.com',
+53:     expect(verify).toHaveBeenCalledWith(PASSWORD, 'resumo-guardado');
+
+$ gh api .../issues/comments/7259955945  (comentário do GitGuardian no PR #202)
+criado: 2026-11-29T17:46:37Z | atualizado: 2026-11-29T17:54:27Z
+incidente 42425872 | status no comentário: Triggered | tipo: Company Email Password
+
+$ gh api .../commits/1f236b6/check-runs  (verificação do GitGuardian na ponta do PR)
+GitGuardian Security Checks: completed, conclusão neutral, concluída em 2026-11-29T17:54:27Z, título: 1 secret uncovered!
+
+$ gh pr view 202
+PR #202: OPEN, rascunho=false, ponta 1f236b6, CLEAN
+```
+
+**Leitura do resultado:** `evertonfoz` enviou uma captura do painel do GitGuardian (não guardada no repositório) em que os valores destacados são o e-mail da linha 49, como usuário, e o texto da linha 53, como senha. Os dois são fictícios: falso positivo, sem segredo exposto. Depois, `evertonfoz` informou ter marcado o incidente. O GitHub ainda mostra a varredura concluída às 17:54:27 UTC, anterior à marcação; por isso estas consultas não confirmam a marcação (aguardando evidência).

@@ -1,0 +1,33 @@
+**O que foi executado:** Com autorização de `evertonfoz`: envio do GREEN, CI, PR #202 marcado como pronto e issue #180 em `In Review`; inclui o alerta do GitGuardian<br>
+**Data e hora UTC:** 2026-11-29T17:53:25Z<br>
+**Commit de base:** 50bd762a06882dc7fc9625b4fbc1b1965be682e4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## commits da branch
+50bd762 feat(auth): devolve o token e os dados do usuário no login aceito (refs #180)
+892700b test(auth): login aceito devolve o token e os dados do usuário (refs #180)
+9799ddd docs(uc18): registra a publicação e a integração do PR #201 (refs #179)
+## CI no commit do GREEN (execução do envio)
+{"conclusion":"success","headSha":"50bd762a06882dc7fc9625b4fbc1b1965be682e4","jobs":[{"conclusion":"success","name":"Smoke do Docker Compose (API + banco + run-checks)"},{"conclusion":"success","name":"Qualidade (lint, build, testes rápidos, método)"},{"conclusion":"success","name":"Integração e E2E (PostgreSQL de testes)"}],"status":"completed"}
+## PR depois de marcado como pronto
+{"headRefOid":"50bd762a06882dc7fc9625b4fbc1b1965be682e4","isDraft":false,"issuesQueSeriamFechadas":0,"mergeStateStatus":"CLEAN","mergeable":"MERGEABLE","number":202,"revisoes":0,"state":"OPEN"}
+GitGuardian Security Checks | skipping
+Integração e E2E (PostgreSQL de testes) | pass
+Qualidade (lint, build, testes rápidos, método) | pass
+Smoke do Docker Compose (API + banco + run-checks) | pass
+{"completedAt":"2026-11-29T17:51:15Z","conclusion":"NEUTRAL","name":"GitGuardian Security Checks"}
+## comentário do GitGuardian (links omitidos)
+2026-11-29T17:46:37Z
+#### ⚠️ GitGuardian has uncovered 1 secret following the scan of your pull request.
+| GitGuardian id | GitGuardian status | Secret                         | Commit           | Filename        |                      |
+| -------------- | ------------------ | ------------------------------ | ---------------- | --------------- | -------------------- |
+| [42425872](link) | Triggered | Company Email Password | 892700bfda7a3e09c20ea792fede0e5eb94e9289 | celilac-backend/src/modules/auth/services/auth.service.spec.ts | [View secret](link) |
+## senha fictícia: único literal de senha no arquivo apontado
+1
+## issue no Project
+{"number":180,"state":"OPEN","status":["In Review"]}
+```
+
+**Leitura do resultado:** CI do backend verde no commit `50bd762`; PR aberto, pronto para revisão, não integrado; #180 aberta, em `In Review`. **Pendente:** o GitGuardian mantém um alerta (`Triggered`) de possível segredo no arquivo de teste do commit `892700b`, com o check neutro. O arquivo tem um único literal de senha, um texto fictício do teste, usado ao lado de um e-mail fictício: tratar-se de falso positivo é uma conclusão por leitura do código; o valor apontado pelo serviço não foi visto.
