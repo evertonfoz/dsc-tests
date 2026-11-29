@@ -1,0 +1,97 @@
+**O que foi executado:** RED local da F14: análise estática, compilação e testes rápidos, com os testes novos e sem mudança no código<br>
+**Data e hora UTC:** 2026-11-29T20:11:14Z<br>
+**Commit de base:** 1568febf40c0a22324da491ed956fd4be51be36c<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+$ git status --short src
+ M src/modules/auth/services/auth.service.spec.ts
+
+$ pnpm lint
+$ oxlint --type-aware src/ test/
+src/infrastructure/persistence/orders/typeorm-orders.repository.ts:30:14: warning eslint(no-unused-vars): Parameter 'orderId' is declared but never used. Unused parameters should start with a '_'. help: Consider removing this parameter.
+test/orders/confirm-order.e2e-spec.ts:10:10: warning eslint(no-unused-vars): Identifier 'PaymentStatus' is imported but never used. help: Consider removing this import.
+src/scripts/verify-persistence.ts:6:10: warning eslint(no-unused-vars): Identifier 'PaymentStatus' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:8:3: warning eslint(no-unused-vars): Identifier 'PAYMENTS_REPOSITORY' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:9:8: warning eslint(no-unused-vars): Type 'PaymentsRepository' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:11:10: warning eslint(no-unused-vars): Identifier 'PaymentNotFoundException' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:12:10: warning eslint(no-unused-vars): Identifier 'PaymentNotApprovedException' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:13:10: warning eslint(no-unused-vars): Identifier 'PaymentStatus' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.services.spec.ts:11:5: warning eslint(no-unused-vars): Identifier 'OrdersRepository' is imported but never used. help: Consider removing this import.
+src/infrastructure/persistence/products/typeorm-products.repository.ts:39:48: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/orders/services/orders.services.spec.ts:86:32: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:39:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:40:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:52:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:77:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:85:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+código de saída: 0
+
+$ pnpm build
+$ nest build
+código de saída: 0
+
+$ pnpm test (sem as falhas conhecidas, ADR-001)
+$ vitest run --exclude '**/orders.services.spec.ts'
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.11 <raiz>/celilac-backend
+
+ ❯ src/modules/auth/services/auth.service.spec.ts (10 tests | 2 failed) 7ms
+     × should reject the login without querying users when a field is too long (CA19): e-mail com 255 caracteres 2ms
+     × should reject the login without querying users when a field is too long (CA19): senha com 129 caracteres 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/auth/services/auth.service.spec.ts > UC18 — AuthService.login > should reject the login without querying users when a field is too long (CA19): e-mail com 255 caracteres
+AssertionError: expected TypeError: Cannot read properties of null… to be an instance of InvalidLoginDataException
+ ❯ src/modules/auth/services/auth.service.spec.ts:96:55
+     94|     'should reject the login without querying users when a field is to…
+     95|     async (_case, email, password) => {
+     96|       await expect(service.login({ email, password })).rejects.toBeIns…
+       |                                                       ^
+     97|         InvalidLoginDataException,
+     98|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/modules/auth/services/auth.service.spec.ts > UC18 — AuthService.login > should reject the login without querying users when a field is too long (CA19): senha com 129 caracteres
+AssertionError: promise resolved "{ accessToken: 'token-emitido', …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "accessToken": "token-emitido",
++   "user": {
++     "email": "pessoa@exemplo.com",
++     "id": "11111111-1111-4111-8111-111111111111",
++     "name": "Pessoa de Teste",
++     "role": "admin",
++   },
+  }
+
+ ❯ src/modules/auth/services/auth.service.spec.ts:96:55
+     94|     'should reject the login without querying users when a field is to…
+     95|     async (_case, email, password) => {
+     96|       await expect(service.login({ email, password })).rejects.toBeIns…
+       |                                                       ^
+     97|         InvalidLoginDataException,
+     98|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  2 failed | 107 passed (109)
+   Start at  17:11:16
+   Duration  966ms (transform 413ms, setup 0ms, import 5.15s, tests 1.28s, environment 1ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+código de saída: 1
+```
+
+**Leitura do resultado:** RED válido para os dois casos acima do limite. Rodaram 109 testes: 107 passaram e 2 falharam pelo comportamento ausente (o e-mail com 255 caracteres termina em `TypeError`, por não achar o usuário; a senha com 129 é aceita). Análise estática e compilação sem erro. Os três casos no limite passaram de primeira: são caracterização, não RED, e serão provados por mutação depois do GREEN. A conferência de que usuários não são consultados não foi alcançada nos dois casos que falharam.

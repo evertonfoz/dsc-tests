@@ -1,0 +1,83 @@
+**O que foi executado:** REFACTOR local da F14: análise estática, compilação e testes rápidos, sem mudança nos testes<br>
+**Data e hora UTC:** 2026-11-29T20:17:06Z<br>
+**Commit de base:** a3df074f3d208c50766336e343cb65235c9002d9<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git diff --stat -- src  (em relação ao commit do GREEN)
+ .../src/modules/auth/services/auth.service.ts      | 30 +++++++++++++---------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+$ git diff -- src/modules/auth/services/auth.service.ts
+diff --git a/celilac-backend/src/modules/auth/services/auth.service.ts b/celilac-backend/src/modules/auth/services/auth.service.ts
+index 5454a34..da4b224 100644
+--- a/celilac-backend/src/modules/auth/services/auth.service.ts
++++ b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -43,18 +43,7 @@ export class AuthService {
+   ) {}
+
+   async login(command: LoginCommand): Promise<LoginResult> {
+-    // RN01: só confere se há conteúdo; a senha segue sem alteração.
+-    if (command.email.trim() === '' || command.password.trim() === '') {
+-      throw new InvalidLoginDataException();
+-    }
+-
+-    // RN05 (ADR-021): o e-mail é contado sem os espaços das pontas.
+-    if (
+-      command.email.trim().length > MAX_EMAIL_LENGTH ||
+-      command.password.length > MAX_PASSWORD_LENGTH
+-    ) {
+-      throw new InvalidLoginDataException();
+-    }
++    this.assertValidCommand(command);
+
+     // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
+     const user = (await this.usersRepository.findByEmail(command.email))!;
+@@ -75,4 +64,21 @@ export class AuthService {
+       },
+     };
+   }
++
++  /**
++   * Campos obrigatórios (RN01) e tamanho máximo (RN05, ADR-021).
++   * Só confere: o e-mail e a senha seguem sem alteração.
++   */
++  private assertValidCommand({ email, password }: LoginCommand): void {
++    const emailLength = email.trim().length;
++
++    if (
++      emailLength === 0 ||
++      password.trim() === '' ||
++      emailLength > MAX_EMAIL_LENGTH ||
++      password.length > MAX_PASSWORD_LENGTH
++    ) {
++      throw new InvalidLoginDataException();
++    }
++  }
+ }
+
+$ pnpm lint  (avisos que citam o módulo auth ou a exceção nova)
+(nenhum)
+avisos no total: 16 | código de saída: 0
+
+$ pnpm build
+$ nest build
+código de saída: 0
+
+$ pnpm test (sem as falhas conhecidas, ADR-001)
+$ vitest run --exclude '**/orders.services.spec.ts'
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.11 <raiz>/celilac-backend
+
+
+ Test Files  15 passed (15)
+      Tests  109 passed (109)
+   Start at  17:17:08
+   Duration  1.34s (transform 667ms, setup 0ms, import 7.31s, tests 1.98s, environment 1ms)
+
+código de saída: 0
+```
+
+**Leitura do resultado:** REFACTOR. As conferências de campo obrigatório e de tamanho passaram para o método `assertValidCommand`, como já se faz em produtos; o comportamento não mudou e os 109 testes passaram sem alteração, com análise estática e compilação sem erro.

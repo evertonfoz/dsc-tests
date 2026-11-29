@@ -28,6 +28,9 @@ export interface LoginResult {
   user: AuthenticatedUser;
 }
 
+const MAX_EMAIL_LENGTH = 254;
+const MAX_PASSWORD_LENGTH = 128;
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -40,10 +43,7 @@ export class AuthService {
   ) {}
 
   async login(command: LoginCommand): Promise<LoginResult> {
-    // RN01: só confere se há conteúdo; a senha segue sem alteração.
-    if (command.email.trim() === '' || command.password.trim() === '') {
-      throw new InvalidLoginDataException();
-    }
+    this.assertValidCommand(command);
 
     // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
     const user = (await this.usersRepository.findByEmail(command.email))!;
@@ -63,5 +63,22 @@ export class AuthService {
         role: user.role,
       },
     };
+  }
+
+  /**
+   * Campos obrigatórios (RN01) e tamanho máximo (RN05, ADR-021).
+   * Só confere: o e-mail e a senha seguem sem alteração.
+   */
+  private assertValidCommand({ email, password }: LoginCommand): void {
+    const emailLength = email.trim().length;
+
+    if (
+      emailLength === 0 ||
+      password.trim() === '' ||
+      emailLength > MAX_EMAIL_LENGTH ||
+      password.length > MAX_PASSWORD_LENGTH
+    ) {
+      throw new InvalidLoginDataException();
+    }
   }
 }

@@ -1,0 +1,78 @@
+**O que foi executado:** prova por três mudanças temporárias no serviço, cada uma desfeita em seguida, dos casos de limite e da conferência de que usuários não são consultados<br>
+**Data e hora UTC:** 2026-11-29T20:17:29Z<br>
+**Commit de base:** d05df42c6f166587b053b917f72967eb723e5ef5<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== Mudança 1: recusar já no limite (> vira >=). Esperado: falham os 3 casos no limite
+$ git diff  (mudança temporária)
+@@ -77,4 +77,4 @@ export class AuthService {
+       password.trim() === '' ||
+-      emailLength > MAX_EMAIL_LENGTH ||
+-      password.length > MAX_PASSWORD_LENGTH
++      emailLength >= MAX_EMAIL_LENGTH ||
++      password.length >= MAX_PASSWORD_LENGTH
+     ) {
+
+$ pnpm test src/modules/auth  (nomes dos testes que falharam e comparações)
+     × should accept a field when its length is at the limit (CA19): e-mail com 254 caracteres 2ms
+     × should accept a field when its length is at the limit (CA19): senha com 128 caracteres 0ms
+     × should accept a field when its length is at the limit (CA19): e-mail com 254 caracteres e espaços nas pontas 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "InvalidLoginDataException: Invalid login …" instead of resolving
+ Test Files  1 failed (1)
+      Tests  3 failed | 7 passed (10)
+arquivo restaurado: igual ao do commit d05df42
+
+===== Mudança 2: contar o e-mail com os espaços das pontas. Esperado: falha o caso com espaços
+$ git diff  (mudança temporária)
+@@ -77,3 +77,3 @@ export class AuthService {
+       password.trim() === '' ||
+-      emailLength > MAX_EMAIL_LENGTH ||
++      email.length > MAX_EMAIL_LENGTH ||
+       password.length > MAX_PASSWORD_LENGTH
+
+$ pnpm test src/modules/auth  (nomes dos testes que falharam e comparações)
+     × should accept a field when its length is at the limit (CA19): e-mail com 254 caracteres e espaços nas pontas 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "InvalidLoginDataException: Invalid login …" instead of resolving
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+arquivo restaurado: igual ao do commit d05df42
+
+===== Mudança 3: consultar usuários antes de recusar. Esperado: falham os casos recusados
+$ git diff  (mudança temporária)
+@@ -45,6 +45,5 @@ export class AuthService {
+   async login(command: LoginCommand): Promise<LoginResult> {
+-    this.assertValidCommand(command);
+-
+     // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
+     const user = (await this.usersRepository.findByEmail(command.email))!;
++    this.assertValidCommand(command);
+     await this.passwordVerifier.verify(command.password, user.passwordHash);
+
+$ pnpm test src/modules/auth  (nomes dos testes que falharam e comparações)
+     × should reject the login without querying users when a field is blank (CA02): e-mail vazio 2ms
+     × should reject the login without querying users when a field is blank (CA02): e-mail só com espaços 0ms
+     × should reject the login without querying users when a field is blank (CA02): senha vazia 0ms
+     × should reject the login without querying users when a field is blank (CA02): senha só com espaços 0ms
+     × should reject the login without querying users when a field is too long (CA19): e-mail com 255 caracteres 0ms
+     × should reject the login without querying users when a field is too long (CA19): senha com 129 caracteres 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "findByEmail" to not be called at all, but actually been called 1 times
+AssertionError: expected "findByEmail" to not be called at all, but actually been called 1 times
+AssertionError: expected "findByEmail" to not be called at all, but actually been called 1 times
+AssertionError: expected "findByEmail" to not be called at all, but actually been called 1 times
+AssertionError: expected "findByEmail" to not be called at all, but actually been called 1 times
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed (10)
+arquivo restaurado: igual ao do commit d05df42
+
+$ pnpm test src/modules/auth  (depois de todas as restaurações)
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+código de saída: 0
+```
+
+**Leitura do resultado:** os testes acusaram as três mudanças como esperado: recusar já no limite derrubou os 3 casos no limite; contar os espaços do e-mail derrubou o caso com espaços; consultar usuários antes de recusar derrubou os 6 casos recusados, na conferência de que usuários não são consultados (a saída agrupa mensagens iguais). Depois de cada mudança o arquivo voltou a ser igual ao do commit, e os 10 testes do serviço passaram. Nenhuma mudança temporária foi commitada. É prova por mutação, não um RED.

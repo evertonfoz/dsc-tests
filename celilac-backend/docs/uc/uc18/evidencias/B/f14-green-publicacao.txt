@@ -1,0 +1,32 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio do GREEN e do REFACTOR, da atualização da descrição, da marcação do PR #204 como pronto e da mudança da #182, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:19:54Z<br>
+**Commit de base:** d05df42c6f166587b053b917f72967eb723e5ef5<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f14-campo-longo
+1568feb docs(uc18): registra o merge e o encerramento da F02 (refs #181)
+ab22937 test(auth): login com campo acima do limite é recusado sem consultar usuários (refs #182)
+a3df074 feat(auth): recusa o login com e-mail ou senha acima do limite (refs #182)
+d05df42 refactor(auth): reúne a validação do login em um método próprio (refs #182)
+
+$ gh run view 46305728272  (CI no commit do REFACTOR)
+d05df42: completed, success
+  Qualidade (lint, build, testes rápidos, método): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Integração e E2E (PostgreSQL de testes): success
+
+$ gh api .../check-runs  (GitGuardian no commit do REFACTOR)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh pr view 204
+PR #204: OPEN, rascunho=false, ponta d05df42, MERGEABLE/CLEAN, revisões registradas: 0, issues que o merge fecharia: 0
+linha de situação na descrição (atualizada): **Situação: pronto para revisão**, com o RED (teste falhando), o GREEN (código mínimo para passar) e o REFACTOR (melhoria sem mudar o comportamento) em commits separados.
+
+$ gh api graphql  (estado da #182 no Project)
+#182: OPEN
+Project #8: In Review
+```
+
+**Leitura do resultado:** GREEN e REFACTOR enviados, CI com os três jobs aprovados e GitGuardian sem segredos. Descrição atualizada, PR #204 pronto para revisão e sem conflito; #182 em `In Review`. Não houve merge.

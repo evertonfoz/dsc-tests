@@ -1,0 +1,31 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio, da abertura do PR #204 em rascunho e da mudança da #182, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:13:10Z<br>
+**Commit de base:** ab229377ec3c336cd8a7d817ede7560378976744<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f14-campo-longo
+1568feb docs(uc18): registra o merge e o encerramento da F02 (refs #181)
+ab22937 test(auth): login com campo acima do limite é recusado sem consultar usuários (refs #182)
+
+$ gh pr view 204
+PR #204: OPEN, rascunho=true, feature/uc18-f14-campo-longo, ponta ab22937, 6 arquivos, +147 -5, issues que o merge fecharia: 0, rótulos: uc18
+
+$ gh run view 46305104165  (CI no commit do RED)
+ab22937: completed, failure
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): failure
+  Smoke do Docker Compose (API + banco + run-checks): success
+|  Test Files  1 failed | 14 passed (15)
+|       Tests  2 failed | 107 passed (109)
+
+$ gh api .../check-runs  (GitGuardian no commit do RED)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh api graphql  (estado da #182 no Project)
+#182: OPEN
+Project #8: In Progress
+```
+
+**Leitura do resultado:** PR #204 em rascunho com o registro pendente da F02 e o RED; a CI falhou no job de qualidade, com os mesmos 2 casos do RED local e 107 testes aprovados. O GitGuardian não detectou segredo. #182 em andamento. Os números de arquivos e linhas incluem os registros da F02.
