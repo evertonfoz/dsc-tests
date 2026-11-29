@@ -1,0 +1,35 @@
+**O que foi executado:** Teste do curinga na origem permitida (complemento da ADR-018), com a função ainda sem fazer nada.<br>
+**Data e hora UTC:** 2026-11-29T23:11:13Z<br>
+**Commit de base:** 162d6d3235f3a85a556f3b8df89e690203d993c4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -3
+162d6d3 test(auth): curinga na origem não dá permissão (refs #196)
+c3e4700 docs(adr): define o que fazer com o curinga na origem permitida (refs #196)
+3e63f30 docs(uc18): registra o RED do adaptador C1 (refs #196)
+
+$ git status --short src test
+$ pnpm test src/common/config/cors --reporter=verbose
+ × src/common/config/cors.spec.ts > UC18 — permissão de origem (CORS) > should allow the configured origin when it calls the login (CA13)
+ ✓ src/common/config/cors.spec.ts > UC18 — permissão de origem (CORS) > should not allow another origin when it calls the login (CA13)
+ ✓ src/common/config/cors.spec.ts > UC18 — permissão de origem (CORS) > should not allow any origin when the variable is missing (CA13): ausente
+ ✓ src/common/config/cors.spec.ts > UC18 — permissão de origem (CORS) > should not allow any origin when the variable is missing (CA13): vazia
+ ✓ src/common/config/cors.spec.ts > UC18 — permissão de origem (CORS) > should not allow any origin when the variable is the wildcard (CA13)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 404 to be 204 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+código de saída: 1
+
+$ pnpm test (sem as falhas conhecidas, ADR-001; somente totais)
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed | 20 passed (22)
+      Tests  12 failed | 145 passed (157)
+código de saída: 1
+
+resumo: testes do CORS 1 | testes rápidos 1
+```
+
+**Leitura do resultado:** O teste do curinga passou desde o início, porque a função ainda não faz nada: é caracterização, não RED, e será validado por mutação no GREEN. O teste da origem configurada continua falhando por asserção. Testes rápidos: 157 executados, 12 reprovados e 145 aprovados.

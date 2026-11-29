@@ -1,0 +1,40 @@
+**O que foi executado:** Verificação local completa no GREEN do C1.<br>
+**Data e hora UTC:** 2026-11-29T23:24:36Z<br>
+**Commit de base:** 529231a22c2600824910af1a31884c6b2d9ff428<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short src test
+529231a test(auth): sem endereço configurado, a permissão fica desligada (refs #196)
+
+$ bash scripts/verify.sh --completo (banco celilac_test, com histórico, no servidor temporário)
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (1s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[07] Banco de testes acessível                                 OK    (0s)
+[08] Integração (banco real de testes)                        OK    (2s)
+[09] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (1s)
+----------------------------------------------------------------------
+RESULTADO: 9 passo(s), todos OK.
+código de saída: 0
+
+$ totais por conjunto (mesmos comandos do verify.sh)
+rápidos:       Test Files  22 passed (22)
+rápidos:            Tests  157 passed (157)
+integração:    Test Files  3 passed (3)
+integração:         Tests  31 passed (31)
+ponta a ponta: Test Files  8 passed (8)
+ponta a ponta:      Tests  26 passed (26)
+
+avisos do lint: 16 (16 já existiam na main)
+erros de tipos em toda a base: 16 (os mesmos 16 de antes, em arquivos que o C1 não tocou)
+linhas em auth.users depois (os testes apagam o que criam): 0
+```
+
+**Leitura do resultado:** Verificação completa aprovada, com 9 passos: 157 testes rápidos, 31 de integração e 26 de ponta a ponta, sem as falhas conhecidas (ADR-001). Nenhum aviso novo de lint nem erro novo de tipos.

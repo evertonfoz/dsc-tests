@@ -1,0 +1,25 @@
+**O que foi executado:** Adaptador C2 (#195): conferência do PR #210 antes do merge<br>
+**Data e hora UTC:** 2026-11-29T22:56:44Z<br>
+**Commit de base:** 95a0439c264e25edc617dff788a5064b29a79281<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 210
+PR #210: OPEN, rascunho=false, feature/uc18-c2-persistencia-e-seguranca -> main, ponta 95a0439, MERGEABLE/CLEAN, 56 arquivos +1895 -31, revisões registradas no GitHub: 0, comentários: 0, issues que o merge fecharia: 0
+
+$ gh pr checks 210
+GitGuardian Security Checks: pass (12s)
+Integração e E2E (PostgreSQL de testes): pass (40s)
+Qualidade (lint, build, testes rápidos, método): pass (27s)
+Smoke do Docker Compose (API + banco + run-checks): pass (1m2s)
+
+$ main, branch e configuração
+origin/main: 2663a00
+base comum com a branch: 2663a00
+ponta remota da branch: 95a0439
+apagar a branch automaticamente depois do merge: false
+#195: OPEN
+```
+
+**Leitura do resultado:** PR #210 aberto, fora de rascunho, com a ponta revisada (`95a0439`), sem conflito, com as quatro verificações aprovadas e sem fechar issue pelo merge. A `main` não mudou desde o início da branch, e a branch não é apagada automaticamente.

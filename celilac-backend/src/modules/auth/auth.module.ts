@@ -8,6 +8,7 @@ import { Argon2idPasswordAdapter } from '../../infrastructure/security/argon2id-
 import { createJwtOptions } from '../../infrastructure/security/jwt-options.js';
 import { readJwtSecret } from '../../infrastructure/security/jwt-secret.js';
 import { JwtTokenIssuerAdapter } from '../../infrastructure/security/jwt-token-issuer.adapter.js';
+import { AuthController } from './controllers/auth.controller.js';
 import { USERS_CREATOR } from './repositories/users-creator.interface.js';
 import { USERS_REPOSITORY } from './repositories/users.repository.interface.js';
 import { AuthService } from './services/auth.service.js';
@@ -26,6 +27,7 @@ import { TOKEN_ISSUER } from './services/token-issuer.interface.js';
         createJwtOptions(readJwtSecret(config.get<string>('JWT_SECRET'))),
     }),
   ],
+  controllers: [AuthController],
   providers: [
     AuthService,
     CreateUserService,

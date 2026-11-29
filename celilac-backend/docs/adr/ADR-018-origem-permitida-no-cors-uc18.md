@@ -6,6 +6,7 @@
 - **Data:** 2026-11-29
 - **Decisores:** `evertonfoz` (aceita em 2026-11-29)
 - **Caso de uso / fase:** UC18, fase A (pendência P9)
+- **Complemento:** curinga na variável, aceito por `evertonfoz` em 2026-11-29, na fase C (ver a seção própria)
 
 ## Contexto
 A tela roda em um endereço (por padrão, `http://localhost:5173`) e a API em outro (porta 3200). Para o navegador, são origens diferentes: sem permissão da API, a resposta é bloqueada. O backend não habilita CORS hoje (`src/main.ts`).
@@ -18,6 +19,13 @@ A tela roda em um endereço (por padrão, `http://localhost:5173`) e a API em ou
 5. Não há envio de *cookies*: a permissão não inclui credenciais do navegador.
 
 O comportamento é o do critério CA13.
+
+## Complemento — curinga na variável (2026-11-29)
+A decisão original não dizia o que a API faz quando `CORS_ORIGIN` é `*`. Passa a valer:
+
+- `CORS_ORIGIN=*` é tratada como **variável ausente**: a API sobe e nenhuma página de outra origem recebe permissão.
+
+Alternativa descartada: a API se recusar a subir. O erro de configuração apareceria na hora, mas derrubaria também o restante da API, que é utilizável sem uma tela no navegador.
 
 ## Condição para retomar
 Rever quando houver mais de um endereço de tela ou quando a sessão usar *cookies*.

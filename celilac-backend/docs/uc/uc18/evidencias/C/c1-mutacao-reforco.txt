@@ -1,0 +1,161 @@
+**O que foi executado:** As mesmas 18 mutações, depois do reforço dos testes da permissão desligada.<br>
+**Data e hora UTC:** 2026-11-29T23:22:50Z<br>
+**Commit de base:** 529231a22c2600824910af1a31884c6b2d9ff428<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1
+529231a test(auth): sem endereço configurado, a permissão fica desligada (refs #196)
+
+===== M1: login responde 201
+arquivo: src/modules/auth/controllers/auth.controller.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should answer 200 with the token and the user when the login succeeds (CA12)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M2: a mesma mutação, teste de ponta a ponta
+arquivo: src/modules/auth/controllers/auth.controller.ts
+$ pnpm test:e2e test/auth
+  × should answer 200 with a token when a registered user sends valid credentials (CA12)
+  Tests  1 failed (1)
+código de saída: 1 -> mutação detectada
+
+===== M3: e-mail sem exigir texto
+arquivo: src/modules/auth/dtos/login.dto.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should answer 400 without calling the service when a field is missing or not text (CA12): sem e-mail
+  × should answer 400 without calling the service when a field is missing or not text (CA12): e-mail que é número
+  Tests  2 failed | 155 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M4: senha sem exigir texto
+arquivo: src/modules/auth/dtos/login.dto.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should answer 400 without calling the service when a field is missing or not text (CA12): sem senha
+  × should answer 400 without calling the service when a field is missing or not text (CA12): senha que é lista
+  Tests  2 failed | 155 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M5: resposta com o nome accessToken em vez de access_token
+arquivo: src/modules/auth/controllers/auth.controller.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should answer 200 with the token and the user when the login succeeds (CA12)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M6: recusa do núcleo fora do formato de validação
+arquivo: src/common/filters/domain-http-exception.filter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should answer 400 in the same format when the core refuses the login data (CA12)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M7: credenciais recusadas respondem 400
+arquivo: src/common/filters/domain-http-exception.filter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should answer 401 when the credentials are refused (CA12)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M8: falha na consulta sem tradução
+arquivo: src/common/filters/domain-http-exception.filter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should answer 500 without the cause when the user lookup fails (CA12)
+  × should log the cause on the server when the user lookup fails (CA12)
+  Tests  2 failed | 155 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M9: a causa não é registrada
+arquivo: src/common/filters/domain-http-exception.filter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should log the cause on the server when the user lookup fails (CA12)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M10: registro sem a causa
+arquivo: src/common/filters/domain-http-exception.filter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should log the cause on the server when the user lookup fails (CA12)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M11: a resposta mostra a causa
+arquivo: src/common/filters/domain-http-exception.filter.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should map ProductPersistenceFailedException to 500 without leaking internal details
+  × should return 500 with a generic message and no cause details (CA06)
+  × should answer 500 without the cause when the user lookup fails (CA12)
+  × should return 500 with a generic message and no cause details (CA10)
+  × should return 500 with a generic message and no cause details (CA11, FE01)
+  × should answer 500 with a generic message when listing fails, without leaking details (CA09)
+  Tests  6 failed | 151 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M12: endereço fora de lista: o configurado é anunciado a qualquer origem
+arquivo: src/common/config/cors.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should not allow another origin when it calls the login (CA13)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M13: qualquer origem é aceita
+arquivo: src/common/config/cors.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should not allow another origin when it calls the login (CA13)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M14: sem variável, liga a permissão padrão (qualquer origem)
+arquivo: src/common/config/cors.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should not allow any origin when the variable is missing (CA13): ausente
+  × should not allow any origin when the variable is missing (CA13): vazia
+  Tests  2 failed | 155 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M15: curinga repassado como curinga
+arquivo: src/common/config/cors.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should not allow any origin when the variable is the wildcard (CA13)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M16: permissão com credenciais do navegador
+arquivo: src/common/config/cors.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should allow the configured origin when it calls the login (CA13)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M17: sem a conferência: CORS ligado mesmo sem endereço
+arquivo: src/common/config/cors.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should not allow any origin when the variable is missing (CA13): ausente
+  × should not allow any origin when the variable is missing (CA13): vazia
+  × should not allow any origin when the variable is the wildcard (CA13)
+  Tests  3 failed | 154 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== M18: sem a conferência do curinga: CORS ligado com *
+arquivo: src/common/config/cors.ts
+$ pnpm test --exclude **/orders.services.spec.ts
+  × should not allow any origin when the variable is the wildcard (CA13)
+  Tests  1 failed | 156 passed (157)
+código de saída: 1 -> mutação detectada
+
+===== depois de restaurar
+$ git status --short src
+(sem mudanças)
+$ pnpm test --exclude **/orders.services.spec.ts
+  Tests  157 passed (157)
+código de saída: 0
+$ pnpm test:e2e test/auth
+  Tests  1 passed (1)
+código de saída: 0
+
+mutações: 18 | não detectadas: nenhuma
+```
+
+**Leitura do resultado:** As 18 mutações foram detectadas. Os arquivos foram restaurados e os testes voltaram a passar: 157 rápidos e o E2E do login.
