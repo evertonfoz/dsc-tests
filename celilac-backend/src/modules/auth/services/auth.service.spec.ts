@@ -155,4 +155,18 @@ describe('UC18 — AuthService.login', () => {
     expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, UNUSED_HASH);
     expect(issue).not.toHaveBeenCalled();
   });
+
+  it('should accept the email when it differs only in case and surrounding spaces (CA18)', async () => {
+    const result = await service.login({
+      email: '  Pessoa@EXEMPLO.com  ',
+      password: PASSWORD,
+    });
+
+    expect(result).toHaveProperty('accessToken', 'token-emitido');
+    expect(result).toHaveProperty('user.id', USER_ID);
+    // A resposta traz o e-mail cadastrado, e não o digitado (RF02).
+    expect(result).toHaveProperty('user.email', 'pessoa@exemplo.com');
+    // Só o e-mail é convertido; a senha segue como foi informada (RN01).
+    expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, 'resumo-guardado');
+  });
 });

@@ -1,0 +1,30 @@
+**O que foi executado:** conferência, somente em leitura, do PR #206 antes da integração autorizada por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:53:47Z<br>
+**Commit de base:** f93d99a0e7a77ff1446e2f64331fd475c7be8833<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 206
+PR #206: OPEN, rascunho=false, feature/uc18-f04-email-inexistente -> main, ponta f93d99a, MERGEABLE/CLEAN, 15 arquivos +494 -15, revisões registradas no GitHub: 0, issues que o merge fecharia: 0
+linha de situação da descrição: **Situação: pronto para revisão**, com o RED (teste falhando) e o GREEN (código mínimo para passar) em commits separados.
+
+$ gh pr checks 206
+GitGuardian Security Checks: pass (0)
+Integração e E2E (PostgreSQL de testes): pass (44s)
+Qualidade (lint, build, testes rápidos, método): pass (25s)
+Smoke do Docker Compose (API + banco + run-checks): pass (57s)
+
+$ gh run view 46308855783  (CI na ponta do PR)
+f93d99a: completed, success
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ main, branch e configuração
+origin/main: 46483a0
+base comum com a branch: 46483a0
+ponta remota da branch: f93d99a
+apagar a branch automaticamente depois do merge: false
+#184: OPEN
+```
+
+**Leitura do resultado:** PR verde e sem conflito, com a branch em dia com a `main`; o merge não fecha issue nem apaga a branch. A revisão foi declarada por `evertonfoz` na autorização; não há revisão registrada no GitHub, e em modo solo ela não é independente.

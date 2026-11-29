@@ -1,0 +1,42 @@
+**O que foi executado:** conferência nova no teste do CA18 (e-mail cadastrado na resposta): execução com o código sem mudança e prova por mutação temporária<br>
+**Data e hora UTC:** 2026-11-29T21:27:18Z<br>
+**Commit de base:** 4cb17ece1c247a60ef8e8680f1c8273dbe322ebe<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== 1. Conferência nova, com o código do commit GREEN sem mudança. Esperado: passa de primeira (caracterização)
+$ git diff -U0 -- (teste)
+@@ -166,0 +167,2 @@ describe('UC18 — AuthService.login', () => {
++    // A resposta traz o e-mail cadastrado, e não o digitado (RF02).
++    expect(result).toHaveProperty('user.email', 'pessoa@exemplo.com');
+serviço: igual ao do commit 4cb17ec
+
+$ pnpm test src/modules/auth
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+código de saída: 0
+
+===== 2. Mudança temporária: devolver o e-mail como foi digitado. Esperado: falha o teste do CA18 na conferência nova
+$ git diff -U0 -- (serviço, mudança temporária)
+@@ -76 +76 @@ export class AuthService {
+-        email: user.email,
++        email: command.email,
+
+$ pnpm test src/modules/auth  (só os nomes, os erros e os totais; sem trechos de código)
+     × should accept the email when it differs only in case and surrounding spaces (CA18) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { accessToken: 'token-emitido', …(1) } to have property "user.email" with value 'pessoa@exemplo.com'
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+código de saída: 1
+arquivo restaurado: igual ao do commit 4cb17ec
+
+===== 3. Depois da restauração
+$ pnpm test src/modules/auth
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+código de saída: 0
+```
+
+**Leitura do resultado:** a conferência nova passou de primeira, com o serviço sem mudança: é caracterização, não RED. Ao devolver temporariamente o e-mail como foi digitado, o teste do CA18 falhou nessa conferência; restaurado o arquivo, os 13 testes do módulo voltaram a passar. A mudança temporária não foi commitada. Fica coberta a lacuna encontrada na sondagem da evidência de mutação.

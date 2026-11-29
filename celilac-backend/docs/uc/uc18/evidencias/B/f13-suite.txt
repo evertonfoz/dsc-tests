@@ -1,0 +1,25 @@
+**O que foi executado:** regressão da F13 pela verificação local rápida, no código do commit GREEN<br>
+**Data e hora UTC:** 2026-11-29T21:10:13Z<br>
+**Commit de base:** 6af138a8d84ef51085a2b9b3abef8fb8e6014107<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git status --short celilac-backend/src
+(nenhuma linha acima: código igual ao do commit 6af138a)
+
+$ (cd celilac-backend && scripts/verify.sh)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (2s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[04] Testes dos validadores do método (estado e links)         OK    (0s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (1s)
+----------------------------------------------------------------------
+RESULTADO: 6 passo(s), todos OK.
+código de saída do verify.sh: 0
+```
+
+**Leitura do resultado:** verificação rápida com os 6 passos aprovados no código do commit GREEN. Não inclui os testes que usam banco, que rodam na CI.
