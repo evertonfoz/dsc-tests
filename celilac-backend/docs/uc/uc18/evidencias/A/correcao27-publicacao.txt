@@ -1,0 +1,26 @@
+**O que foi executado:** Com autorização de `evertonfoz`: commit, envio da branch, abertura do PR #199 e comentário na issue #27; estado conferido no GitHub depois da execução da CI<br>
+**Data e hora UTC:** 2026-11-29T17:09:23Z<br>
+**Commit de base:** 5f73f4666d30475403fb1332558323271a7bf265<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## commit enviado
+5f73f46 test(backend): abre o servidor dos testes HTTP em 127.0.0.1 (refs #27)
+## PR
+{"baseRefName":"main","headRefName":"fix/27-testes-em-127-0-0-1","isDraft":false,"issuesQueSeriamFechadas":0,"mergeStateStatus":"CLEAN","number":199,"state":"OPEN","url":"https://github.com/evertonfoz/dsc-tests/pull/199"}
+## verificações do PR
+GitGuardian Security Checks | pass | 0
+Integração e E2E (PostgreSQL de testes) | pass | 42s
+Qualidade (lint, build, testes rápidos, método) | pass | 28s
+Smoke do Docker Compose (API + banco + run-checks) | pass | 1m8s
+## contagem de testes no registro do job de integração e ponta a ponta
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+## issue 27
+{"comentarios":2,"number":27,"state":"OPEN","ultimo":"https://github.com/evertonfoz/dsc-tests/issues/27#issuecomment-7259459734"}
+```
+
+**Leitura do resultado:** O PR #199 está aberto, não é rascunho, não foi integrado e não fecha issue ao ser integrado. As três verificações da CI do backend e a do GitGuardian passaram, com 24 testes de integração e 25 de ponta a ponta no registro da CI. A issue #27 continua aberta, com o comentário novo.

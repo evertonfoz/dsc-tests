@@ -1,0 +1,25 @@
+**O que foi executado:** Verificação completa do backend na branch `fix/27-testes-em-127-0-0-1`, com instalação pelo lockfile, no banco de testes temporário novo (porta 5447)<br>
+**Data e hora UTC:** 2026-11-29T16:59:02Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+branch: fix/27-testes-em-127-0-0-1 | arquivo .env nesta pasta: não | banco de testes: porta 5447
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Instalar dependências (lockfile congelado)                OK    (1s)
+[02] Lint                                                       OK    (2s)
+[03] Build                                                      OK    (2s)
+[04] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[05] Testes dos validadores do método (estado e links)         OK    (1s)
+[06] Documentos: links e caminhos citados existem               OK    (0s)
+[07] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[08] Banco de testes acessível                                 OK    (0s)
+[09] Integração (banco real de testes)                        OK    (1s)
+[10] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (1s)
+----------------------------------------------------------------------
+RESULTADO: 10 passo(s), todos OK.
+```
+
+**Leitura do resultado:** Os 10 passos passaram na branch da correção, com a mudança ainda sem commit, em banco de testes novo e sem arquivo `.env`. As falhas conhecidas de pedidos ficam de fora (ADR-001). A saída não traz a quantidade de testes; ela aparece em correcao27-repeticoes.txt.

@@ -1,0 +1,28 @@
+**O que foi executado:** Verificação local rápida do backend na branch `chore/uc18-base`, já atualizada com a main, com instalação pelo lockfile, antes de abrir o PR da base<br>
+**Data e hora UTC:** 2026-11-29T17:15:25Z<br>
+**Commit de base:** 50ea994a8c62f063b6f852fd13221b03691e8edc<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+branch: chore/uc18-base | HEAD: 50ea994 | main remota: 50ea994
+ M docs/uc/uc18/relatorios/A.md
+ M docs/uc/uc18/state.yaml
+ M package.json
+ M pnpm-lock.yaml
+ M ../celilac-frontend/package.json
+ M ../celilac-frontend/pnpm-lock.yaml
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Instalar dependências (lockfile congelado)                OK    (1s)
+[02] Lint                                                       OK    (0s)
+[03] Build                                                      OK    (2s)
+[04] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[05] Testes dos validadores do método (estado e links)         OK    (0s)
+[06] Documentos: links e caminhos citados existem               OK    (0s)
+[07] Estado dos casos de uso (state.yaml)                       OK    (1s)
+----------------------------------------------------------------------
+RESULTADO: 7 passo(s), todos OK.
+```
+
+**Leitura do resultado:** Os 7 passos da verificação rápida passaram com as dependências novas e os registros ainda sem commit. Integração e ponta a ponta ficam com a CI do PR, em banco novo.

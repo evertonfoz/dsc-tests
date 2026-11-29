@@ -1,0 +1,68 @@
+**O que foi executado:** Com autorização de `evertonfoz`, em 2026-11-29: `pnpm add @nestjs/jwt`, em `celilac-backend/`<br>
+**Data e hora UTC:** 2026-11-29T16:14:57Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+branch: chore/uc18-base
+versão publicada agora: @nestjs/jwt 12.0.5
+✓ Lockfile passes supply-chain policies (verified 9d ago)
+Progress: resolved 0, reused 124, downloaded 1, added 0
+[WARN] 1 deprecated subdependencies found: tsconfck@3.1.6
+Packages: +15
++++++++++++++++
+Progress: resolved 15, reused 203, downloaded 1, added 15, done
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+dependencies:
++ @nestjs/jwt 12.0.5
+Done in 2.8s using pnpm v12.8.1
+## instalada
+└── @nestjs/jwt@12.0.5
+## mudança no package.json
++    "@nestjs/jwt": "^12.0.5",
+## arquivos alterados no backend, fora de docs
+ M package.json
+ M pnpm-lock.yaml
+## pacotes acrescentados e removidos no arquivo de travamento
++  '@nestjs/jwt@12.0.5':
++  '@types/jsonwebtoken@9.0.10':
++  '@types/ms@2.1.0':
++  buffer-equal-constant-time@1.0.1:
++  ecdsa-sig-formatter@1.0.11:
++  jsonwebtoken@9.0.3:
++  jwa@2.0.1:
++  jws@4.0.1:
++  lodash.includes@4.3.0:
++  lodash.isboolean@3.0.3:
++  lodash.isinteger@4.0.4:
++  lodash.isnumber@3.0.3:
++  lodash.isplainobject@4.0.6:
++  lodash.isstring@4.0.1:
++  lodash.once@4.1.1:
++  '@nestjs/jwt@12.0.5(@nestjs/common@12.1.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))':
++  '@types/jsonwebtoken@9.0.10':
++  '@types/ms@2.1.0': {}
++  buffer-equal-constant-time@1.0.1: {}
++  ecdsa-sig-formatter@1.0.11:
++  jsonwebtoken@9.0.3:
++  jwa@2.0.1:
++  jws@4.0.1:
++  lodash.includes@4.3.0: {}
++  lodash.isboolean@3.0.3: {}
++  lodash.isinteger@4.0.4: {}
++  lodash.isnumber@3.0.3: {}
++  lodash.isplainobject@4.0.6: {}
++  lodash.isstring@4.0.1: {}
++  lodash.once@4.1.1: {}
+## dependências pares não atendidas
+Issues with peer dependencies found
+
+✕ unmet peer typescript
+  Installed: 6.0.3
+  Wanted:
+    ^5.0.0:
+      tsconfck@3.1.6
+```
+
+**Leitura do resultado:** O `@nestjs/jwt` foi acrescentado ao backend. A lista de pacotes do arquivo de travamento mostra o que entrou.

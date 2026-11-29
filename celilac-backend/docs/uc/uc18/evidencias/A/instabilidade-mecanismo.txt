@@ -1,0 +1,51 @@
+**O que foi executado:** Experimento isolado, fora do repositório, sobre a escolha de porta pelos servidores de teste; o script só cria e consulta servidores abertos por ele mesmo<br>
+**Data e hora UTC:** 2026-11-29T16:43:26Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+--- script executado (fora do repositório)
+// Experimento isolado: só cria e consulta servidores do próprio script.
+import http from 'node:http';
+const servidor = (corpo, status) => http.createServer((_, res) => { res.writeHead(status); res.end(corpo); });
+const ouvir = (s, ...a) => new Promise((ok, erro) => { s.once('error', erro); s.listen(...a, () => { s.removeListener('error', erro); ok(s.address()); }); });
+const fechar = (s) => new Promise((ok) => { s.closeAllConnections?.(); s.close(ok); });
+const pedir = (porta) => new Promise((ok, erro) => { http.get({ host: '127.0.0.1', port: porta, agent: false }, (r) => { let c = ''; r.on('data', (d) => (c += d)); r.on('end', () => ok(`${r.statusCode} ${c}`)); }).on('error', erro); });
+
+console.log(`node ${process.version} | ${process.platform}`);
+console.log('## 1. outro programa ocupa uma porta só em 127.0.0.1');
+const outro = servidor('{}', 400); const { port } = await ouvir(outro, 0, '127.0.0.1');
+console.log('## 2. o "teste" pede a mesma porta sem informar endereço (como faz o supertest)');
+const teste = servidor('resposta-do-teste', 200);
+try { const a = await ouvir(teste, port); console.log(`aceito: o teste também escuta, no endereço ${a.address}`); console.log(`pedido a 127.0.0.1 respondido por: ${await pedir(port)}`); await fechar(teste); }
+catch (e) { console.log(`recusado: ${e.code}`); }
+console.log('## 3. o "teste" pede a mesma porta informando 127.0.0.1');
+const teste2 = servidor('resposta-do-teste', 200);
+try { await ouvir(teste2, port, '127.0.0.1'); console.log('aceito'); await fechar(teste2); } catch (e) { console.log(`recusado: ${e.code}`); }
+await fechar(outro);
+
+console.log('## 4. com 200 portas ocupadas em 127.0.0.1, quantas vezes a porta automática (0) cai em uma delas');
+const ocupados = []; const portas = new Set();
+for (let i = 0; i < 200; i++) { const s = servidor('{}', 400); portas.add((await ouvir(s, 0, '127.0.0.1')).port); ocupados.push(s); }
+for (const [rotulo, args] of [['sem endereço', [0]], ['em 127.0.0.1', [0, '127.0.0.1']]]) {
+  let colisoes = 0; const total = 20000;
+  for (let i = 0; i < total; i++) { const s = servidor('', 200); const a = await ouvir(s, ...args); if (portas.has(a.port)) colisoes++; await fechar(s); }
+  console.log(`porta automática ${rotulo}: ${colisoes} colisão(ões) em ${total} aberturas`);
+}
+await Promise.all(ocupados.map(fechar));
+
+--- saída
+node v24.21.0 | darwin
+## 1. outro programa ocupa uma porta só em 127.0.0.1
+## 2. o "teste" pede a mesma porta sem informar endereço (como faz o supertest)
+aceito: o teste também escuta, no endereço ::
+pedido a 127.0.0.1 respondido por: 400 {}
+## 3. o "teste" pede a mesma porta informando 127.0.0.1
+recusado: EADDRINUSE
+## 4. com 200 portas ocupadas em 127.0.0.1, quantas vezes a porta automática (0) cai em uma delas
+porta automática sem endereço: 200 colisão(ões) em 20000 aberturas
+porta automática em 127.0.0.1: 0 colisão(ões) em 20000 aberturas
+```
+
+**Leitura do resultado:** Neste Node e neste sistema, um servidor aberto sem endereço é aceito em uma porta que outro servidor já usa em 127.0.0.1, e o pedido a 127.0.0.1 é respondido pelo outro. Com a porta automática, houve colisão sem endereço (200 em 20000) e nenhuma informando 127.0.0.1. O experimento mostra que o mecanismo é possível; que ele explica as falhas dos testes é mostrado em instabilidade-causa.txt.

@@ -1,0 +1,27 @@
+**O que foi executado:** `pnpm lint`, `pnpm test` e `pnpm build`, em `celilac-frontend/`<br>
+**Data e hora UTC:** 2026-11-29T16:09:58Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## análise estática
+$ oxlint
+## testes
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+## build
+$ tsc -b && vite build
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 97 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.30 kB
+dist/assets/index-CzZER6Nc.css    0.59 kB │ gzip:  0.36 kB
+dist/assets/index-DcSgx4LP.js   258.43 kB │ gzip: 82.18 kB
+
+✓ built in 70ms
+```
+
+**Leitura do resultado:** Linha de base do frontend antes de qualquer código do UC18.

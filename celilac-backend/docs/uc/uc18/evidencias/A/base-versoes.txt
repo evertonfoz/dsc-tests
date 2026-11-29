@@ -1,0 +1,71 @@
+**O que foi executado:** Versões das ferramentas e das dependências diretas instaladas, antes de qualquer instalação do UC18<br>
+**Data e hora UTC:** 2026-11-29T16:09:49Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## ferramentas
+node v24.21.0 | pnpm 12.8.1 | Docker version 29.4.0, build 9d7ad9f
+## celilac-backend: dependências diretas instaladas
+celilac-backend@0.0.1 <raiz>/celilac-backend (PRIVATE)
+│
+│   dependencies:
+├── @nestjs/common@12.1.1
+├── @nestjs/config@12.0.1
+├── @nestjs/core@12.1.1
+├── @nestjs/platform-express@12.1.1
+├── @nestjs/typeorm@12.0.2
+├── class-transformer@0.5.1
+├── class-validator@0.15.1
+├── dotenv@18.0.8
+├── pg@8.23.1
+├── reflect-metadata@0.2.2
+├── rxjs@7.8.2
+├── ts-node@10.9.2
+├── typeorm@1.1.2
+│
+│   devDependencies:
+├── @nestjs/cli@12.0.8
+├── @nestjs/mau@0.2.8
+├── @nestjs/schematics@12.0.6
+├── @nestjs/testing@12.1.1
+├── @types/express@5.0.6
+├── @types/node@24.19.0
+├── @types/supertest@7.2.1
+├── @vitest/coverage-v8@4.1.11
+├── oxlint@1.86.0
+├── oxlint-tsgolint@7.0.2003
+├── prettier@3.9.9
+├── source-map-support@0.5.21
+├── supertest@7.3.0
+├── typescript@6.0.3
+├── vite-tsconfig-paths@5.1.4
+└── vitest@4.1.11
+29 packages
+## celilac-frontend: dependências diretas instaladas
+celilac-frontend@0.0.0 <raiz>/celilac-frontend (PRIVATE)
+│
+│   dependencies:
+├── react@19.3.1
+├── react-dom@19.3.1
+├── react-router@8.5.3
+│
+│   devDependencies:
+├── @testing-library/dom@10.4.2
+├── @testing-library/jest-dom@8.0.0
+├── @testing-library/react@16.3.3
+├── @testing-library/user-event@14.6.13
+├── @types/node@26.6.11
+├── @types/react@19.3.3
+├── @types/react-dom@19.3.0
+├── @vitejs/plugin-react@6.3.0
+├── jsdom@31.0.1
+├── oxlint@1.95.0
+├── typescript@7.0.2
+├── vite@8.4.0
+└── vitest@5.1.2
+16 packages
+```
+
+**Leitura do resultado:** Linha de base de versões. Nada foi instalado nem atualizado.

@@ -1,0 +1,31 @@
+**O que foi executado:** Origem do aviso de dependência par não atendida e tamanho da mudança nos arquivos de travamento<br>
+**Data e hora UTC:** 2026-11-29T16:16:30Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## arquivo de travamento da main, antes da instalação
+  tsconfck@3.1.6:
+    resolution: {integrity: sha512-ks6Vjr/jEw0P1gmOVwutM3B7fWxoWBL2KRDb1JfqGVawBmO5UsvmWOQFGHBPl5yxYz4eERr19E6L7NMv+Fej4w==}
+    engines: {node: ^18 || >=20}
+    deprecated: unmaintained
+    hasBin: true
+    peerDependencies:
+      typescript: ^5.0.0
+    peerDependenciesMeta:
+      typescript:
+## quem traz o pacote
+tsconfck@3.1.6
+└─┬ vite-tsconfig-paths@5.1.4
+  └── celilac-backend@0.0.1 (devDependencies)
+
+Found 1 version of tsconfck
+## linhas acrescentadas e removidas pela instalação
+1	0	celilac-backend/package.json
+108	0	celilac-backend/pnpm-lock.yaml
+1	0	celilac-frontend/package.json
+234	0	celilac-frontend/pnpm-lock.yaml
+```
+
+**Leitura do resultado:** O aviso é de `tsconfck`, trazido por `vite-tsconfig-paths`, e já constava no arquivo de travamento da `main`. Não vem das dependências novas. A instalação só acrescentou linhas.

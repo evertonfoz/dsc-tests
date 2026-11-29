@@ -1,0 +1,22 @@
+**O que foi executado:** Repetições dos testes na branch `fix/27-testes-em-127-0-0-1`: rápidos 200 vezes e ponta a ponta 20 vezes, sem as falhas conhecidas (ADR-001), com o banco de testes temporário da porta 5447<br>
+**Data e hora UTC:** 2026-11-29T16:59:46Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+branch: fix/27-testes-em-127-0-0-1
+## testes rápidos: pnpm test --exclude "**/orders.services.spec.ts", 200 vezes seguidas
+aprovadas: 200 | com falha: 0
+última execução:
+ Test Files  14 passed (14)
+      Tests  99 passed (99)
+
+## ponta a ponta: pnpm test:e2e --exclude "**/confirm-order.e2e-spec.ts", 20 vezes seguidas, mesmo banco
+aprovadas: 20 | com falha: 0
+última execução:
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+```
+
+**Leitura do resultado:** Na branch da correção, os testes rápidos passaram nas 200 execuções (99 testes em 14 arquivos) e os de ponta a ponta nas 20 (25 testes em 7 arquivos), sem nenhuma falha. A integração não foi repetida: uma segunda execução no mesmo banco falha por outro motivo (issue #198). Nada disso foi executado na integração contínua.

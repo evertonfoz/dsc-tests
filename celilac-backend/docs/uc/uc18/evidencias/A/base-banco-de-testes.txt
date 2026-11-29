@@ -1,0 +1,22 @@
+**O que foi executado:** Com autorização de `evertonfoz`, em 2026-11-29: criação do contêiner temporário `celilac-uc18-postgres-test` (porta local 5445), exclusivo deste trabalho<br>
+**Data e hora UTC:** 2026-11-29T16:09:33Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## contêineres antes
+celilac-api | Up 4 days | 0.0.0.0:3200->3200/tcp, [::]:3200->3200/tcp
+celilac-postgres | Up 8 days (healthy) | 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+celilac-postgres-test | Up 2 weeks (healthy) | 0.0.0.0:5435->5432/tcp, [::]:5435->5432/tcp
+## criação do contêiner temporário (senha passada pelo ambiente, não exibida; dados em memória, sem volume)
+PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+volumes montados: (vazio = nenhum volume)
+## contêineres depois
+celilac-api | Up 4 days | 0.0.0.0:3200->3200/tcp, [::]:3200->3200/tcp
+celilac-postgres | Up 8 days (healthy) | 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+celilac-postgres-test | Up 2 weeks (healthy) | 0.0.0.0:5435->5432/tcp, [::]:5435->5432/tcp
+celilac-uc18-postgres-test | Up 1 second | 127.0.0.1:5445->5432/tcp
+```
+
+**Leitura do resultado:** O contêiner novo está pronto. Os contêineres que já existiam continuam no ar e não foram usados nem alterados.

@@ -1,0 +1,16 @@
+**O que foi executado:** Com autorização de `evertonfoz`, em 2026-11-29: commit, envio da branch `docs/uc18-planejamento` e abertura do PR #197; leitura do PR e das verificações depois de terminarem<br>
+**Data e hora UTC:** 2026-11-29T15:54:30Z<br>
+**Commit de base:** f7d0d7b9cd5082ac0706d6ac636e6fa87efb1659<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+{"baseRefName":"main","changedFiles":38,"closingIssuesReferences":[],"headRefName":"docs/uc18-planejamento","headRefOid":"f7d0d7b9cd5082ac0706d6ac636e6fa87efb1659","isDraft":false,"mergeStateStatus":"CLEAN","mergeable":"MERGEABLE","number":197,"state":"OPEN","title":"docs(uc18): registra o planejamento"}
+GitGuardian Security Checks	pass	1s
+Integração e E2E (PostgreSQL de testes)	pass	41s
+Qualidade (lint, build, testes rápidos, método)	pass	26s
+Smoke do Docker Compose (API + banco + run-checks)	pass	1m1s
+## docs/uc18-planejamento...origin/docs/uc18-planejamento
+```
+
+**Leitura do resultado:** O PR está aberto, não integrado, sem fechar issues, com as verificações concluídas acima.

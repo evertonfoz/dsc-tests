@@ -1,0 +1,49 @@
+**O que foi executado:** Depois de instalar o `@nestjs/jwt`: `bash scripts/verify.sh --completo` com o banco temporário novo (porta 5446) e contagem dos testes rápidos, em `celilac-backend/`<br>
+**Data e hora UTC:** 2026-11-29T16:16:32Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+branch: chore/uc18-base
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (1s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        FALHOU (1s)
+     --- últimas linhas de saída ---
+     |      96|     await request(app.getHttpServer()).get('/produtos').expect(404);
+     |        |                                                         ^
+     |      97|   });
+     |      98| });
+     |  ❯ Test._assertStatus node_modules/.pnpm/supertest@7.3.0_supports-color@7.2.0/node_modules/supertest/lib/test.js:376:14
+     |  ❯ node_modules/.pnpm/supertest@7.3.0_supports-color@7.2.0/node_modules/supertest/lib/test.js:432:13
+     |  ❯ Test._assertFunction node_modules/.pnpm/supertest@7.3.0_supports-color@7.2.0/node_modules/supertest/lib/test.js:409:13
+     |  ❯ Test.assert node_modules/.pnpm/supertest@7.3.0_supports-color@7.2.0/node_modules/supertest/lib/test.js:274:23
+     |  ❯ localAssert node_modules/.pnpm/supertest@7.3.0_supports-color@7.2.0/node_modules/supertest/lib/test.js:196:38
+     |  ❯ Server.<anonymous> node_modules/.pnpm/supertest@7.3.0_supports-color@7.2.0/node_modules/supertest/lib/test.js:203:13
+     | 
+     | ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+     | 
+     | 
+     |  Test Files  1 failed | 13 passed (14)
+     |       Tests  1 failed | 98 passed (99)
+     |    Start at  13:16:34
+     |    Duration  1.41s (transform 1.12s, setup 0ms, import 7.40s, tests 1.58s, environment 5ms)
+     | 
+     | [ELIFECYCLE] Test failed. See above for more details.
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[07] Banco de testes acessível                                 OK    (0s)
+[08] Integração (banco real de testes)                        OK    (1s)
+[09] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (2s)
+----------------------------------------------------------------------
+RESULTADO: 1 de 9 passo(s) falharam:
+  FALHOU Testes rápidos (sem as falhas conhecidas, ADR-001)
+## contagens dos testes rápidos
+ Test Files  14 passed (14)
+      Tests  99 passed (99)
+```
+
+**Leitura do resultado:** Situação do backend com a dependência nova, **com uma falha**: no passo 3, 1 dos 99 testes rápidos falhou; a repetição imediata, no fim desta mesma saída, passou com 99. Os outros 8 passos passaram. A investigação está em `base-instabilidade.txt` e `base-instabilidade-main.txt`. As falhas conhecidas do exercício de pedidos ficam excluídas (ADR-001).

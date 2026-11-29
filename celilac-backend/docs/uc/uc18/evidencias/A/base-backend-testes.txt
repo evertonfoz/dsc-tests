@@ -1,0 +1,25 @@
+**O que foi executado:** `pnpm test`, `pnpm test:integration` e `pnpm test:e2e` no backend, para registrar as contagens, e leitura das *migrations* no contêiner temporário<br>
+**Data e hora UTC:** 2026-11-29T16:09:55Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+## testes rápidos
+ Test Files  14 passed (14)
+      Tests  99 passed (99)
+## integração
+ FAIL  src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts > TypeOrmProductsRepository — persistência real no PostgreSQL > should revert and reapply the UC13 migration, keeping existing products (CA11)
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+## ponta a ponta
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+## prova de que o banco usado foi o temporário (porta 5445)
+CreateProductsTable1794255600000
+AddDeletedAtToProducts1794342000000
+EnableUuidOssp1792519198707
+CreateOrders1792519198708
+```
+
+**Leitura do resultado:** Contagens da linha de base, **com uma falha**: 1 dos 24 testes de integração falhou nesta segunda execução, depois de o teste de ponta a ponta já ter usado o banco (a primeira execução, em `base-backend-completo.txt`, passou em banco novo). A causa está em `base-integracao-falha.txt`. As migrations registradas no contêiner temporário mostram que os testes que gravam usaram esse banco.

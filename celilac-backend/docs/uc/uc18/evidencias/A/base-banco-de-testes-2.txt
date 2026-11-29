@@ -1,0 +1,15 @@
+**O que foi executado:** Com autorização de `evertonfoz`: segundo contêiner temporário, `celilac-uc18-postgres-test-2` (porta local 5446), em memória e sem volume<br>
+**Data e hora UTC:** 2026-11-29T16:16:31Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+celilac-api | Up 4 days | 0.0.0.0:3200->3200/tcp, [::]:3200->3200/tcp
+celilac-postgres | Up 8 days (healthy) | 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+celilac-postgres-test | Up 2 weeks (healthy) | 0.0.0.0:5435->5432/tcp, [::]:5435->5432/tcp
+celilac-uc18-postgres-test | Up 6 minutes | 127.0.0.1:5445->5432/tcp
+celilac-uc18-postgres-test-2 | Up 1 second | 127.0.0.1:5446->5432/tcp
+```
+
+**Leitura do resultado:** Banco de testes novo, exclusivo deste trabalho. Os contêineres anteriores não foram alterados.

@@ -144,6 +144,59 @@ Conhecer a dependência não significa que ela já foi integrada: isso é confer
 | 13 | Estado após a validação do gate | Executado nesta fase | `docs/uc/uc18/evidencias/A/gate-aprovado.txt` |
 | 14 | Verificação local do backend com os documentos do planejamento | Executado nesta fase | `docs/uc/uc18/evidencias/A/verificacao-backend.txt` |
 | 15 | Verificação local do frontend com os documentos do planejamento | Executado nesta fase | `docs/uc/uc18/evidencias/A/verificacao-frontend.txt` |
+| 16 | Planejamento enviado: PR #197 aberto e verificações | Executado nesta fase | `docs/uc/uc18/evidencias/A/pr-planejamento.txt` |
+| 17 | Verificação do frontend antes da integração do PR #197 | Executado nesta fase | `docs/uc/uc18/evidencias/A/pr-planejamento-antes-do-merge.txt` |
+| 18 | PR #197 integrado; `main` conferida pela CI e localmente | Executado nesta fase | `docs/uc/uc18/evidencias/A/integracao-planejamento.txt` |
+| 19 | Base: contêiner de testes temporário, exclusivo deste trabalho | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-banco-de-testes.txt` |
+| 20 | Base: versões instaladas | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-versoes.txt` |
+| 21 | Base: verificação completa do backend em banco novo | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-backend-completo.txt` |
+| 22 | Base: contagens dos testes do backend, com uma falha de integração | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-backend-testes.txt` |
+| 23 | Base: causa da falha de integração | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-integracao-falha.txt` |
+| 24 | Base: análise estática, testes e *build* do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-frontend.txt` |
+| 25 | Issue #198 criada para a falha de integração | Executado nesta fase | `docs/uc/uc18/evidencias/A/issue-teste-integracao.txt` |
+| 26 | Base: instalação do `axios` no frontend | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-instalacao-axios.txt` |
+| 27 | Base: instalação do `@nestjs/jwt` no backend | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-instalacao-jwt.txt` |
+| 28 | Base: aviso de dependência par já existente | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-par-preexistente.txt` |
+| 29 | Base: segundo contêiner de testes temporário | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-banco-de-testes-2.txt` |
+| 30 | Base: verificação do backend depois da instalação, com uma falha intermitente | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-depois-backend.txt` |
+| 31 | Base: verificação do frontend depois da instalação | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-depois-frontend.txt` |
+| 32 | Base: 100 execuções dos testes rápidos na branch da base | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-instabilidade.txt` |
+| 33 | Base: 100 execuções dos testes rápidos em cópia da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-instabilidade-main.txt` |
+| 34 | Instabilidade (#27): experimento sobre a porta dos servidores de teste | Executado nesta fase | `docs/uc/uc18/evidencias/A/instabilidade-mecanismo.txt` |
+| 35 | Instabilidade (#27): 100 execuções em cópia da `main` com diagnóstico da origem das respostas | Executado nesta fase | `docs/uc/uc18/evidencias/A/instabilidade-causa.txt` |
+| 36 | Instabilidade (#27): 400 execuções com a correção candidata, em cópia isolada | Executado nesta fase | `docs/uc/uc18/evidencias/A/instabilidade-correcao.txt` |
+| 37 | Correção da #27: terceiro contêiner de testes temporário | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-conteiner.txt` |
+| 38 | Correção da #27: diferença aplicada na branch local | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-mudanca.txt` |
+| 39 | Correção da #27: verificação completa do backend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-verificacao.txt` |
+| 40 | Correção da #27: 200 execuções dos testes rápidos e 20 de ponta a ponta | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-repeticoes.txt` |
+| 41 | Correção da #27: commit, envio, PR #199, CI e comentário na issue | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-publicacao.txt` |
+| 42 | Correção da #27: conferência do PR #199 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-antes-do-merge.txt` |
+| 43 | Correção da #27: integração e CI da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-integracao.txt` |
+| 44 | Correção da #27: verificação local rápida da `main` depois do merge | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-main-local.txt` |
+| 45 | Base: verificação local do backend antes do PR, com a branch atualizada | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-verificacao-antes-do-pr-backend.txt` |
+| 46 | Base: verificação local do frontend antes do PR, com a branch atualizada | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-verificacao-antes-do-pr-frontend.txt` |
+
+> As linhas 16 a 46 são posteriores à validação do gate: envio do planejamento e linha de base dos projetos (etapa 2), guardadas em `evidencias/A/` como no UC17.
+
+### 5.1. Linha de base, na `main` em `071416508111a6c0cefcbcde506285e374af5390`
+| Conferência | Resultado |
+|---|---|
+| Backend: verificação completa, em banco de testes novo | 9 de 9 passos |
+| Backend: testes rápidos, sem as falhas conhecidas (ADR-001) | 99 aprovados |
+| Backend: ponta a ponta, sem as falhas conhecidas (ADR-001) | 25 aprovados |
+| Backend: integração, segunda execução no mesmo banco | 23 aprovados e **1 com falha** (issue #198) |
+| Frontend: análise estática e *build* | aprovados |
+| Frontend: testes | 8 aprovados |
+
+Os testes locais que gravam usaram o contêiner `celilac-uc18-postgres-test`, na porta 5445, sem volume, criado com autorização de `evertonfoz`. Os contêineres que já existiam não foram usados nem alterados.
+
+### 5.2. Dependências novas, na branch `chore/uc18-base`
+| Dependência | Projeto | Versão instalada | Resultado depois da instalação |
+|---|---|---|---|
+| `axios` | frontend | 1.21.1 | verificação local 7 de 7 passos; 8 testes aprovados |
+| `@nestjs/jwt` | backend | 12.0.5 | análise estática, *build*, integração e ponta a ponta aprovados; testes rápidos com falha intermitente |
+
+O aviso de dependência par (`tsconfck` e TypeScript) já constava na `main` e não vem das dependências novas.
 
 ## 6. Gate de saída
 Conferência executada antes da validação em `docs/uc/uc18/evidencias/A/conferencia-do-gate.txt`.
@@ -168,9 +221,12 @@ Conferência executada antes da validação em `docs/uc/uc18/evidencias/A/confer
 
 ## 8. Pendências e riscos
 - **Gate de entrada da fase A:** o backend tem CI; o frontend não tem (ADR-007 do frontend), portanto a condição de CI verde não é atendida nele.
-- Os registros do planejamento ainda não estavam publicados na validação do gate; as issues citam a especificação, que entrará por um PR próprio.
+- Os registros do planejamento ainda não estavam publicados na validação do gate; as issues citam a especificação, que entrou depois pelo PR #197.
 - P14 (variável da API ausente) continua pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
-- A base dos projetos (versões, dependências novas e linha de base) é a etapa seguinte.
+- Base dos projetos (etapa 2): linha de base registrada (seção 5.1) e dependências instaladas (seção 5.2). A base segue em PR próprio, que não é fatia.
+- **Instabilidade anterior ao UC18 (issue #27):** testes de controle de produtos falharam em 14 de 100 execuções na `main` e em 10 de 100 na branch da base, no computador local. A CI da `main` passou na integração do PR #197. `evertonfoz` decidiu, em 2026-11-29, investigar a causa e receber a proposta de correção antes da F01. Resultado da investigação, em cópia isolada: o servidor de cada teste é aberto sem endereço e pode receber uma porta que outro programa da máquina já usa em `127.0.0.1`; o pedido vai então para esse programa (7 das 8 rodadas com falha em 100; a oitava, um estouro de tempo, não teve a causa provada). Com o servidor escutando em `127.0.0.1`, 400 rodadas sem falha. Com autorização de `evertonfoz`, a correção foi aplicada na branch local `fix/27-testes-em-127-0-0-1`, nos 14 arquivos de teste que usam o supertest: verificação completa 10 de 10, 200 execuções dos testes rápidos e 20 de ponta a ponta sem falha. Com nova autorização, a correção foi enviada no PR #199 e a #27 recebeu um comentário com a causa e as medições. O PR foi integrado, com autorização, no commit `50ea994`, com a CI da `main` verde e a verificação local rápida aprovada. A #27 continua aberta, com o encerramento por decidir.
+- **Falha anterior ao UC18 (issue #198):** o teste de integração que desfaz uma *migration* falha quando o banco já recebeu as do teste de ponta a ponta. `evertonfoz` decidiu, em 2026-11-29, corrigir em PR próprio **antes** do adaptador de banco (#195). Até lá, a prova local de integração usa banco novo.
+- Os três contêineres temporários continuam no ar; removê-los pede autorização.
 - O validador diz se o arquivo é coerente, não se o trabalho foi feito.
 - Revisão em modo solo não é revisão independente.

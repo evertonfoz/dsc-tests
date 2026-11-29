@@ -1,0 +1,12 @@
+**O que foi executado:** Com autorização de `evertonfoz`, em 2026-11-29: criação da issue do teste de integração que depende da ordem das execuções, seguida de leitura de volta<br>
+**Data e hora UTC:** 2026-11-29T16:11:10Z<br>
+**Commit de base:** 071416508111a6c0cefcbcde506285e374af5390<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+criada: https://github.com/evertonfoz/dsc-tests/issues/198
+#198 OPEN [Bug] Teste de integração da migration depende da ordem das execuções no banco de testes | rótulos: bug, layer:persistence, layer:tests
+```
+
+**Leitura do resultado:** A issue foi criada e está aberta. Ela não faz parte das fatias do UC18, e nenhum código foi corrigido.
