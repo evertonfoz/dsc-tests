@@ -175,8 +175,13 @@ Conhecer a dependência não significa que ela já foi integrada: isso é confer
 | 44 | Correção da #27: verificação local rápida da `main` depois do merge | Executado nesta fase | `docs/uc/uc18/evidencias/A/correcao27-main-local.txt` |
 | 45 | Base: verificação local do backend antes do PR, com a branch atualizada | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-verificacao-antes-do-pr-backend.txt` |
 | 46 | Base: verificação local do frontend antes do PR, com a branch atualizada | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-verificacao-antes-do-pr-frontend.txt` |
+| 47 | Base: commits, envio, PR #200 e CI | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-publicacao.txt` |
+| 48 | Base: conferência do PR #200 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-antes-do-merge.txt` |
+| 49 | Base: integração do PR #200 e CI da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-integracao.txt` |
+| 50 | Base: verificação local rápida do backend na `main` depois do merge | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-main-backend.txt` |
+| 51 | Base: verificação local do frontend na `main` depois do merge | Executado nesta fase | `docs/uc/uc18/evidencias/A/base-main-frontend.txt` |
 
-> As linhas 16 a 46 são posteriores à validação do gate: envio do planejamento e linha de base dos projetos (etapa 2), guardadas em `evidencias/A/` como no UC17.
+> As linhas 16 a 51 são posteriores à validação do gate: envio do planejamento e linha de base dos projetos (etapa 2), guardadas em `evidencias/A/` como no UC17.
 
 ### 5.1. Linha de base, na `main` em `071416508111a6c0cefcbcde506285e374af5390`
 | Conferência | Resultado |
@@ -224,7 +229,7 @@ Conferência executada antes da validação em `docs/uc/uc18/evidencias/A/confer
 - Os registros do planejamento ainda não estavam publicados na validação do gate; as issues citam a especificação, que entrou depois pelo PR #197.
 - P14 (variável da API ausente) continua pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
-- Base dos projetos (etapa 2): linha de base registrada (seção 5.1) e dependências instaladas (seção 5.2). A base segue em PR próprio, que não é fatia.
+- Base dos projetos (etapa 2): linha de base registrada (seção 5.1) e dependências instaladas (seção 5.2). A base foi integrada pelo PR #200, que não é fatia, no commit `14fa68f`, com a CI da `main` verde e as verificações locais dos dois projetos aprovadas.
 - **Instabilidade anterior ao UC18 (issue #27):** testes de controle de produtos falharam em 14 de 100 execuções na `main` e em 10 de 100 na branch da base, no computador local. A CI da `main` passou na integração do PR #197. `evertonfoz` decidiu, em 2026-11-29, investigar a causa e receber a proposta de correção antes da F01. Resultado da investigação, em cópia isolada: o servidor de cada teste é aberto sem endereço e pode receber uma porta que outro programa da máquina já usa em `127.0.0.1`; o pedido vai então para esse programa (7 das 8 rodadas com falha em 100; a oitava, um estouro de tempo, não teve a causa provada). Com o servidor escutando em `127.0.0.1`, 400 rodadas sem falha. Com autorização de `evertonfoz`, a correção foi aplicada na branch local `fix/27-testes-em-127-0-0-1`, nos 14 arquivos de teste que usam o supertest: verificação completa 10 de 10, 200 execuções dos testes rápidos e 20 de ponta a ponta sem falha. Com nova autorização, a correção foi enviada no PR #199 e a #27 recebeu um comentário com a causa e as medições. O PR foi integrado, com autorização, no commit `50ea994`, com a CI da `main` verde e a verificação local rápida aprovada. A #27 continua aberta, com o encerramento por decidir.
 - **Falha anterior ao UC18 (issue #198):** o teste de integração que desfaz uma *migration* falha quando o banco já recebeu as do teste de ponta a ponta. `evertonfoz` decidiu, em 2026-11-29, corrigir em PR próprio **antes** do adaptador de banco (#195). Até lá, a prova local de integração usa banco novo.
 - Os três contêineres temporários continuam no ar; removê-los pede autorização.

@@ -1,0 +1,25 @@
+**O que foi executado:** Com autorização de `evertonfoz`: dois commits, envio da branch `chore/uc18-base` e abertura do PR #200; estado conferido depois da CI<br>
+**Data e hora UTC:** 2026-11-29T17:18:30Z<br>
+**Commit de base:** c667e4b411dc7cb7079ea31056d663c9de2aa5bb<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## commits enviados
+c667e4b docs(uc18): registra a base, a linha de base e a correção da #27 (refs #179)
+c97d8bc chore(deps): adiciona axios e @nestjs/jwt para o UC18 (refs #179)
+## PR
+{"baseRefName":"main","changedFiles":37,"headRefName":"chore/uc18-base","isDraft":false,"issuesQueSeriamFechadas":0,"mergeStateStatus":"CLEAN","number":200,"state":"OPEN","url":"https://github.com/evertonfoz/dsc-tests/pull/200"}
+## verificações do PR
+GitGuardian Security Checks | pass | 1s
+Integração e E2E (PostgreSQL de testes) | pass | 45s
+Qualidade (lint, build, testes rápidos, método) | pass | 21s
+Smoke do Docker Compose (API + banco + run-checks) | pass | 1m3s
+## testes no registro do job de integração e ponta a ponta
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+```
+
+**Leitura do resultado:** O PR #200 está aberto, integrável, não integrado e não fecha issue. As três verificações da CI do backend e a do GitGuardian passaram, com 24 testes de integração e 25 de ponta a ponta. O frontend não tem CI.

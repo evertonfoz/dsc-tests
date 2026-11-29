@@ -1,0 +1,54 @@
+**O que foi executado:** Os mesmos testes do frontend com uma quebra temporária e proposital: o campo de senha trocado para texto visível<br>
+**Data e hora UTC:** 2026-11-29T17:27:11Z<br>
+**Commit de base:** 14fa68fd8e031b2b9a90f74b023285d20eafc289<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+diff --git a/celilac-frontend/src/pages/LoginPage.tsx b/celilac-frontend/src/pages/LoginPage.tsx
+index 0d9d660..15f2c36 100644
+--- a/celilac-frontend/src/pages/LoginPage.tsx
++++ b/celilac-frontend/src/pages/LoginPage.tsx
+@@ -24 +24 @@ export function LoginPage() {
+-              type="password"
++              type="text"
+commit: 14fa68f | alterações locais:
+   M src/pages/LoginPage.tsx
+$ vitest run
+
+ RUN  v5.1.2 <raiz>/celilac-frontend
+
+Not implemented: HTMLFormElement's requestSubmit() method
+ ❯ src/pages/LoginPage.test.tsx (2 tests | 1 failed) 117ms
+   ❯ Formulário de login (F02) (2)
+     × should show the e-mail and password fields and the submit button (CA02) 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/LoginPage.test.tsx > Formulário de login (F02) > should show the e-mail and password fields and the submit button (CA02)
+Error: expect(element).toHaveAttribute("type", "password") // element.getAttribute("type") === "password"
+
+Expected the element to have attribute:
+  type="password"
+Received:
+  type="text"
+ ❯ src/pages/LoginPage.test.tsx:18:44
+     16|     expect(screen.getByRole('heading', { name: 'Login' })).toBeInTheDo…
+     17|     expect(screen.getByLabelText('E-mail')).toHaveAttribute('type', 'e…
+     18|     expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'pa…
+       |                                            ^
+     19|     expect(screen.getByRole('button', { name: 'Entrar' })).toHaveAttri…
+     20|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 7 passed (8)
+   Start at  14:27:11
+   Duration  675ms (environment 65%, setup 18%, tests 8%, import 5%, transform 3%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+```
+
+**Leitura do resultado:** A ferramenta acusou a quebra: o teste do CA02 do UC17 falhou porque o campo de senha não tinha o tipo esperado (7 passaram), e não por erro de importação ou de compilação. A alteração é temporária. Não é um RED de TDD: o código já existia.

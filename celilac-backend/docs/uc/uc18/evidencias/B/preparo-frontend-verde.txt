@@ -1,0 +1,22 @@
+**O que foi executado:** Testes do frontend antes da quebra: `pnpm test`<br>
+**Data e hora UTC:** 2026-11-29T17:27:08Z<br>
+**Commit de base:** 14fa68fd8e031b2b9a90f74b023285d20eafc289<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+commit: 14fa68f | alterações locais:
+  nenhuma
+$ vitest run
+
+ RUN  v5.1.2 <raiz>/celilac-frontend
+
+Not implemented: HTMLFormElement's requestSubmit() method
+
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+   Start at  14:27:08
+   Duration  806ms (environment 67%, setup 23%, tests 5%, import 3%, transform 1%)
+```
+
+**Leitura do resultado:** Antes da quebra, 8 testes em 4 arquivos passam.
