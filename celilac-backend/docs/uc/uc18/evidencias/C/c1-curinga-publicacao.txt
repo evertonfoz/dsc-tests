@@ -1,0 +1,35 @@
+**O que foi executado:** Envio da decisão sobre o curinga e do teste ao PR #211: CI, GitGuardian e issue.<br>
+**Data e hora UTC:** 2026-11-29T23:13:50Z<br>
+**Commit de base:** 49927b3874fe376dfe29bf9fc2f7def0fdcd7bd0<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 211
+#211 [OPEN] rascunho: true | integrável: MERGEABLE
+ponta: 49927b3874fe376dfe29bf9fc2f7def0fdcd7bd0
+
+$ gh run view 46322003537 (CI do PR)
+conclusão: failure | commit: 49927b3874fe376dfe29bf9fc2f7def0fdcd7bd0
+Smoke do Docker Compose (API + banco + run-checks): success
+Qualidade (lint, build, testes rápidos, método): failure | passo que falhou: Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)
+Integração e E2E (PostgreSQL de testes): failure | passo que falhou: E2E (banco de testes, sem as falhas conhecidas)
+
+$ arquivos de teste citados nas reprovações do passo rápido
+  10 src/modules/auth/controllers/auth.controller.spec.ts
+
+$ totais de integração e E2E no registro da CI
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T23:12:41.6469923Z  Test Files  3 passed (3)
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T23:12:41.6471015Z       Tests  31 passed (31)
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T23:12:45.3786195Z      × should answer 200 with a token when a registered user sends valid credentials (CA12) 43ms
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T23:12:46.2851138Z  Test Files  1 failed | 7 passed (8)
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T23:12:46.2852742Z       Tests  1 failed | 25 passed (26)
+
+$ gh pr checks 211 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 196
+#196 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** A CI reprovou como esperado: o passo rápido mostra, no fim da saída, reprovações apenas dos testes da rota do C1 (as demais aparecem na execução local, `c1-curinga.txt`), e o E2E reprovou só o teste do login. Os 31 testes de integração e o smoke do Docker Compose passaram, e o GitGuardian não acusou nada. O PR segue em rascunho e a #196 em `In Progress`.

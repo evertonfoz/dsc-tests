@@ -137,6 +137,7 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 | 17 | C1: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-red.txt` |
 | 18 | C1: PR de rascunho, CI e GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-publicacao.txt` |
 | 19 | C1: teste do curinga na origem permitida | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-curinga.txt` |
+| 20 | C1: envio da decisão e do teste ao PR, CI e GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-curinga-publicacao.txt` |
 
 ## 5. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
