@@ -1,0 +1,46 @@
+**O que foi executado:** integração do PR #205, CI da main e verificação local rápida no commit de merge<br>
+**Data e hora UTC:** 2026-11-29T20:39:41Z<br>
+**Commit de base:** 53be4324bcf1241203c79f06be45bb44014da234<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr merge 205 --merge --match-head-commit 53be432...  (executado antes; resultado consultado abaixo)
+PR #205: MERGED em 2026-11-29T20:37:43Z, commit de merge 46483a0
+pais do commit de merge: 00c952e 53be432
+
+$ gh run view 46307578871  (CI da main)
+main em 46483a0: completed, success
+  Qualidade (lint, build, testes rápidos, método): success
+  Integração e E2E (PostgreSQL de testes): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+
+$ branch e issue
+branch remota da F03: 53be432
+#183: OPEN
+
+$ git rev-parse HEAD  (pasta de trabalho separada)
+46483a06ce4e4b3433659e78d14ef267127af640
+origin/main: 46483a06ce4e4b3433659e78d14ef267127af640
+arquivos alterados antes: 0
+
+$ (cd celilac-backend && scripts/verify.sh)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (1s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+----------------------------------------------------------------------
+RESULTADO: 6 passo(s), todos OK.
+código de saída do verify.sh: 0
+
+$ (cd celilac-backend && pnpm test, sem as falhas conhecidas)  (contagem de testes)
+ Test Files  15 passed (15)
+      Tests  110 passed (110)
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** a `main` ficou em `46483a0`, com os três jobs da CI aprovados e a verificação local rápida com 6 passos aprovados e 110 testes. A verificação rodou em uma pasta de trabalho separada, no commit de merge; o commit de base do cabeçalho é o da pasta principal. Não inclui localmente os testes que usam banco, que rodaram na CI. Branch mantida; a #183 ainda estava aberta neste momento.

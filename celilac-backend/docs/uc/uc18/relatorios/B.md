@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (em revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -119,6 +119,10 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 |---|---|---|
 | CA03, RF05 e FA02, na API, para a senha errada; RN02 em parte | `should reject the login when the password is wrong (CA03)` | passa; teve RED; mensagem e ausência de token provadas por mutação |
 
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #205 e autorizou a integração e o encerramento da #183 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* PR #205 integrado no commit `46483a0`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 110 testes. Branch mantida.
+- *Executado nesta fase:* #183 encerrada como concluída, com comentário que liga o PR e as evidências, e movida para `Done`. **F03 concluída.**
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -168,6 +172,9 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 44 | F03: prova por mutação da mensagem e da ausência de token | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-mutacao.txt` |
 | 45 | F03: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-suite.txt` |
 | 46 | F03: CI verde, descrição atualizada, PR pronto e #183 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-green-publicacao.txt` |
+| 47 | F03: conferência do PR #205 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-antes-do-merge.txt` |
+| 48 | F03: integração do PR #205, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-integracao.txt` |
+| 49 | F03: encerramento da #183 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-encerramento.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
