@@ -56,7 +56,7 @@
 Schema/tabela do UC12: `products.products` (migration `1794255600000-CreateProductsTable.ts`).
 
 ## 5. Variáveis de ambiente (somente nomes)
-`DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`, `TEST_DB_HOST`, `TEST_DB_PORT`, `TEST_DB_USERNAME`, `TEST_DB_PASSWORD`, `TEST_DB_NAME`, `TEST_DB_ALLOW_DESTRUCTIVE`, `COMPOSE_PROJECT_NAME`, `PORT`. Exemplo versionado: `.env.example`; `.env` é ignorado pelo git.
+`DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`, `TEST_DB_HOST`, `TEST_DB_PORT`, `TEST_DB_USERNAME`, `TEST_DB_PASSWORD`, `TEST_DB_NAME`, `TEST_DB_ALLOW_DESTRUCTIVE`, `COMPOSE_PROJECT_NAME`, `PORT`, `JWT_SECRET`, `SEED_USER_NAME`, `SEED_USER_EMAIL`, `SEED_USER_PASSWORD`, `SEED_USER_ROLE`. Exemplo versionado: `.env.example`; `.env` é ignorado pelo git.
 
 ## 6. Proteções
 - Proibidos sem autorização explícita: `docker compose down -v`, `DROP`, `TRUNCATE`, `migration:revert`, `git push --force`, `git reset --hard`.

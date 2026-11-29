@@ -22,6 +22,7 @@
     "test:integration": "vitest run --config ./vitest.integration.config.ts",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "typeorm": "typeorm-ts-node-esm -d src/database/data-source.ts",
+    "user:create": "node dist/scripts/create-user.js",
     "migration:show:prod": "typeorm migration:show -d dist/database/data-source.js",
     "migration:run:prod": "typeorm migration:run -d dist/database/data-source.js",
     "verify:persistence": "nest build && node dist/scripts/verify-persistence.js"

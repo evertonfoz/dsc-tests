@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import 'dotenv/config';
 import { defineConfig } from 'vitest/config';
 import tsconfigPaths from 'vite-tsconfig-paths';
@@ -16,7 +17,11 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.e2e-spec.ts'],
-    env: mapTestDbToAppEnv(testDb),
+    env: {
+      ...mapTestDbToAppEnv(testDb),
+      // Segredo descartável, só para os testes: o AppModule exige um (ADR-015).
+      JWT_SECRET: randomBytes(32).toString('hex'),
+    },
     globalSetup: ['./test/support/global-setup-e2e.ts'],
   },
 });

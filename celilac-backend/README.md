@@ -44,6 +44,24 @@ $ pnpm run start:dev
 $ pnpm run start:prod
 ```
 
+## Login (UC18)
+
+A API só sobe com `JWT_SECRET` (pelo menos 32 caracteres). Os comandos do Docker Compose também a exigem no `.env`, inclusive para subir só um banco. Os nomes das variáveis estão em `.env.example`.
+
+```bash
+# gera um valor para JWT_SECRET (cole no .env; nunca commite)
+$ openssl rand -hex 32
+
+# cria um usuário com SEED_USER_NAME, SEED_USER_EMAIL, SEED_USER_PASSWORD e SEED_USER_ROLE
+# (exige as migrations aplicadas e o build feito)
+$ pnpm run build && pnpm run user:create
+
+# no contêiner da API, repassando as variáveis definidas no terminal
+$ docker compose exec -e SEED_USER_NAME -e SEED_USER_EMAIL -e SEED_USER_PASSWORD -e SEED_USER_ROLE api pnpm user:create
+```
+
+O comando termina com código 0 quando cria o usuário e 1 quando recusa. Ele não altera um usuário que já existe.
+
 ## Run tests
 
 ```bash

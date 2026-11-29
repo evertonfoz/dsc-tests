@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { OrdersModule } from './modules/orders/orders.module.js';
 import { ProductsModule } from './modules/products/products.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 import { DomainHttpExceptionFilter } from './common/filters/domain-http-exception.filter.js';
 import { APP_FILTER} from '@nestjs/core';
 
@@ -30,6 +31,7 @@ import { APP_FILTER} from '@nestjs/core';
     }),
     OrdersModule,
     ProductsModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_FILTER, useClass: DomainHttpExceptionFilter }],
