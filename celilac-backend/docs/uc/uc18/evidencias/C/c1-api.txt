@@ -1,0 +1,73 @@
+**O que foi executado:** API compilada em execução em uma porta de prova, contra o servidor temporário de testes: rota, recusas, falha na consulta, permissão de origem e Docker Compose.<br>
+**Data e hora UTC:** 2026-11-29T23:24:19Z<br>
+**Commit de base:** 529231a22c2600824910af1a31884c6b2d9ff428<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+linhas em auth.users antes: 0
+$ node dist/scripts/create-user.js (usuário fictício, senha gerada na hora)
+código de saída: 0
+
+===== 1. CORS_ORIGIN=http://localhost:5173
+pergunta prévia, origem configurada
+  OPTIONS /auth/login | origem http://localhost:5173 -> 204 | permissão: http://localhost:5173 | esperado
+pergunta prévia, outra origem
+  OPTIONS /auth/login | origem http://localhost:4000 -> 204 | permissão: nenhuma | esperado
+login aceito (e-mail com espaços e maiúsculas)
+  POST /auth/login | origem http://localhost:5173 -> 200 | permissão: http://localhost:5173 | esperado
+  corpo: {"access_token":"<token com 3 partes>","user":{"id":"<uuid>","name":"Pessoa de Teste","email":"prova-c1-e413fd59@exemplo.com","role":"user"}}
+senha errada
+  POST /auth/login | origem http://localhost:5173 -> 401 | permissão: http://localhost:5173 | esperado
+  corpo: {"statusCode":401,"message":"Invalid email or password.","error":"InvalidCredentialsException"}
+e-mail não cadastrado
+  POST /auth/login | origem http://localhost:5173 -> 401 | permissão: http://localhost:5173 | esperado
+  corpo: {"statusCode":401,"message":"Invalid email or password.","error":"InvalidCredentialsException"}
+  as duas recusas têm o mesmo corpo: sim
+senha só com espaços
+  POST /auth/login | origem http://localhost:5173 -> 400 | permissão: http://localhost:5173 | esperado
+  corpo: {"statusCode":400,"message":["Invalid login data."],"error":"Bad Request"}
+sem e-mail
+  POST /auth/login | origem http://localhost:5173 -> 400 | permissão: http://localhost:5173 | esperado
+  corpo: {"message":["email must be a string"],"error":"Bad Request","statusCode":400}
+e-mail com 255 caracteres
+  POST /auth/login | origem http://localhost:5173 -> 400 | permissão: http://localhost:5173 | esperado
+  corpo: {"statusCode":400,"message":["Invalid login data."],"error":"Bad Request"}
+login pedido por outra origem: a API responde, e o navegador bloquearia a leitura
+  POST /auth/login | origem http://localhost:4000 -> 200 | permissão: nenhuma | esperado
+  corpo: {"access_token":"<token com 3 partes>","user":{"id":"<uuid>","name":"Pessoa de Teste","email":"prova-c1-e413fd59@exemplo.com","role":"user"}}
+
+===== 2. sem CORS_ORIGIN
+pergunta prévia, origem da tela
+  OPTIONS /auth/login | origem http://localhost:5173 -> 404 | permissão: nenhuma | esperado
+login aceito, sem permissão para a origem
+  POST /auth/login | origem http://localhost:5173 -> 200 | permissão: nenhuma | esperado
+  corpo: {"access_token":"<token com 3 partes>","user":{"id":"<uuid>","name":"Pessoa de Teste","email":"prova-c1-e413fd59@exemplo.com","role":"user"}}
+
+===== 3. CORS_ORIGIN=*
+pergunta prévia, origem da tela
+  OPTIONS /auth/login | origem http://localhost:5173 -> 404 | permissão: nenhuma | esperado
+login aceito, sem permissão para a origem
+  POST /auth/login | origem http://localhost:5173 -> 200 | permissão: nenhuma | esperado
+  corpo: {"access_token":"<token com 3 partes>","user":{"id":"<uuid>","name":"Pessoa de Teste","email":"prova-c1-e413fd59@exemplo.com","role":"user"}}
+
+===== 4. banco novo e vazio, sem a tabela de usuários
+falha na consulta do usuário
+  POST /auth/login | origem http://localhost:5173 -> 500 | permissão: http://localhost:5173 | esperado
+  corpo: {"statusCode":500,"message":"Login could not be completed.","error":"UserLookupFailedException"}
+  registro do servidor (primeiras linhas do erro, sem cores):
+    [Nest] 34771  - 11/29/2026, 8:24:22 PM   ERROR [DomainHttpExceptionFilter] Login could not be completed.
+    QueryFailedError: relation "auth.users" does not exist
+
+ocorrências da senha no registro do servidor: 0
+ocorrências de um token (prefixo eyJ) no registro do servidor: 0
+usuário da prova removido; linhas em auth.users depois: 0
+porta 3999 ocupada depois: não
+
+$ docker compose --env-file <arquivo temporário sem CORS_ORIGIN> config   (somente lê; mostra só a linha da variável)
+      CORS_ORIGIN: ""
+$ o mesmo, com CORS_ORIGIN no arquivo temporário
+      CORS_ORIGIN: http://localhost:5173
+```
+
+**Leitura do resultado:** Na API em execução: 200 com token e usuário; 400, 401 (corpo igual para senha errada e e-mail não cadastrado) e 500 sem a causa na resposta. A permissão foi dada só à origem configurada; sem a variável ou com `*`, o CORS fica desligado. Pedido de outra origem é respondido, sem permissão: o bloqueio é do navegador (ADR-018). A causa do 500 aparece no registro do servidor, sem senha nem token. O Docker Compose repassa a variável (conferida só a configuração; o contêiner não foi executado). Não é um teste em navegador.

@@ -10,7 +10,7 @@
 | Responsável | `evertonfoz` |
 | Issue(s) | #195 (C2), #196 (C1) |
 | Branch / PR | C2: `feature/uc18-c2-persistencia-e-seguranca` / #210 (integrado); C1: `feature/uc18-c1-adaptador-web` / #211 (rascunho) |
-| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5`; merge `476a0d0`. C1: partida `476a0d0`; RED `203d588`, `969b72b` e `162d6d3`; complemento da ADR-018 `c3e4700` |
+| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5`; merge `476a0d0`. C1: partida `476a0d0`; RED `203d588`, `969b72b` e `162d6d3`; complemento da ADR-018 `c3e4700`; GREEN `0a22987`, `ef44704` e `17750e2`; reforço de testes `529231a` |
 
 ## 1. Objetivo da fase
 Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do JWT (C2) e à web (C1), somente no necessário para a tela chamar a API. A [ADR-023](../../../adr/ADR-023-adaptadores-alem-do-modulo-3-uc18.md) declara esta fase como trabalho além do módulo 3 e permite iniciá-la com a fase B aberta.
@@ -35,7 +35,7 @@ Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do
 ### 2.1. Adaptador web (C1)
 - **Executado nesta fase:** branch do C1 criada a partir da `main` (`476a0d0`, CI aprovada) e #196 movida para `In Progress`.
 - **Executado nesta fase (RED):** testes em dois commits (rota `203d588` e permissão de origem `969b72b`), com o código mínimo para compilar: a rota existe e não chama o serviço, e a função de permissão de origem não faz nada. Lint e build aprovados. Testes rápidos: 156 executados, 12 falharam por asserção e 144 passaram. E2E do login: 1 executado e falhou por asserção, no banco temporário de testes.
-- **Caracterização, não RED:** os 4 testes que negam a permissão (outra origem; variável ausente; variável vazia; curinga) passaram de primeira. A validação por mutação fica para o GREEN. **Aguardando evidência.**
+- **Caracterização, não RED:** os 4 testes que negam a permissão (outra origem; variável ausente; variável vazia; curinga) passaram de primeira. **Executado nesta fase:** no GREEN, as mutações M12 a M15, M17 e M18 os fizeram falhar.
 - **Executado nesta fase:** PR #211 aberto em rascunho; a CI falhou nos testes rápidos e no E2E, como esperado; integração (31 testes) e smoke do Docker Compose passaram; o GitGuardian não apontou segredo.
 
 | Teste | Tipo | Situação no RED |
@@ -55,6 +55,12 @@ Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do
 
 - **Documentado:** `evertonfoz` decidiu em 2026-11-29 que `CORS_ORIGIN=*` vale como variável ausente; registrado como complemento da [ADR-018](../../../adr/ADR-018-origem-permitida-no-cors-uc18.md) (`c3e4700`).
 - **Executado nesta fase:** teste do curinga acrescentado (`162d6d3`). Testes rápidos: 157 executados, 12 falharam por asserção e 145 passaram. O E2E não mudou.
+- **Executado nesta fase (GREEN):** rota ligada ao serviço (`0a22987`); recusas e falhas no formato de erro da API, com a causa da falha de consulta só no registro do servidor (`ef44704`); permissão de origem, `CORS_ORIGIN` no exemplo de ambiente e no Docker Compose e rota descrita no `README.md` (`17750e2`).
+- **REFACTOR:** não houve.
+- **Executado nesta fase (mutações):** na primeira rodada, 16 de 18 foram detectadas. Passavam a retirada da conferência de variável vazia ou ausente e a do curinga: o CORS ficava ligado sem dar permissão a ninguém. Os testes dos três casos passaram a conferir que a pergunta prévia do navegador não é atendida (`529231a`), e as 18 foram detectadas. Esse reforço veio depois do código: foi validado pelas mutações, não por um RED.
+- **Executado nesta fase:** API compilada em execução contra o banco temporário: 200, 400, 401 e 500; permissão só para a origem configurada; CORS desligado sem a variável e com `*`; nenhum registro de senha ou token no servidor.
+- **Executado nesta fase:** verificação local completa com 9 passos aprovados (157 testes rápidos, 31 de integração e 26 de ponta a ponta).
+- **Aguardando evidência:** chamada feita por um navegador a partir da tela (conferência prevista para depois das fatias da tela) e a API executada no contêiner. Do Docker Compose foi conferida somente a configuração.
 
 ## 3. Plano do C2 (aprovado)
 
@@ -138,6 +144,10 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 | 18 | C1: PR de rascunho, CI e GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-publicacao.txt` |
 | 19 | C1: teste do curinga na origem permitida | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-curinga.txt` |
 | 20 | C1: envio da decisão e do teste ao PR, CI e GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-curinga-publicacao.txt` |
+| 21 | C1: mutações, primeira rodada (duas não detectadas) | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-mutacao.txt` |
+| 22 | C1: mutações depois do reforço dos testes | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-mutacao-reforco.txt` |
+| 23 | C1: API em execução, permissão de origem e Docker Compose | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-api.txt` |
+| 24 | C1: verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-suite.txt` |
 
 ## 5. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -156,13 +166,14 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 - Hipótese a confirmar: o nome é conferido e gravado como informado, sem retirar espaços das pontas; a ADR-025 não trata disso.
 
 - C1: a resposta de sucesso usa `access_token` (contrato da especificação, seção 11); o núcleo devolve `accessToken`, e a conversão fica no adaptador web.
-- C1: o DTO confere somente se os campos são texto. Vazio e tamanho continuam no núcleo, cuja recusa vira 400 no formato da ADR-016.
+- C1: o DTO confere somente se os campos são texto. Vazio e tamanho continuam no núcleo, cuja recusa vira 400 no formato da ADR-016. Os dois casos têm o mesmo formato e textos diferentes na lista `message`.
+- C1: o registro da falha de consulta leva a pilha do erro original, e não o objeto inteiro, para não gravar os parâmetros enviados ao banco.
 
 ## 7. Pendências e riscos
 - Tamanho do PR: 1.042 linhas alteradas, 492 delas de testes. Referência: cerca de 300. As estimativas anteriores (800 e depois 950) ficaram abaixo.
 - Depois da integração, quem desenvolve precisa definir `JWT_SECRET` no `.env`.
 - O tempo das duas recusas foi medido em uma máquina e uma execução (medianas de 13,6 ms e 13,4 ms); não é um teste da suíte.
 - O nome do banco `celilac_test` é exigido pelo teste de produtos, o que impede rodar a integração inteira em um banco com outro nome.
-- C1: a descrição do PR #211 ainda informa os números do primeiro RED (16 testes, 3 de caracterização); será atualizada no GREEN.
-- C1: o RED já soma 327 linhas de código e testes, acima da referência de 300; o GREEN vai aumentar.
+- C1: tamanho do PR sem os registros: 420 linhas alteradas, 314 delas de testes. Referência: cerca de 300.
+- C1: `CORS_ORIGIN` com barra no final não corresponde à origem enviada pelo navegador; o `.env.example` e o `README.md` avisam, e a API não confere o formato.
 - Achado fora do C1: a conferência de tipos sobre toda a base (`tsc --noEmit`) mostra 16 erros em testes antigos e na configuração do E2E. Lint, build e a verificação local não os acusam. Os arquivos do C1 não têm erros. Não foi corrigido.
