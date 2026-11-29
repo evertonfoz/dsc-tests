@@ -1,0 +1,79 @@
+**O que foi executado:** REFACTOR da F05: a consulta de usuários passa para um método próprio; análise estática, compilação e testes rápidos, sem mudança nos testes<br>
+**Data e hora UTC:** 2026-11-29T21:42:12Z<br>
+**Commit de base:** 7095538c049d54e04012d6f139ed4c5ebd2f8e7f<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git diff --stat -- src  (em relação ao commit do GREEN; nenhum arquivo de teste)
+ .../src/modules/auth/services/auth.service.ts      | 24 +++++++++++++---------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+$ git diff -- src/modules/auth/services/auth.service.ts
+diff --git a/celilac-backend/src/modules/auth/services/auth.service.ts b/celilac-backend/src/modules/auth/services/auth.service.ts
+index 690d6f6..8c71f3e 100644
+--- a/celilac-backend/src/modules/auth/services/auth.service.ts
++++ b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -47,16 +47,7 @@ export class AuthService {
+   async login(command: LoginCommand): Promise<LoginResult> {
+     this.assertValidCommand(command);
+
+-    // A consulta usa o e-mail sem os espaços das pontas e em minúsculas
+-    // (RN04, ADR-020). A senha segue como foi informada (RN01).
+-    let user: User | null;
+-    try {
+-      user = await this.usersRepository.findByEmail(
+-        command.email.trim().toLowerCase(),
+-      );
+-    } catch (error) {
+-      throw new UserLookupFailedException(error);
+-    }
++    const user = await this.findUser(command.email);
+
+     // Sem usuário, a senha é conferida assim mesmo, contra um resumo sem uso,
+     // para as duas recusas levarem tempo parecido (ADR-016, ADR-024).
+@@ -85,6 +76,19 @@ export class AuthService {
+     };
+   }
+
++  /**
++   * Consulta com o e-mail sem os espaços das pontas e em minúsculas
++   * (RN04, ADR-020). Se a consulta falhar, a mensagem não leva a causa,
++   * que fica guardada na exceção (ADR-016).
++   */
++  private async findUser(email: string): Promise<User | null> {
++    try {
++      return await this.usersRepository.findByEmail(email.trim().toLowerCase());
++    } catch (error) {
++      throw new UserLookupFailedException(error);
++    }
++  }
++
+   /**
+    * Campos obrigatórios (RN01) e tamanho máximo (RN05, ADR-021).
+    * Só confere, sem alterar os valores.
+
+$ pnpm lint  (avisos que citam o módulo auth ou a exceção nova)
+(nenhum)
+avisos no total: 16 | código de saída: 0
+
+$ pnpm build
+$ nest build
+código de saída: 0
+
+$ pnpm test (sem as falhas conhecidas, ADR-001)
+$ vitest run --exclude '**/orders.services.spec.ts'
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.11 <raiz>/celilac-backend
+
+
+ Test Files  15 passed (15)
+      Tests  113 passed (113)
+   Start at  18:42:14
+   Duration  2.30s (transform 835ms, setup 0ms, import 11.93s, tests 2.33s, environment 2ms)
+
+código de saída: 0
+```
+
+**Leitura do resultado:** REFACTOR sem mudança de comportamento: a consulta, com a conversão do e-mail e a captura da falha, passou para um método próprio, e o fluxo do login ficou sem a variável mutável. Os 113 testes continuaram passando, sem mudança neles, com análise estática (16 avisos, nenhum no módulo auth) e compilação sem erro.

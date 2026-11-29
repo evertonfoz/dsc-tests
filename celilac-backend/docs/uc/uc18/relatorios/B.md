@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (em revisão) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -174,6 +174,25 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 - *Executado nesta fase:* PR #207 integrado no commit `62a0f26`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 112 testes. Branch mantida.
 - *Executado nesta fase:* #185 encerrada como concluída, com comentário que liga o PR, a ADR e as evidências, e movida para `Done`. **F13 concluída.**
 
+### 2.8. F05 — falha na consulta de usuários (#186)
+`evertonfoz` autorizou o início, até o RED, em 2026-11-29. A continuação, do GREEN até a revisão, foi autorizada depois do RED.
+
+- *Executado nesta fase:* **RED** com o teste `should hide the cause when the user lookup fails (CA05)`. Rodaram 113 testes: 112 passaram e 1 falhou pelo comportamento ausente: o erro original da consulta chegava a quem pediu o login. Análise estática e compilação passaram.
+- A mensagem genérica, a causa guardada para o registro e a ausência de token **não foram alcançadas no RED**; precisam ser conferidas no GREEN.
+- Antes do teste entrou somente a classe `UserLookupFailedException`, no padrão da exceção de consulta de produtos (ADR-003), sem mudança no serviço (commit `405e41f`, junto do teste).
+- Na evidência, as linhas de código que citam senha foram omitidas dos trechos da saída.
+- *Executado nesta fase:* PR #208 em rascunho, com a CI vermelha no job de qualidade, GitGuardian sem segredos e #186 em `In Progress`.
+- *Executado nesta fase:* **GREEN** — o serviço captura a falha da consulta de usuários e informa `UserLookupFailedException`, com a mensagem genérica e a causa guardada. Testes sem mudança: 113 aprovados (commit `7095538`).
+- *Executado nesta fase:* **REFACTOR** — a consulta, com a conversão do e-mail e a captura da falha, passou para um método próprio, e o fluxo do login ficou sem a variável mutável. Testes sem mudança: 113 aprovados (commit `00c6d08`).
+- *Executado nesta fase:* **prova por mutação** no código do REFACTOR, com quatro mudanças temporárias, desfeitas e não commitadas, todas acusadas pelo teste do CA05: mensagem levando a causa, causa não guardada, token emitido antes da falha e consulta devolvida sem espera dentro da captura.
+- *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `00c6d08`; GitGuardian sem segredos. O commit do GREEN foi conferido localmente; ele foi enviado junto com o REFACTOR, e a CI rodou na ponta.
+- *Executado nesta fase:* descrição do PR #208 atualizada, PR marcado como pronto e #186 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Limite:** falhas na conferência da senha ou na emissão do token não são tratadas pelo serviço, e nenhum teste desta fatia as cobre; o código e o corpo da resposta, e o registro da causa no servidor, ficam no adaptador web (#196).
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA05, RF07 e FE01, no serviço | `should hide the cause when the user lookup fails (CA05)` | passa; teve RED; mensagem, causa e ausência de token provadas por mutação |
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -249,6 +268,13 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 70 | F13: conferência do PR #207 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-antes-do-merge.txt` |
 | 71 | F13: integração do PR #207, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-integracao.txt` |
 | 72 | F13: encerramento da #185 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f13-encerramento.txt` |
+| 73 | F05: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-red.txt` |
+| 74 | F05: PR #208 em rascunho, CI vermelha pelo RED e #186 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-red-publicacao.txt` |
+| 75 | F05: GREEN | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-green.txt` |
+| 76 | F05: REFACTOR | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-refactor.txt` |
+| 77 | F05: prova por mutação das conferências não alcançadas no RED | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-mutacao.txt` |
+| 78 | F05: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-suite.txt` |
+| 79 | F05: CI verde, descrição atualizada, PR pronto e #186 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-green-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
