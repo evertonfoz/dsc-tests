@@ -46,14 +46,16 @@ export class AuthService {
   async login(command: LoginCommand): Promise<LoginResult> {
     this.assertValidCommand(command);
 
-    // E-mail inexistente (F04) ainda não é tratado.
-    const user = (await this.usersRepository.findByEmail(command.email))!;
+    const user = await this.usersRepository.findByEmail(command.email);
+
+    // Sem usuário, a senha é conferida assim mesmo, contra um resumo sem uso,
+    // para as duas recusas levarem tempo parecido (ADR-016, ADR-024).
     const passwordMatches = await this.passwordVerifier.verify(
       command.password,
-      user.passwordHash,
+      user?.passwordHash ?? this.passwordVerifier.unusedHash,
     );
 
-    if (!passwordMatches) {
+    if (!user || !passwordMatches) {
       throw new InvalidCredentialsException();
     }
 
