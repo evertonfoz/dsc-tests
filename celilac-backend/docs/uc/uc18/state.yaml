@@ -126,10 +126,10 @@ fatias:
     issue: 187
     branch: feature/uc18-f06-envio-das-credenciais
     pr: 212
-    status: em_andamento
+    status: em_revisao
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f06-inicio.txt, evidencias/B/f06-red.txt, evidencias/B/f06-red-publicacao.txt, evidencias/B/f06-mutacao.txt, evidencias/B/f06-suite.txt]
+    evidencias: [evidencias/B/f06-inicio.txt, evidencias/B/f06-red.txt, evidencias/B/f06-red-publicacao.txt, evidencias/B/f06-mutacao.txt, evidencias/B/f06-suite.txt, evidencias/B/f06-green-publicacao.txt]
   - id: F12
     comportamento: "Tela: a resposta do login aparece no console somente em desenvolvimento"
     criterios: [CA17]
