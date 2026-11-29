@@ -1,0 +1,34 @@
+**O que foi executado:** Início do adaptador C2 (#195): branch a partir da main, conferências no GitHub, situação no Project e duas consultas ao Node local<br>
+**Data e hora UTC:** 2026-11-29T22:16:44Z<br>
+**Commit de base:** ab9025ef4232453c386379f38ec942ca2d5a5de6<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git status --short --branch (somente o código e o UC18)
+## feature/uc18-c2-persistencia-e-seguranca
+
+$ git log --oneline -3
+ab9025e docs(uc18): registra o merge e o encerramento da #198 (refs #198)
+2663a00 Merge pull request #209 from evertonfoz/fix/198-migration-ordem-testes
+e9b0caa docs(uc18): registra a reprodução e a correção do teste de migration (refs #198)
+
+$ gh issue view 195
+#195 [OPEN] [UC18][Fase C] Adaptador de banco e segurança
+
+$ gh pr list --head feature/uc18-c2-persistencia-e-seguranca --state all
+PRs: 0
+
+$ gh run list --commit <ponta da main>
+celilac-backend CI: success
+
+$ gh project item-edit (#195 para In Progress)
+item atualizado
+CeliLac — UC18 Entrar com e-mail e senha: In Progress
+
+$ node -e (crypto.argon2 no Node local; efeito das minúsculas no tamanho de um texto com İ)
+node v24.21.0 | crypto.argon2: function
+tamanho antes: 1 | depois de toLowerCase(): 2
+```
+
+**Leitura do resultado:** Branch criada a partir da `main` (`2663a00`, CI aprovada), com o commit `ab9025e` dos registros da #198. A #195 está aberta, sem PR, e passou a `In Progress`. O Node local oferece `crypto.argon2`, e um `İ` vira dois caracteres em minúsculas.
