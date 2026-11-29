@@ -62,6 +62,23 @@ $ docker compose exec -e SEED_USER_NAME -e SEED_USER_EMAIL -e SEED_USER_PASSWORD
 
 O comando termina com código 0 quando cria o usuário e 1 quando recusa. Ele não altera um usuário que já existe.
 
+### Rota
+
+`POST /auth/login`, com o corpo `{ "email": "...", "password": "..." }`:
+
+| Resposta | Quando |
+|---|---|
+| 200, com `access_token` e `user` (`id`, `name`, `email`, `role`) | credenciais aceitas |
+| 400 | campo ausente, que não é texto, vazio ou acima do limite |
+| 401 | senha errada ou e-mail não cadastrado, com a mesma mensagem |
+| 500 | falha ao consultar o usuário; a causa aparece só no registro do servidor |
+
+### Chamada pela tela (CORS)
+
+CORS (*Cross-Origin Resource Sharing*) é a permissão para uma página de outro endereço chamar a API. Defina em `CORS_ORIGIN` o endereço da tela, um só e sem barra no final (no exemplo, `http://localhost:5173`). A permissão vale para todas as rotas da API. Sem a variável, vazia ou com `*`, nenhuma outra origem recebe permissão ([ADR-018](docs/adr/ADR-018-origem-permitida-no-cors-uc18.md)).
+
+Ainda não há limite de tentativas de login: não exponha esta API fora da sua máquina ([ADR-017](docs/adr/ADR-017-limite-de-tentativas-de-login-adiado-uc18.md)).
+
 ## Run tests
 
 ```bash
