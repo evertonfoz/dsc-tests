@@ -20,6 +20,7 @@ const USER_ID = '11111111-1111-4111-8111-111111111111';
 const OTHER_ID = '22222222-2222-4222-8222-222222222222';
 // Os espaços são de propósito: a senha não pode ser alterada (RN01).
 const PASSWORD = ' senha de teste ';
+const UNUSED_HASH = 'resumo-sem-uso';
 
 const emailOfLength = (length: number): string =>
   '@exemplo.com'.padStart(length, 'a');
@@ -47,7 +48,11 @@ describe('UC18 — AuthService.login', () => {
     findByEmail = vi.spyOn(repository, 'findByEmail');
     verify = vi.fn<PasswordVerifier['verify']>().mockResolvedValue(true);
     issue = vi.fn<TokenIssuer['issue']>().mockResolvedValue('token-emitido');
-    service = new AuthService(repository, { verify }, { issue });
+    service = new AuthService(
+      repository,
+      { verify, unusedHash: UNUSED_HASH },
+      { issue },
+    );
   });
 
   it('should return a token and the user when the credentials are valid (CA01)', async () => {
@@ -135,6 +140,19 @@ describe('UC18 — AuthService.login', () => {
 
     await expect(result).rejects.toBeInstanceOf(InvalidCredentialsException);
     await expect(result).rejects.toThrow('Invalid email or password.');
+    expect(issue).not.toHaveBeenCalled();
+  });
+
+  it('should reject with the same error when the email is unknown (CA04)', async () => {
+    // A conferência simulada confirma a senha: a recusa não pode depender dela.
+    const result = service.login({
+      email: 'ninguem@exemplo.com',
+      password: PASSWORD,
+    });
+
+    await expect(result).rejects.toBeInstanceOf(InvalidCredentialsException);
+    await expect(result).rejects.toThrow('Invalid email or password.');
+    expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, UNUSED_HASH);
     expect(issue).not.toHaveBeenCalled();
   });
 });
