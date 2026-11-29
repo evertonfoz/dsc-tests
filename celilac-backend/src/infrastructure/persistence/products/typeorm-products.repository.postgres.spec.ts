@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { DataSource, type Repository } from 'typeorm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { AddDeletedAtToProducts1794342000000 } from '../../../database/migrations/1794342000000-AddDeletedAtToProducts.js';
 import { createTestDataSource } from '../../../database/test-data-source.js';
 import { Product } from '../../../modules/products/entities/product.entity.js';
 import { InMemoryProductsRepository } from '../../../modules/products/repositories/in-memory-products.repository.js';
@@ -199,24 +200,35 @@ describe('TypeOrmProductsRepository — persistência real no PostgreSQL', () =>
     const productId = randomUUID();
     await repository.save(new Product(productId, 'Produto anterior'));
 
+    // A migration do UC13 é executada diretamente: a última registrada no banco
+    // pode ser outra, conforme a ordem das execuções (#198).
+    const migration = new AddDeletedAtToProducts1794342000000();
+    const queryRunner = dataSource.createQueryRunner();
     const columnExists = async (): Promise<boolean> => {
-      const rows = await dataSource.query<unknown[]>(
+      const rows = (await queryRunner.query(
         `SELECT 1 FROM information_schema.columns
          WHERE table_schema = 'products' AND table_name = 'products' AND column_name = 'deletedAt'`,
-      );
+      )) as unknown[];
       return rows.length === 1;
     };
 
-    expect(await columnExists()).toBe(true);
     try {
+      expect(await columnExists()).toBe(true);
       // Banco de testes validado em beforeAll (TEST_DB_ALLOW_DESTRUCTIVE=true).
-      await dataSource.undoLastMigration();
+      // Em transação: se algo falhar, o banco volta ao estado anterior.
+      await queryRunner.startTransaction();
+      await migration.down(queryRunner);
       expect(await columnExists()).toBe(false);
+      await migration.up(queryRunner);
+      expect(await columnExists()).toBe(true);
+      await queryRunner.commitTransaction();
     } finally {
-      await dataSource.runMigrations();
+      if (queryRunner.isTransactionActive) {
+        await queryRunner.rollbackTransaction();
+      }
+      await queryRunner.release();
     }
 
-    expect(await columnExists()).toBe(true);
     const rows = await dataSource.query<Array<{ deletedAt: Date | null }>>(
       'SELECT "deletedAt" FROM "products"."products" WHERE "productId" = $1',
       [productId],
