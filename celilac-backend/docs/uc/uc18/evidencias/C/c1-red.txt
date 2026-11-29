@@ -1,0 +1,70 @@
+**O que foi executado:** RED do adaptador C1: análise estática, build, testes rápidos e o E2E do login, com a rota e a permissão de origem só no código mínimo.<br>
+**Data e hora UTC:** 2026-11-29T23:05:39Z<br>
+**Commit de base:** 969b72bd0db808eedd2010f70ad1f79eb6982be2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git status --short src test
+$ git log --oneline -3
+969b72b test(auth): permissão de origem para a tela, ainda falhando (refs #196)
+203d588 test(auth): rota de login, ainda falhando (refs #196)
+9ceb043 docs(uc18): registra o merge e o encerramento do adaptador C2 (refs #195)
+
+$ pnpm lint
+avisos: 16 (16 já existiam na main) | nos arquivos novos: 0
+código de saída: 0
+
+$ pnpm build
+$ nest build
+código de saída: 0
+
+$ pnpm exec tsc --noEmit -p tsconfig.json (somente os arquivos do C1)
+erros nos arquivos do C1: 0
+
+$ pnpm test (sem as falhas conhecidas, ADR-001; somente nomes, tipos de falha e totais)
+     × should allow the configured origin when it calls the login (CA13) 114ms
+     × should answer 200 with the token and the user when the login succeeds (CA12) 184ms
+     × should answer 400 without calling the service when a field is missing or not text (CA12): sem corpo 9ms
+     × should answer 400 without calling the service when a field is missing or not text (CA12): sem e-mail 16ms
+     × should answer 400 without calling the service when a field is missing or not text (CA12): sem senha 6ms
+     × should answer 400 without calling the service when a field is missing or not text (CA12): e-mail que é número 7ms
+     × should answer 400 without calling the service when a field is missing or not text (CA12): senha que é lista 6ms
+     × should answer 400 in the same format when the core refuses the login data (CA12) 5ms
+     × should answer 401 when the credentials are refused (CA12) 2ms
+     × should answer 500 without the cause when the user lookup fails (CA12) 6ms
+     × should log the cause on the server when the user lookup fails (CA12) 2ms
+     × should answer a generic 500 when an unexpected failure happens (CA12) 7ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 404 to be 204 // Object.is equality
+AssertionError: expected 201 to be 200 // Object.is equality
+AssertionError: expected 201 to be 400 // Object.is equality
+AssertionError: expected 201 to be 400 // Object.is equality
+AssertionError: expected 201 to be 401 // Object.is equality
+AssertionError: expected 201 to be 500 // Object.is equality
+AssertionError: expected '' to contain 'detalhe interno do banco'
+AssertionError: expected 201 to be 500 // Object.is equality
+ Test Files  2 failed | 20 passed (22)
+      Tests  12 failed | 144 passed (156)
+código de saída: 1
+
+$ pnpm test src/common/config/cors src/modules/auth/controllers --reporter=verbose (somente os testes que passam)
+ ✓ src/common/config/cors.spec.ts > UC18 — permissão de origem (CORS) > should not allow another origin when it calls the login (CA13)
+ ✓ src/common/config/cors.spec.ts > UC18 — permissão de origem (CORS) > should not allow any origin when the variable is missing (CA13): ausente
+ ✓ src/common/config/cors.spec.ts > UC18 — permissão de origem (CORS) > should not allow any origin when the variable is missing (CA13): vazia
+
+$ pnpm test:e2e test/auth (banco temporário de testes)
+     × should answer 200 with a token when a registered user sends valid credentials (CA12) 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 201 to be 200 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+código de saída: 1
+
+$ usuários criados pelo teste que restaram no banco
+0
+
+resumo: lint 0 | build 0 | testes rápidos 1 | E2E do login 1
+```
+
+**Leitura do resultado:** RED válido: 16 testes novos, dos quais 13 falharam por asserção (12 rápidos e 1 E2E), porque a rota ainda responde 201 sem chamar o serviço, nada é registrado no servidor e a permissão de origem não existe. Nenhuma falha de importação, compilação ou configuração. Os outros 3 (origem não permitida e variável ausente ou vazia) passaram desde o início: são caracterização, não RED, e serão validados por mutação no GREEN. Os 141 testes rápidos anteriores continuaram passando. O banco de desenvolvimento não foi usado.

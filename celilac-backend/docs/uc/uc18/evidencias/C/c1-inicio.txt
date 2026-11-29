@@ -1,0 +1,30 @@
+**O que foi executado:** Início do adaptador C1 (#196): branch a partir da main, conferências no GitHub e situação no Project<br>
+**Data e hora UTC:** 2026-11-29T23:01:15Z<br>
+**Commit de base:** 9ceb043467f59ff1d4eb9297d0147f7987d5ba47<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git status --short --branch (somente o código e o UC18)
+## feature/uc18-c1-adaptador-web
+
+$ git log --oneline -3
+9ceb043 docs(uc18): registra o merge e o encerramento do adaptador C2 (refs #195)
+476a0d0 Merge pull request #210 from evertonfoz/feature/uc18-c2-persistencia-e-seguranca
+95a0439 docs(uc18): registra o RED, o GREEN e a revisão do adaptador C2 (refs #195)
+
+$ gh issue view 196
+#196 [OPEN] [UC18][Fase C] Adaptador web do login
+
+$ gh pr list --head feature/uc18-c1-adaptador-web --state all
+PRs: 0
+
+$ gh run list --commit <ponta da main>
+celilac-backend CI: success
+
+$ gh project item-edit (#196 para In Progress)
+item atualizado
+CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** Branch criada a partir da `main` (`476a0d0`, CI aprovada), com o commit `9ceb043` dos registros do C2. A #196 está aberta, sem PR, e passou a `In Progress`.
