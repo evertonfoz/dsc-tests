@@ -1,0 +1,62 @@
+**O que foi executado:** Adaptador C2 (#195): integração do PR #210, CI da main e verificação local completa sobre o commit de merge<br>
+**Data e hora UTC:** 2026-11-29T22:58:45Z<br>
+**Commit de base:** 95a0439c264e25edc617dff788a5064b29a79281<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr merge 210 --merge --match-head-commit 95a0439...  (executado antes; resultado consultado abaixo)
+PR #210: MERGED em 2026-11-29T22:57:08Z, commit de merge 476a0d0
+pais do commit de merge: 2663a00 95a0439
+
+$ gh run view 46320595597  (CI da main)
+main em 476a0d0: completed, success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): success
+
+$ branch e issue
+branch remota do adaptador: 95a0439
+#195: OPEN
+
+$ git rev-parse HEAD  (pasta de trabalho separada)
+476a0d0849f1a0714434147dfaa1f46c848c4175
+origin/main: 476a0d0849f1a0714434147dfaa1f46c848c4175
+arquivos alterados antes: 0
+
+(conexão: banco de testes na porta local 5448; senha pelo ambiente, não exibida)
+$ scripts/verify.sh --completo --instalar
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Instalar dependências (lockfile congelado)                OK    (1s)
+[02] Lint                                                       OK    (0s)
+[03] Build                                                      OK    (1s)
+[04] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[05] Testes dos validadores do método (estado e links)         OK    (1s)
+[06] Documentos: links e caminhos citados existem               OK    (0s)
+[07] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[08] Banco de testes acessível                                 OK    (0s)
+[09] Integração (banco real de testes)                        OK    (1s)
+[10] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (2s)
+----------------------------------------------------------------------
+RESULTADO: 10 passo(s), todos OK.
+código de saída do verify.sh: 0
+
+===== contagem de testes
+$ pnpm test (sem as falhas conhecidas)
+ Test Files  20 passed (20)
+      Tests  141 passed (141)
+$ pnpm test:integration
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+código de saída: 0
+
+$ pnpm test:e2e --exclude **/confirm-order.e2e-spec.ts
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+código de saída: 0
+
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** PR #210 integrado no commit `476a0d0`, com a CI da `main` aprovada nos três jobs. Verificação local completa sobre esse commit com 10 passos aprovados (o primeiro instala as dependências travadas): 141 testes rápidos, 31 de integração e 25 de ponta a ponta. Branch mantida; a #195 ainda estava aberta.

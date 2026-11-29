@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #195 (C2), #196 (C1) |
-| Branch / PR | `feature/uc18-c2-persistencia-e-seguranca` / #210 (pronto para revisão) |
-| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5` |
+| Branch / PR | `feature/uc18-c2-persistencia-e-seguranca` / #210 (integrado) |
+| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5`; merge `476a0d0` |
 
 ## 1. Objetivo da fase
 Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do JWT (C2) e à web (C1), somente no necessário para a tela chamar a API. A [ADR-023](../../../adr/ADR-023-adaptadores-alem-do-modulo-3-uc18.md) declara esta fase como trabalho além do módulo 3 e permite iniciá-la com a fase B aberta.
@@ -28,7 +28,9 @@ Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do
 - **Executado nesta fase:** verificação local completa com 9 passos aprovados (141 testes rápidos, 31 de integração e 25 de ponta a ponta), comando e login provados no banco temporário, API recusando subir sem segredo válido e 13 mutações detectadas.
 - **Executado nesta fase:** CI do commit `ea53b94` aprovada, GitGuardian sem apontamento, PR #210 pronto para revisão e #195 em `In Review`.
 - **Aguardando evidência:** o comando de criação dentro do contêiner da API, descrito no `README.md`, não foi executado.
-- **Aguardando evidência:** revisão humana do PR #210. A revisão de quem escreveu o código não é independente.
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #210 e autorizou a integração e o encerramento da #195 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- **Executado nesta fase:** PR #210 integrado no commit `476a0d0`; CI da `main` com os três jobs aprovados e verificação local completa com 10 passos aprovados (141 testes rápidos, 31 de integração e 25 de ponta a ponta). Branch mantida.
+- **Executado nesta fase:** #195 encerrada como concluída e movida para `Done`. **Adaptador C2 integrado.**
 
 ## 3. Plano do C2 (aprovado)
 
@@ -104,6 +106,9 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 | 10 | C2: verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-suite.txt` |
 | 11 | C2: mutações | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-mutacao.txt` |
 | 12 | C2: CI aprovada e PR pronto para revisão | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-green-publicacao.txt` |
+| 13 | C2: conferência do PR #210 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-antes-do-merge.txt` |
+| 14 | C2: integração, CI da `main` e verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-integracao.txt` |
+| 15 | C2: encerramento | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-encerramento.txt` |
 
 ## 5. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

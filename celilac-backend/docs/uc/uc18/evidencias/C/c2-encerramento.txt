@@ -1,0 +1,20 @@
+**O que foi executado:** Adaptador C2 (#195): encerramento da issue e situação no Project<br>
+**Data e hora UTC:** 2026-11-29T22:59:18Z<br>
+**Commit de base:** 95a0439c264e25edc617dff788a5064b29a79281<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh issue view 195
+#195: CLOSED (COMPLETED), fechada em 2026-11-29T22:59:15Z, comentários: 1
+comentário: https://github.com/evertonfoz/dsc-tests/issues/195#issuecomment-7264103481
+Project: CeliLac — UC18 Entrar com e-mail e senha: Done
+
+$ demais issues consultadas (não alteradas)
+#179: OPEN
+#187: OPEN
+#196: OPEN
+#27: OPEN
+```
+
+**Leitura do resultado:** #195 encerrada como concluída, com o comentário publicado, e em `Done` no Project. As demais issues consultadas continuam abertas.

@@ -41,7 +41,7 @@ fases:
       - { item: "Migration aplicada em banco novo e em banco com histórico", resultado: pendente }
       - { item: "Contratos do núcleo preservados", resultado: pendente }
       - { item: "CI do backend verde na branch principal", resultado: pendente }
-    evidencias: [evidencias/C/c2-inicio.txt, evidencias/C/c2-red.txt, evidencias/C/c2-red-banco.txt, evidencias/C/c2-publicacao.txt, evidencias/C/c2-migration.txt, evidencias/C/c2-comando.txt, evidencias/C/c2-login.txt, evidencias/C/c2-sem-segredo.txt, evidencias/C/c2-suite.txt, evidencias/C/c2-mutacao.txt, evidencias/C/c2-green-publicacao.txt]
+    evidencias: [evidencias/C/c2-inicio.txt, evidencias/C/c2-red.txt, evidencias/C/c2-red-banco.txt, evidencias/C/c2-publicacao.txt, evidencias/C/c2-migration.txt, evidencias/C/c2-comando.txt, evidencias/C/c2-login.txt, evidencias/C/c2-sem-segredo.txt, evidencias/C/c2-suite.txt, evidencias/C/c2-mutacao.txt, evidencias/C/c2-green-publicacao.txt, evidencias/C/c2-antes-do-merge.txt, evidencias/C/c2-integracao.txt, evidencias/C/c2-encerramento.txt]
   D: { status: pendente, relatorio: null, gate: [], evidencias: [] }
   E: { status: pendente, relatorio: null, gate: [], evidencias: [] }
   F: { status: pendente, relatorio: null, gate: [], evidencias: [] }
