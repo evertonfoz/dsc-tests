@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (em revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -193,6 +193,10 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 |---|---|---|
 | CA05, RF07 e FE01, no serviço | `should hide the cause when the user lookup fails (CA05)` | passa; teve RED; mensagem, causa e ausência de token provadas por mutação |
 
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #208 e autorizou a integração e o encerramento da #186 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* PR #208 integrado no commit `fa273df`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 113 testes. Branch mantida.
+- *Executado nesta fase:* #186 encerrada como concluída, com comentário que liga o PR, a ADR e as evidências, e movida para `Done`. **F05 concluída.** Com ela, as sete fatias do serviço de login (F01 a F05, F13 e F14) estão integradas.
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -275,6 +279,9 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 77 | F05: prova por mutação das conferências não alcançadas no RED | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-mutacao.txt` |
 | 78 | F05: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-suite.txt` |
 | 79 | F05: CI verde, descrição atualizada, PR pronto e #186 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-green-publicacao.txt` |
+| 80 | F05: conferência do PR #208 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-antes-do-merge.txt` |
+| 81 | F05: integração do PR #208, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-integracao.txt` |
+| 82 | F05: encerramento da #186 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-encerramento.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
