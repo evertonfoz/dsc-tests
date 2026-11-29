@@ -16,7 +16,7 @@ describe('Rejeição não grava no banco (POST /products, banco real de testes)'
     const moduleFixture = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(createValidationPipe());
-    await app.init();
+    await app.listen(0, '127.0.0.1');
     dataSource = app.get<DataSource>(getDataSourceToken());
   });
 

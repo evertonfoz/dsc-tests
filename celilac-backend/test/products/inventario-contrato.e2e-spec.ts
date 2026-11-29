@@ -18,7 +18,7 @@ describe('Inventário do contrato de POST /products', () => {
     const moduleFixture = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(createValidationPipe());
-    await app.init();
+    await app.listen(0, '127.0.0.1');
     dataSource = app.get<DataSource>(getDataSourceToken());
   });
 

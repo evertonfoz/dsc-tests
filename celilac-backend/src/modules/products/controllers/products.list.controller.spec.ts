@@ -24,7 +24,7 @@ async function createApp(providers: object[]): Promise<INestApplication<App>> {
   }).compile();
   const app = moduleFixture.createNestApplication<INestApplication<App>>();
   app.useGlobalPipes(createValidationPipe());
-  await app.init();
+  await app.listen(0, '127.0.0.1');
   return app;
 }
 
