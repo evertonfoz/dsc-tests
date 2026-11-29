@@ -75,6 +75,8 @@ describe('UC18 — permissão de origem (CORS)', () => {
       const asked = await preflight(SCREEN);
       const sent = await call(SCREEN);
 
+      // O CORS nem é ligado: a pergunta prévia do navegador não é atendida.
+      expect(asked.status).toBe(404);
       expect(asked.headers).not.toHaveProperty('access-control-allow-origin');
       expect(sent.headers).not.toHaveProperty('access-control-allow-origin');
     },
@@ -86,6 +88,7 @@ describe('UC18 — permissão de origem (CORS)', () => {
     const asked = await preflight(SCREEN);
     const sent = await call(SCREEN);
 
+    expect(asked.status).toBe(404);
     expect(asked.headers).not.toHaveProperty('access-control-allow-origin');
     expect(sent.headers).not.toHaveProperty('access-control-allow-origin');
   });
