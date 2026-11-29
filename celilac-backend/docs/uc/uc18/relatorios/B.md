@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (em revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -96,6 +96,10 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | CA19, RN05 e FA03, na API | `should reject the login without querying users when a field is too long (CA19)`, 2 casos | passa; teve RED; a conferência de consulta foi provada por mutação |
 | CA19, valores no limite | `should accept a field when its length is at the limit (CA19)`, 3 casos | passa; **não teve RED** (caracterização); provado por mutação |
 
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #204 e autorizou a integração e o encerramento da #182 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* PR #204 integrado no commit `00c952e`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 109 testes. Branch mantida.
+- *Executado nesta fase:* #182 encerrada como concluída, com comentário que liga o PR e as evidências, e movida para `Done`. **F14 concluída.**
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -136,6 +140,9 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 35 | F14: prova por mutação dos limites e da ordem | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-mutacao.txt` |
 | 36 | F14: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-suite.txt` |
 | 37 | F14: CI verde, descrição atualizada, PR pronto e #182 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-green-publicacao.txt` |
+| 38 | F14: conferência do PR #204 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-antes-do-merge.txt` |
+| 39 | F14: integração do PR #204, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-integracao.txt` |
+| 40 | F14: encerramento da #182 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-encerramento.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
