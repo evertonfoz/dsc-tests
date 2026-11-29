@@ -1,0 +1,35 @@
+**O que foi executado:** RED da F06: lint, build e testes do frontend, com o cliente HTTP só no código mínimo.<br>
+**Data e hora UTC:** 2026-11-29T23:40:13Z<br>
+**Commit de base:** 46aa376880f1a059ca596d3f1b4a37da9be7017f<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -3
+46aa376 docs(uc17): nota sobre a regra substituída pelo UC18 (refs #187)
+8bbc3cf test(login): envio das credenciais pela tela, ainda falhando (refs #187)
+fa3de93 docs(uc18): registra o merge e o encerramento do adaptador C1 (refs #196)
+
+$ git status --short src
+$ pnpm lint
+$ oxlint
+código de saída: 0
+
+$ pnpm build
+✓ 97 modules transformed.
+✓ built in 81ms
+código de saída: 0
+
+$ pnpm test (somente nomes, tipos de falha, avisos do navegador simulado e totais)
+Not implemented: HTMLFormElement's requestSubmit() method
+     × should send the credentials when the filled form is submitted (CA06)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 7 passed (8)
+código de saída: 1
+
+resumo: lint 0 | build 0 | testes 1
+```
+
+**Leitura do resultado:** RED válido: 1 teste novo, que falhou por asserção porque a tela não faz requisição; os outros 7 passaram, e lint e build foram aprovados. O aviso `Not implemented` vem do navegador simulado, que não envia formulários: hoje o envio não é cancelado. A conferência de que a página não é recarregada não chegou a ser executada; será validada por mutação no GREEN. O teste do CA07 do UC17 foi substituído por este (ADR-008).
