@@ -1,4 +1,4 @@
-import { ArgumentsHost, Catch, HttpStatus } from '@nestjs/common';
+import { ArgumentsHost, Catch, HttpStatus, Logger } from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import { OrderNotFoundException } from '../exceptions/order-not-found.exception.js';
 import { PaymentNotFoundException } from '../exceptions/payment-not-found.exception.js';
@@ -10,6 +10,9 @@ import { ProductPersistenceFailedException } from '../exceptions/product-persist
 import { ProductNotFoundException } from '../exceptions/product-not-found.exception.js';
 import { InvalidProductIdException } from '../exceptions/invalid-product-id.exception.js';
 import { ProductLookupFailedException } from '../exceptions/product-lookup-failed.exception.js';
+import { InvalidLoginDataException } from '../exceptions/invalid-login-data.exception.js';
+import { InvalidCredentialsException } from '../exceptions/invalid-credentials.exception.js';
+import { UserLookupFailedException } from '../exceptions/user-lookup-failed.exception.js';
 import type { Response } from 'express';
 
 type DomainExceptionClass = new (...args: never[]) => Error;
@@ -25,6 +28,9 @@ const DOMAIN_EXCEPTION_STATUS = new Map<DomainExceptionClass, HttpStatus>([
   [ProductNotFoundException, HttpStatus.NOT_FOUND],
   [InvalidProductIdException, HttpStatus.BAD_REQUEST],
   [ProductLookupFailedException, HttpStatus.INTERNAL_SERVER_ERROR],
+  [InvalidLoginDataException, HttpStatus.BAD_REQUEST],
+  [InvalidCredentialsException, HttpStatus.UNAUTHORIZED],
+  [UserLookupFailedException, HttpStatus.INTERNAL_SERVER_ERROR],
 ]);
 
 // Exceções de domínio respondidas no mesmo formato do ValidationPipe (ADR-004): message em lista e error "Bad Request".
@@ -32,10 +38,13 @@ const VALIDATION_STYLE_EXCEPTIONS: DomainExceptionClass[] = [
   InvalidProductNameException,
   InvalidPaginationException,
   InvalidProductIdException,
+  InvalidLoginDataException,
 ];
 
 @Catch()
 export class DomainHttpExceptionFilter extends BaseExceptionFilter {
+  private readonly causeLogger = new Logger(DomainHttpExceptionFilter.name);
+
   catch(exception: unknown, host: ArgumentsHost) {
     const status = this.resolveStatus(exception);
     if (status === undefined) {
@@ -44,6 +53,16 @@ export class DomainHttpExceptionFilter extends BaseExceptionFilter {
 
     const error = exception as Error;
     const response = host.switchToHttp().getResponse<Response>();
+
+    // A causa da falha na consulta do login vai só para o registro do servidor,
+    // sem os parâmetros enviados ao banco (ADR-016).
+    if (exception instanceof UserLookupFailedException) {
+      const { cause } = exception;
+      this.causeLogger.error(
+        exception.message,
+        cause instanceof Error ? cause.stack : String(cause),
+      );
+    }
 
     if (
       VALIDATION_STYLE_EXCEPTIONS.some(
