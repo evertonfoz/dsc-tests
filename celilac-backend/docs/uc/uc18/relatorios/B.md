@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (em revisão) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -51,6 +51,25 @@ Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apres
 |---|---|---|
 | CA01, RF02, RN01 (senha sem alteração) | `should return a token and the user when the credentials are valid (CA01)` | passa; teve RED |
 
+### 2.3. F02 — campo vazio (#181)
+Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o teste, os casos e o nome do erro apresentados antes. A continuação, do GREEN até a revisão, foi autorizada depois do RED.
+
+- *Executado nesta fase:* **RED** com o teste `should reject the login without querying users when a field is blank (CA02)`, em quatro casos. Rodaram 104 testes: 100 passaram e 4 falharam pelo comportamento ausente. Análise estática e compilação passaram.
+- Com e-mail vazio ou só com espaços, o serviço rejeitava com um `TypeError`, por não achar o usuário; com senha vazia ou só com espaços, aceitava o login.
+- A conferência de que usuários não são consultados vem depois da primeira no teste e **não foi alcançada no RED**; precisa ser conferida no GREEN.
+- Antes do teste entrou somente a classe `InvalidLoginDataException`, sem uso no serviço (commit `1d7e0cc`, junto do teste).
+- *Executado nesta fase:* PR #203 em rascunho, com a CI vermelha no job de qualidade pelos mesmos 4 casos, GitGuardian sem segredos e #181 em `In Progress`.
+- *Executado nesta fase:* **GREEN** com a recusa no início do serviço, sem mudança no teste: 104 testes aprovados (commit `0a8f663`). A senha segue sem alteração.
+- *Executado nesta fase:* **prova por mutação** da conferência não alcançada no RED: com a recusa movida temporariamente para depois da consulta, os 4 casos falharam em `expect(findByEmail).not.toHaveBeenCalled()`. O arquivo foi restaurado e a mudança não foi commitada.
+- **Sem REFACTOR:** a condição nova é curta e única; não foi identificada melhoria que justificasse mudar o código ou o teste.
+- *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `0a8f663`; GitGuardian sem segredos.
+- *Executado nesta fase:* PR #203 marcado como pronto e #181 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Estado intermediário:** senha errada (F03) e e-mail inexistente (F04) continuam sem tratamento. Nenhuma rota chega a esse serviço.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA02, RN01, RF04 e FA01, na API | `should reject the login without querying users when a field is blank (CA02)`, 4 casos | passa; teve RED; a conferência de consulta foi provada por mutação |
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -75,6 +94,12 @@ Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apres
 | 19 | F01: conferência do PR #202 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-antes-do-merge.txt` |
 | 20 | F01: integração do PR #202, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-integracao.txt` |
 | 21 | F01: encerramento da #180 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-encerramento.txt` |
+| 22 | F02: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-red.txt` |
+| 23 | F02: PR #203 em rascunho, CI vermelha pelo RED e #181 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-red-publicacao.txt` |
+| 24 | F02: GREEN | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-green.txt` |
+| 25 | F02: prova por mutação da conferência de que usuários não são consultados | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-mutacao.txt` |
+| 26 | F02: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-suite.txt` |
+| 27 | F02: CI verde, PR pronto e #181 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-green-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

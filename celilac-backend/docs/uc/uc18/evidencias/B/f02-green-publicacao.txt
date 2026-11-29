@@ -1,0 +1,31 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio do GREEN, da marcação do PR #203 como pronto e da mudança da #181, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:00:31Z<br>
+**Commit de base:** 0a8f663d2eccd138731d4a325b8bb492207469b1<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f02-campo-vazio
+8b4fd9a docs(uc18): registra o merge e o encerramento da F01 (refs #180)
+1d7e0cc test(auth): login com campo vazio é recusado sem consultar usuários (refs #181)
+0a8f663 feat(auth): recusa o login com campo vazio sem consultar usuários (refs #181)
+
+$ gh run view 46303886991  (CI no commit do GREEN)
+0a8f663: completed, success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): success
+
+$ gh api .../check-runs  (GitGuardian no commit do GREEN)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh pr view 203
+PR #203: OPEN, rascunho=false, ponta 0a8f663, MERGEABLE/CLEAN, revisões registradas: 0, issues que o merge fecharia: 0
+linha de situação na descrição (não alterada): **Situação: rascunho, somente com o RED (teste falhando).** A CI (integração contínua) deve falhar neste momento, nos casos novos.
+
+$ gh api graphql  (estado da #181 no Project)
+#181: OPEN
+Project #8: In Review
+```
+
+**Leitura do resultado:** GREEN enviado, CI com os três jobs aprovados e GitGuardian sem segredos. PR #203 pronto para revisão e sem conflito; #181 em `In Review`. A descrição do PR ainda fala em rascunho e não foi alterada, por não ter sido autorizado.

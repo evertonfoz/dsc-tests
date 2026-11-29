@@ -1,0 +1,31 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio, da abertura do PR #203 em rascunho e da mudança da #181, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T19:55:05Z<br>
+**Commit de base:** 1d7e0cc325da9c87e1799009d411340e5322abad<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f02-campo-vazio
+8b4fd9a docs(uc18): registra o merge e o encerramento da F01 (refs #180)
+1d7e0cc test(auth): login com campo vazio é recusado sem consultar usuários (refs #181)
+
+$ gh pr view 203
+PR #203: OPEN, rascunho=true, feature/uc18-f02-campo-vazio, ponta 1d7e0cc, 8 arquivos, +184 -8, issues que o merge fecharia: 0, rótulos: uc18
+
+$ gh run view 46303343453  (CI no commit do RED)
+1d7e0cc: completed, failure
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): failure
+|  Test Files  1 failed | 14 passed (15)
+|       Tests  4 failed | 100 passed (104)
+
+$ gh api .../check-runs  (GitGuardian no commit do RED)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh api graphql  (estado da #181 no Project)
+#181: OPEN
+Project #8: In Progress
+```
+
+**Leitura do resultado:** PR #203 em rascunho com o registro pendente da F01 e o RED; a CI falhou no job de qualidade, com os mesmos 4 casos do RED local e 100 testes aprovados. O GitGuardian não detectou segredo. #181 em andamento. Os números de arquivos e linhas incluem os registros da F01.
