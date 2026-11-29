@@ -1,0 +1,85 @@
+**O que foi executado:** RED local da F03: análise estática, compilação e testes rápidos, com o teste novo e a classe do erro ainda sem uso no serviço<br>
+**Data e hora UTC:** 2026-11-29T20:27:48Z<br>
+**Commit de base:** 48f5092d2eaabd12c322caa2a98006f8de5bdeeb<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+$ git status --short src
+ M src/modules/auth/services/auth.service.spec.ts
+?? src/common/exceptions/invalid-credentials.exception.ts
+
+$ pnpm lint
+$ oxlint --type-aware src/ test/
+src/infrastructure/persistence/orders/typeorm-orders.repository.ts:30:14: warning eslint(no-unused-vars): Parameter 'orderId' is declared but never used. Unused parameters should start with a '_'. help: Consider removing this parameter.
+src/modules/orders/services/orders.service.ts:8:3: warning eslint(no-unused-vars): Identifier 'PAYMENTS_REPOSITORY' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:9:8: warning eslint(no-unused-vars): Type 'PaymentsRepository' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:11:10: warning eslint(no-unused-vars): Identifier 'PaymentNotFoundException' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:12:10: warning eslint(no-unused-vars): Identifier 'PaymentNotApprovedException' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.service.ts:13:10: warning eslint(no-unused-vars): Identifier 'PaymentStatus' is imported but never used. help: Consider removing this import.
+src/scripts/verify-persistence.ts:6:10: warning eslint(no-unused-vars): Identifier 'PaymentStatus' is imported but never used. help: Consider removing this import.
+src/modules/orders/services/orders.services.spec.ts:11:5: warning eslint(no-unused-vars): Identifier 'OrdersRepository' is imported but never used. help: Consider removing this import.
+test/orders/confirm-order.e2e-spec.ts:10:10: warning eslint(no-unused-vars): Identifier 'PaymentStatus' is imported but never used. help: Consider removing this import.
+src/infrastructure/persistence/products/typeorm-products.repository.ts:39:48: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/orders/services/orders.services.spec.ts:86:32: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:39:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:40:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:52:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:77:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+src/modules/products/services/products.service.spec.ts:85:31: warning typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
+código de saída: 0
+
+$ pnpm build
+$ nest build
+código de saída: 0
+
+$ pnpm test (sem as falhas conhecidas, ADR-001)
+$ vitest run --exclude '**/orders.services.spec.ts'
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.11 <raiz>/celilac-backend
+
+ ❯ src/modules/auth/services/auth.service.spec.ts (11 tests | 1 failed) 12ms
+     × should reject the login when the password is wrong (CA03) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/auth/services/auth.service.spec.ts > UC18 — AuthService.login > should reject the login when the password is wrong (CA03)
+AssertionError: promise resolved "{ accessToken: 'token-emitido', …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "accessToken": "token-emitido",
++   "user": {
++     "email": "pessoa@exemplo.com",
++     "id": "11111111-1111-4111-8111-111111111111",
++     "name": "Pessoa de Teste",
++     "role": "admin",
++   },
+  }
+
+ ❯ src/modules/auth/services/auth.service.spec.ts:136:25
+    134|     });
+    135|
+    136|     await expect(result).rejects.toBeInstanceOf(InvalidCredentialsExce…
+       |                         ^
+    137|     await expect(result).rejects.toThrow('Invalid email or password.');
+    138|     expect(issue).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  1 failed | 109 passed (110)
+   Start at  17:27:50
+   Duration  1.42s (transform 618ms, setup 0ms, import 6.76s, tests 1.78s, environment 1ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+código de saída: 1
+```
+
+**Leitura do resultado:** RED válido. Rodaram 110 testes: 109 passaram e o teste novo falhou pelo comportamento ausente, porque o serviço aceita o login com a senha recusada pela conferência. Análise estática (16 avisos, nenhum no módulo auth) e compilação sem erro. A mensagem do erro e a conferência de que nenhum token é emitido vêm depois da primeira e não foram alcançadas nesta execução.

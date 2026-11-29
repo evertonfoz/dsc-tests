@@ -1,0 +1,31 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio, da abertura do PR #205 em rascunho e da mudança da #183, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:29:44Z<br>
+**Commit de base:** 004b8d7481fb938808ab3314a2042bdafc4a4073<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f03-senha-errada
+48f5092 docs(uc18): registra o merge e o encerramento da F14 (refs #182)
+004b8d7 test(auth): login com senha errada é recusado (refs #183)
+
+$ gh pr view 205
+PR #205: OPEN, rascunho=true, feature/uc18-f03-senha-errada, ponta 004b8d7, 7 arquivos, +127 -5, issues que o merge fecharia: 0, rótulos: uc18
+
+$ gh run view 46306683074  (CI no commit do RED)
+004b8d7: completed, failure
+  Integração e E2E (PostgreSQL de testes): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Qualidade (lint, build, testes rápidos, método): failure
+|  Test Files  1 failed | 14 passed (15)
+|       Tests  1 failed | 109 passed (110)
+
+$ gh api .../check-runs  (GitGuardian no commit do RED)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh api graphql  (estado da #183 no Project)
+#183: OPEN
+Project #8: In Progress
+```
+
+**Leitura do resultado:** PR #205 em rascunho com o registro pendente da F14 e o RED; a CI falhou no job de qualidade, com o mesmo teste do RED local e 109 testes aprovados. O GitGuardian não detectou segredo. #183 em andamento. Os números de arquivos e linhas incluem os registros da F14.

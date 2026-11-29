@@ -1,0 +1,66 @@
+**O que foi executado:** GREEN local da F03: análise estática, compilação e testes rápidos<br>
+**Data e hora UTC:** 2026-11-29T20:31:41Z<br>
+**Commit de base:** 004b8d7481fb938808ab3314a2042bdafc4a4073<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git diff --stat -- src  (em relação ao commit do RED)
+ celilac-backend/src/modules/auth/services/auth.service.ts | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+$ git diff -- src/modules/auth/services/auth.service.ts
+diff --git a/celilac-backend/src/modules/auth/services/auth.service.ts b/celilac-backend/src/modules/auth/services/auth.service.ts
+index da4b224..af42a15 100644
+--- a/celilac-backend/src/modules/auth/services/auth.service.ts
++++ b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -1,4 +1,5 @@
+ import { Inject, Injectable } from '@nestjs/common';
++import { InvalidCredentialsException } from '../../../common/exceptions/invalid-credentials.exception.js';
+ import { InvalidLoginDataException } from '../../../common/exceptions/invalid-login-data.exception.js';
+ import { UserRole } from '../entities/user.entity.js';
+ import {
+@@ -45,9 +46,16 @@ export class AuthService {
+   async login(command: LoginCommand): Promise<LoginResult> {
+     this.assertValidCommand(command);
+
+-    // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
++    // E-mail inexistente (F04) ainda não é tratado.
+     const user = (await this.usersRepository.findByEmail(command.email))!;
+-    await this.passwordVerifier.verify(command.password, user.passwordHash);
++    const passwordMatches = await this.passwordVerifier.verify(
++      command.password,
++      user.passwordHash,
++    );
++
++    if (!passwordMatches) {
++      throw new InvalidCredentialsException();
++    }
+
+     const accessToken = await this.tokenIssuer.issue({
+       sub: user.id,
+
+$ pnpm lint  (avisos que citam o módulo auth ou a exceção nova)
+(nenhum)
+avisos no total: 16 | código de saída: 0
+
+$ pnpm build
+$ nest build
+código de saída: 0
+
+$ pnpm test (sem as falhas conhecidas, ADR-001)
+$ vitest run --exclude '**/orders.services.spec.ts'
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.11 <raiz>/celilac-backend
+
+
+ Test Files  15 passed (15)
+      Tests  110 passed (110)
+   Start at  17:31:43
+   Duration  1.13s (transform 644ms, setup 0ms, import 5.33s, tests 1.83s, environment 1ms)
+
+código de saída: 0
+```
+
+**Leitura do resultado:** GREEN. O serviço passou a recusar o login com `InvalidCredentialsException` quando a conferência de senha responde que ela não confere, antes de emitir o token. Os 110 testes passaram, sem mudança no teste, com análise estática e compilação sem erro.

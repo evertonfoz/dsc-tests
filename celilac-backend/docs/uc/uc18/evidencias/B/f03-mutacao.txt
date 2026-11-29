@@ -1,0 +1,62 @@
+**O que foi executado:** prova, por duas mudanças temporárias desfeitas em seguida, das conferências da F03 que o RED não alcançou<br>
+**Data e hora UTC:** 2026-11-29T20:32:02Z<br>
+**Commit de base:** c3550d12e04c75a0c7a30d5376162c8aee794f4e<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== Mudança 1: recusar somente depois de emitir o token. Esperado: falha a conferência de que nenhum token é emitido
+$ git diff  (mudança temporária)
+diff --git a/celilac-backend/src/modules/auth/services/auth.service.ts b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -55,6 +55,2 @@ export class AuthService {
+
+-    if (!passwordMatches) {
+-      throw new InvalidCredentialsException();
+-    }
+-
+     const accessToken = await this.tokenIssuer.issue({
+@@ -64,2 +60,6 @@ export class AuthService {
+
++    if (!passwordMatches) {
++      throw new InvalidCredentialsException();
++    }
++
+     return {
+
+$ pnpm test src/modules/auth  (teste que falhou e comparação)
+     × should reject the login when the password is wrong (CA03) 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+Received:
+       |                       ^
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+arquivos restaurados: iguais aos do commit c3550d1
+
+===== Mudança 2: trocar a mensagem do erro. Esperado: falha a conferência da mensagem
+$ git diff  (mudança temporária)
+diff --git a/celilac-backend/src/common/exceptions/invalid-credentials.exception.ts b/celilac-backend/src/common/exceptions/invalid-credentials.exception.ts
+@@ -2,3 +2,3 @@ export class InvalidCredentialsException extends Error {
+   constructor() {
+-    super('Invalid email or password.');
++    super('Wrong password.');
+     this.name = 'InvalidCredentialsException';
+
+$ pnpm test src/modules/auth  (teste que falhou e comparação)
+     × should reject the login when the password is wrong (CA03) 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [Function] to throw error including 'Invalid email or password.' but got 'Wrong password.'
+Expected: "Invalid email or password."
+Received: "Wrong password."
+       |                         ^
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+arquivos restaurados: iguais aos do commit c3550d1
+
+$ pnpm test src/modules/auth  (depois das restaurações)
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+código de saída: 0
+```
+
+**Leitura do resultado:** o teste acusou as duas mudanças como esperado: emitir o token antes de recusar derrubou a conferência de que nenhum token é emitido, e trocar a mensagem derrubou a conferência da mensagem. Depois de cada mudança os arquivos voltaram a ser iguais aos do commit, e os 11 testes do serviço passaram. Nenhuma mudança temporária foi commitada. É prova por mutação, não um RED.
