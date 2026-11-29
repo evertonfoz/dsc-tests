@@ -1,0 +1,112 @@
+**O que foi executado:** RED do adaptador C2 (#195): lint, build, testes rápidos e integração de usuários em banco novo, no servidor temporário de testes. O código de saída 0 significa: lint e build aprovados e os dois conjuntos de testes falhando<br>
+**Data e hora UTC:** 2026-11-29T22:33:38Z<br>
+**Commit de base:** f876ac69bb9e6347393c96891c0eda74d970cc42<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git status --short src test vitest.integration.config.ts
+$ git log --oneline -4
+f876ac6 test(auth): criação do usuário de teste, ainda falhando (refs #195)
+4fce4cc test(auth): proteção da senha e assinatura do token, ainda falhando (refs #195)
+5df1c74 test(auth): leitura e gravação de usuários no banco, ainda falhando (refs #195)
+2a04a5c docs(uc18): planeja o adaptador C2 e registra a ADR-025 (refs #195)
+
+$ pnpm lint
+avisos: 16 (16 já existiam na main) | nos arquivos novos: 0
+código de saída: 0
+
+$ pnpm build
+$ nest build
+código de saída: 0
+
+$ pnpm test (sem as falhas conhecidas, ADR-001; somente nomes, tipos de falha e totais)
+     × should refuse to start when the secret is missing or shorter than 32 characters (CA15): ausente 3ms
+     × should refuse to start when the secret is missing or shorter than 32 characters (CA15): vazio 1ms
+     × should refuse to start when the secret is missing or shorter than 32 characters (CA15): com 31 caracteres 0ms
+     × should create the user with the values from the environment when they are provided (CA16) 5ms
+     × should report the refusal without showing the password when the user cannot be created (CA16): e-mail já cadastrado 4ms
+     × should report the refusal without showing the password when the user cannot be created (CA16): dados inválidos 1ms
+     × should report the refusal without showing the password when the user cannot be created (CA16): falha inesperada 0ms
+     × should refuse the user when the role is not admin or user (CA16): "root" 6ms
+     × should refuse the user when the role is not admin or user (CA16): "Admin" 1ms
+     × should refuse the user when the role is not admin or user (CA16): "" 0ms
+     × should refuse the user when a field is above the limit (CA16): nome com 121 caracteres 1ms
+     × should refuse the user when a field is above the limit (CA16): e-mail com 255 caracteres 1ms
+     × should refuse the user when a field is above the limit (CA16): senha com 129 caracteres 0ms
+     × should refuse the user when a required field is blank (CA16): nome vazio 0ms
+     × should refuse the user when a required field is blank (CA16): nome só com espaços 0ms
+     × should refuse the user when a required field is blank (CA16): e-mail só com espaços 0ms
+     × should refuse the user when a required field is blank (CA16): senha vazia 0ms
+     × should refuse the user when a required field is blank (CA16): senha só com espaços 0ms
+     × should accept the user when each field is at the limit (CA16): admin 0ms
+     × should accept the user when each field is at the limit (CA16): user 0ms
+     × should match only the original password when it is checked against its hash (CA14) 2ms
+     × should use the parameters stored in the hash when it checks a password (CA14) 25ms
+     × should fail when the stored hash is not in the expected format (CA14): texto vazio 1ms
+     × should fail when the stored hash is not in the expected format (CA14): texto comum 0ms
+     × should fail when the stored hash is not in the expected format (CA14): outro algoritmo 0ms
+     × should use the same parameters for the unused hash when the adapter starts (CA04) 0ms
+     × should sign the token with the configured secret and one hour of validity when it is issued (CA15) 9ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called once with arguments: [ { name: 'Pessoa de Teste', …(3) } ]
+AssertionError: expected +0 to be 1 // Object.is equality
+AssertionError: expected '' to match /^\$argon2id\$v=19…/]{22})\$([A-Za-z0-9+
+AssertionError: expected false to be true // Object.is equality
+AssertionError: promise resolved "false" instead of rejecting
+AssertionError: expected '' to match /^\$argon2id\$v=19…/]{22})\$([A-Za-z0-9+
+AssertionError: expected '' to contain 'JWT_SECRET'
+AssertionError: expected [ '' ] to have a length of 3 but got 1
+AssertionError: promise resolved "''" instead of rejecting
+AssertionError: promise resolved "''" instead of rejecting
+AssertionError: promise resolved "''" instead of rejecting
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+ Test Files  5 failed | 15 passed (20)
+      Tests  27 failed | 114 passed (141)
+código de saída: 1
+
+$ createdb celilac_c2_test (banco novo, no servidor temporário de testes)
+código de saída: 0
+
+$ migrations de usuários registradas no banco com histórico (celilac_test), antes
+0
+
+$ pnpm test:integration persistence/users (TEST_DB_NAME=celilac_c2_test)
+     × should not store the password in readable text when a user is created (CA14) 5ms
+     × should keep the existing user when the email is already registered (CA16) 4ms
+     × should store the email trimmed and in lower case when a user is created (CA16) 2ms
+     × should store the email when lower case makes it longer than the limit (CA16) 1ms
+     × should read the user from the database when the email is registered (CA14) 6ms
+     × should refuse a second user when the email is already stored (CA14) 2ms
+     × should refuse a role other than admin or user when it is written directly (CA16) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [] to have a length of 1 but got +0
+AssertionError: promise resolved "''" instead of rejecting
+Error {
+AssertionError: expected [] to strictly equal [ Array(1) ]
+AssertionError: Target cannot be null or undefined.
+AssertionError: expected null to strictly equal User{ …(5) }
+AssertionError: promise resolved "undefined" instead of rejecting
+Error {
+AssertionError: promise resolved "[]" instead of rejecting
+Error {
+ Test Files  2 failed (2)
+      Tests  7 failed (7)
+código de saída: 1
+
+$ banco novo: migrations aplicadas e restrições de auth.users
+CreateProductsTable1794255600000
+AddDeletedAtToProducts1794342000000
+CreateUsersTable1795990838196
+ERROR:  operator is not unique: text || "char"
+LINE 1: select conname || ' (' || contype || ')' from pg_constraint ...
+                               ^
+HINT:  Could not choose a best candidate operator. You might need to add explicit type casts.
+
+$ migrations de usuários registradas no banco com histórico (celilac_test), depois
+0
+
+resumo: lint 0 | build 0 | testes rápidos 1 | integração de usuários 1
+```
+
+**Leitura do resultado:** RED válido: lint e build aprovados, sem aviso novo. Testes rápidos: 141 executados, 27 falharam por asserção e 114 passaram (os 113 que já existiam e o do segredo com 32 caracteres, que o código mínimo já satisfaz e por isso não é RED). Integração de usuários: 7 executados, 7 falharam por asserção, em banco criado nesta execução. O banco com histórico não recebeu a *migration* de usuários. A última consulta de restrições falhou por erro na própria consulta; ela foi refeita em `c2-red-banco.txt`.

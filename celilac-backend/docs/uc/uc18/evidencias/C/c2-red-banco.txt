@@ -1,0 +1,15 @@
+**O que foi executado:** RED do adaptador C2 (#195): consulta das restrições da tabela no banco novo, refeita depois de um erro na consulta original<br>
+**Data e hora UTC:** 2026-11-29T22:33:59Z<br>
+**Commit de base:** f876ac69bb9e6347393c96891c0eda74d970cc42<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ restrições de auth.users no banco celilac_c2_test (p = chave primária, u = único, c = verificação)
+PK_users_userId (p)
+
+$ linhas em auth.users depois dos testes
+0
+```
+
+**Leitura do resultado:** No RED a tabela tem apenas a chave primária, sem unicidade do e-mail e sem verificação do perfil, como previsto pelo código mínimo. Os testes apagaram as linhas que criaram.
