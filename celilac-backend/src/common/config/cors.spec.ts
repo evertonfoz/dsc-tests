@@ -79,4 +79,14 @@ describe('UC18 — permissão de origem (CORS)', () => {
       expect(sent.headers).not.toHaveProperty('access-control-allow-origin');
     },
   );
+
+  it('should not allow any origin when the variable is the wildcard (CA13)', async () => {
+    await start('*');
+
+    const asked = await preflight(SCREEN);
+    const sent = await call(SCREEN);
+
+    expect(asked.headers).not.toHaveProperty('access-control-allow-origin');
+    expect(sent.headers).not.toHaveProperty('access-control-allow-origin');
+  });
 });
