@@ -7,5 +7,7 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.postgres.spec.ts'],
+    // Os arquivos usam o mesmo banco e aplicam as migrations: um de cada vez.
+    fileParallelism: false,
   },
 });
