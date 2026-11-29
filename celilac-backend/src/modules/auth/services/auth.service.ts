@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { InvalidCredentialsException } from '../../../common/exceptions/invalid-credentials.exception.js';
 import { InvalidLoginDataException } from '../../../common/exceptions/invalid-login-data.exception.js';
-import { UserRole } from '../entities/user.entity.js';
+import { UserLookupFailedException } from '../../../common/exceptions/user-lookup-failed.exception.js';
+import { User, UserRole } from '../entities/user.entity.js';
 import {
   USERS_REPOSITORY,
   type UsersRepository,
@@ -48,9 +49,14 @@ export class AuthService {
 
     // A consulta usa o e-mail sem os espaços das pontas e em minúsculas
     // (RN04, ADR-020). A senha segue como foi informada (RN01).
-    const user = await this.usersRepository.findByEmail(
-      command.email.trim().toLowerCase(),
-    );
+    let user: User | null;
+    try {
+      user = await this.usersRepository.findByEmail(
+        command.email.trim().toLowerCase(),
+      );
+    } catch (error) {
+      throw new UserLookupFailedException(error);
+    }
 
     // Sem usuário, a senha é conferida assim mesmo, contra um resumo sem uso,
     // para as duas recusas levarem tempo parecido (ADR-016, ADR-024).
