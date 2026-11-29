@@ -1,0 +1,62 @@
+**O que foi executado:** correção da issue #198, ainda sem commit: reinício do contêiner temporário nº 4, autorizado por evertonfoz, e sequência de integração e ponta a ponta em banco novo, com repetições<br>
+**Data e hora UTC:** 2026-11-29T21:55:11Z<br>
+**Commit de base:** c2b1c9c0020d25ab67cae0d374b097e4cf0277cf<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ docker restart (somente o contêiner temporário nº 4; os dados em memória são perdidos)
+volumes montados: (vazio = nenhum volume)
+$ docker ps (contêineres celilac)
+celilac-api | Up 5 days | 0.0.0.0:3200->3200/tcp, [::]:3200->3200/tcp
+celilac-postgres | Up 9 days (healthy) | 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+celilac-postgres-test | Up 2 weeks (healthy) | 0.0.0.0:5435->5432/tcp, [::]:5435->5432/tcp
+celilac-uc18-postgres-test | Up 6 hours | 127.0.0.1:5445->5432/tcp
+celilac-uc18-postgres-test-2 | Up 6 hours | 127.0.0.1:5446->5432/tcp
+celilac-uc18-postgres-test-3 | Up 5 hours | 127.0.0.1:5447->5432/tcp
+celilac-uc18-postgres-test-4 | Up 1 second | 127.0.0.1:5448->5432/tcp
+
+$ tabela de migrations no banco depois do reinício
+(sem tabela de migrations)
+
+(conexão: banco de testes na porta local 5448; senha pelo ambiente, não exibida)
+===== 1. Integração em banco novo
+$ pnpm test:integration
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+código de saída: 0
+
+===== 2. Ponta a ponta, sem as falhas conhecidas (ADR-001)
+$ pnpm test:e2e --exclude **/confirm-order.e2e-spec.ts
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+código de saída: 0
+
+===== 3. Integração depois do ponta a ponta
+$ pnpm test:integration
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+código de saída: 0
+
+===== 4. Ponta a ponta outra vez
+$ pnpm test:e2e --exclude **/confirm-order.e2e-spec.ts
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+código de saída: 0
+
+===== 5. Integração outra vez
+$ pnpm test:integration
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+código de saída: 0
+
+$ tabela de migrations no fim
+migrations
+1|CreateProductsTable1794255600000
+2|AddDeletedAtToProducts1794342000000
+3|EnableUuidOssp1792519198707
+4|CreateOrders1792519198708
+resumo dos códigos: 1=0 2=0 3=0 4=0 5=0
+```
+
+**Leitura do resultado:** em banco novo, sem tabela de migrations, as cinco execuções alternadas passaram: integração com 24 testes nas três vezes e ponta a ponta com 25 nas duas, sem o arquivo das falhas conhecidas. Somente o contêiner temporário nº 4 foi reiniciado; os demais seguiram no ar.

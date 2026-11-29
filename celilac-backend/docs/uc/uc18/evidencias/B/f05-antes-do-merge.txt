@@ -1,0 +1,30 @@
+**O que foi executado:** conferência, somente em leitura, do PR #208 antes da integração autorizada por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T21:47:04Z<br>
+**Commit de base:** cd30bdfae84ed1482f6436fe295f69d87c6f1114<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 208
+PR #208: OPEN, rascunho=false, feature/uc18-f05-falha-na-consulta -> main, ponta cd30bdf, MERGEABLE/CLEAN, 15 arquivos +557 -15, revisões registradas no GitHub: 0, issues que o merge fecharia: 0
+linha de situação da descrição: **Situação: pronto para revisão**, com o RED (teste falhando), o GREEN (código mínimo para passar) e o REFACTOR (reorganização sem mudar o comportamento) em commits separados.
+
+$ gh pr checks 208
+GitGuardian Security Checks: pass (4s)
+Integração e E2E (PostgreSQL de testes): pass (39s)
+Qualidade (lint, build, testes rápidos, método): pass (29s)
+Smoke do Docker Compose (API + banco + run-checks): pass (55s)
+
+$ gh run view 46313938397  (CI na ponta do PR)
+cd30bdf: completed, success
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ main, branch e configuração
+origin/main: 62a0f26
+base comum com a branch: 62a0f26
+ponta remota da branch: cd30bdf
+apagar a branch automaticamente depois do merge: false
+#186: OPEN
+```
+
+**Leitura do resultado:** PR verde e sem conflito, com a branch em dia com a `main`; o merge não fecha issue nem apaga a branch. A revisão foi declarada por `evertonfoz` na autorização; não há revisão registrada no GitHub, e em modo solo ela não é independente.

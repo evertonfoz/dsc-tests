@@ -1,0 +1,54 @@
+**O que foi executado:** prova por mutação do teste corrigido da issue #198: duas mudanças temporárias na migration do UC13, uma por vez, cada uma desfeita em seguida, no banco temporário nº 4<br>
+**Data e hora UTC:** 2026-11-29T21:55:54Z<br>
+**Commit de base:** b3bf586ae4b89bbe2d0a7ca4ebba27fd4f7f7bdd<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== Mudança 1: o desfazer da migration não remover a coluna. Esperado: falha o teste do CA11
+$ git diff -U0  (mudança temporária)
+@@ -16 +16 @@ export class AddDeletedAtToProducts1794342000000 implements MigrationInterface {
+-      `ALTER TABLE "products"."products" DROP COLUMN "deletedAt"`,
++      `SELECT 1`,
+
+$ pnpm test:integration
+     × should revert and reapply the UC13 migration, keeping existing products (CA11) 16ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts > TypeOrmProductsRepository — persistência real no PostgreSQL > should revert and reapply the UC13 migration, keeping existing products (CA11)
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+código de saída: 1
+
+coluna deletedAt no banco: 1
+migration restaurada: igual à do commit b3bf586
+
+===== Mudança 2: o refazer da migration não recriar a coluna. Esperado: falha o teste do CA11, e o banco volta ao estado anterior
+$ git diff -U0  (mudança temporária)
+@@ -10 +10 @@ export class AddDeletedAtToProducts1794342000000 implements MigrationInterface {
+-      `ALTER TABLE "products"."products" ADD COLUMN "deletedAt" TIMESTAMP WITH TIME ZONE NULL`,
++      `SELECT 1`,
+
+$ pnpm test:integration
+     × should revert and reapply the UC13 migration, keeping existing products (CA11) 11ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts > TypeOrmProductsRepository — persistência real no PostgreSQL > should revert and reapply the UC13 migration, keeping existing products (CA11)
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+código de saída: 1
+
+coluna deletedAt no banco: 1
+migration restaurada: igual à do commit b3bf586
+
+===== Depois das restaurações
+$ pnpm test:integration
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+código de saída: 0
+
+coluna deletedAt no banco: 1
+códigos com mudança: 1 1 | depois: 0
+```
+
+**Leitura do resultado:** o teste corrigido acusou as duas mudanças: sem remover a coluna no desfazer, e sem recriá-la no refazer. Nos dois casos a coluna continuou no banco depois da falha, porque a transação foi desfeita (no primeiro, ela nem chegou a ser removida). Restaurada a migration, os 24 testes voltaram a passar. Nenhuma mudança temporária foi commitada. É prova por mutação.
