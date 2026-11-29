@@ -46,7 +46,11 @@ export class AuthService {
   async login(command: LoginCommand): Promise<LoginResult> {
     this.assertValidCommand(command);
 
-    const user = await this.usersRepository.findByEmail(command.email);
+    // A consulta usa o e-mail sem os espaços das pontas e em minúsculas
+    // (RN04, ADR-020). A senha segue como foi informada (RN01).
+    const user = await this.usersRepository.findByEmail(
+      command.email.trim().toLowerCase(),
+    );
 
     // Sem usuário, a senha é conferida assim mesmo, contra um resumo sem uso,
     // para as duas recusas levarem tempo parecido (ADR-016, ADR-024).
@@ -77,7 +81,7 @@ export class AuthService {
 
   /**
    * Campos obrigatórios (RN01) e tamanho máximo (RN05, ADR-021).
-   * Só confere: o e-mail e a senha seguem sem alteração.
+   * Só confere, sem alterar os valores.
    */
   private assertValidCommand({ email, password }: LoginCommand): void {
     const emailLength = email.trim().length;
