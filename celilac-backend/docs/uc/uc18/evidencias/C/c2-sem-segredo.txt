@@ -1,0 +1,28 @@
+**O que foi executado:** Adaptador C2 (#195): a API sem o segredo ou com segredo curto, controle com segredo válido e a exigência na configuração do Docker Compose<br>
+**Data e hora UTC:** 2026-11-29T22:48:19Z<br>
+**Commit de base:** e873ce5c38e2ee6c3faa0dbaaa23c6ece50d78e2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ node dist/main.js, sem JWT_SECRET
+Error: JWT_SECRET is required and must have at least 32 characters.
+código de saída: 1 | mencionou o endereço de escuta: 0
+
+$ JWT_SECRET com 31 caracteres iguais, node dist/main.js
+Error: JWT_SECRET is required and must have at least 32 characters.
+código de saída: 1 | mencionou o endereço de escuta: 0
+ocorrências do valor na saída: 0
+
+$ JWT_SECRET descartável de 64 caracteres, node dist/main.js (controle: a API deve subir)
+GET / -> 200
+processo de prova encerrado; porta 3999 ocupada depois: não
+
+$ docker compose --env-file <arquivo temporário sem JWT_SECRET> config -q   (somente lê a configuração)
+error while interpolating services.api.environment.JWT_SECRET: required variable JWT_SECRET is missing a value: Defina JWT_SECRET no arquivo .env (veja .env.example)
+código de saída: 1
+$ o mesmo, com JWT_SECRET no arquivo temporário
+código de saída: 0
+```
+
+**Leitura do resultado:** Sem o segredo, ou com 31 caracteres, a API compilada terminou com código 1 e o motivo, sem mostrar o valor. Com um segredo válido, subiu e respondeu 200, e o processo de prova foi encerrado. O Docker Compose recusou a configuração sem a variável e aceitou com ela. Uma primeira execução mediu o código de saída de forma errada (sempre 0) e foi substituída por esta, depois de corrigido o script.

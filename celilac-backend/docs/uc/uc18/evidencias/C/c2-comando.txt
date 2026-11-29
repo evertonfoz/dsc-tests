@@ -1,0 +1,40 @@
+**O que foi executado:** Adaptador C2 (#195): comando de criação do usuário contra o banco novo temporário, com recusas<br>
+**Data e hora UTC:** 2026-11-29T22:47:38Z<br>
+**Commit de base:** e873ce5c38e2ee6c3faa0dbaaa23c6ece50d78e2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ linhas em auth.users antes: 0
+
+===== 1. criação (e-mail informado com espaços e maiúsculas; senha gerada na hora, não exibida)
+$ pnpm user:create
+Usuário criado.
+código de saída: 0 (esperado: 0)
+Pessoa de Teste | pessoa@exemplo.com | admin | $argon2id$v=19$m=19456,t=2,p=1$(sal e resumo omitidos)
+
+===== 2. mesmo e-mail, outro nome e outro perfil
+$ pnpm user:create
+Já existe um usuário com esse e-mail. Nada foi alterado.
+[ELIFECYCLE] Command failed with exit code 1.
+código de saída: 1 (esperado: 1)
+Pessoa de Teste | pessoa@exemplo.com | admin | $argon2id$v=19$m=19456,t=2,p=1$(sal e resumo omitidos)
+
+===== 3. perfil não aceito
+$ pnpm user:create
+Dados inválidos: confira as variáveis SEED_USER_NAME, SEED_USER_EMAIL, SEED_USER_PASSWORD e SEED_USER_ROLE (admin ou user).
+[ELIFECYCLE] Command failed with exit code 1.
+código de saída: 1 (esperado: 1)
+
+===== 4. variáveis vazias
+$ pnpm user:create
+Dados inválidos: confira as variáveis SEED_USER_NAME, SEED_USER_EMAIL, SEED_USER_PASSWORD e SEED_USER_ROLE (admin ou user).
+[ELIFECYCLE] Command failed with exit code 1.
+código de saída: 1 (esperado: 1)
+
+linhas em auth.users depois: 1 | conteúdo igual ao de depois da criação: sim
+ocorrências da senha na saída do comando: 0
+ocorrências da senha em qualquer coluna gravada: 0
+```
+
+**Leitura do resultado:** O comando criou um usuário, com o e-mail convertido e a senha guardada só como resumo Argon2id, e recusou com código 1 o e-mail repetido, o perfil não aceito e as variáveis vazias, sem alterar o registro. A senha não apareceu na saída nem em coluna alguma.

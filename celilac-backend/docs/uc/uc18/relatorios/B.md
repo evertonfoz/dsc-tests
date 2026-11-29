@@ -209,6 +209,10 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 - *Executado nesta fase:* no banco em que a falha ocorria, a integração passou duas vezes. Em banco novo, depois do reinício do contêiner temporário nº 4, passaram cinco execuções alternadas de integração e ponta a ponta.
 - *Executado nesta fase:* **prova por mutação**, com duas mudanças temporárias na *migration* (sem remover e sem recriar a coluna), ambas acusadas pelo teste e desfeitas; a coluna continuou no banco depois de cada falha.
 - *Executado nesta fase:* verificação local completa com 9 passos aprovados.
+- *Executado nesta fase:* PR #209 aberto, com a CI nos três jobs aprovada (24 testes de integração e 25 de ponta a ponta) e GitGuardian sem segredos. Aguarda revisão de `evertonfoz`; não foi integrado. Uma primeira tentativa de envio falhou por falta de conexão com o GitHub, sem efeito, e foi repetida.
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #209 e autorizou a integração e o encerramento da #198 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* PR #209 integrado no commit `2663a00`; CI da `main` com os três jobs aprovados e verificação local completa com 9 passos aprovados (113 testes rápidos, 24 de integração e 25 de ponta a ponta). Branch mantida.
+- *Executado nesta fase:* #198 encerrada como concluída, com comentário que liga o PR e as evidências. **Bug corrigido antes do adaptador de banco.**
 - **Limite:** o teste deixa de exercitar o mecanismo que desfaz a última *migration* registrada; continua conferindo que a do UC13 pode ser desfeita e refeita sem perder produtos.
 
 ## 3. Evidências
@@ -302,6 +306,10 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 | 86 | #198: correção conferida em banco novo, com repetições | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-banco-novo.txt` |
 | 87 | #198: prova por mutação do teste corrigido | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-mutacao.txt` |
 | 88 | #198: verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-suite.txt` |
+| 89 | #198: PR #209 aberto, CI verde e GitGuardian sem segredos | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-publicacao.txt` |
+| 90 | #198: conferência do PR #209 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-antes-do-merge.txt` |
+| 91 | #198: integração do PR #209, CI da `main` e verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-integracao.txt` |
+| 92 | #198: encerramento | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-encerramento.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -323,5 +331,4 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - O frontend não tem CI: o item dele no gate fica pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.
-- A issue #198 precisa ser corrigida antes do adaptador de banco (#195).
 - Revisão em modo solo não é revisão independente.

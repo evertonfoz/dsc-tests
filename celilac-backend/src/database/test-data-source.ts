@@ -6,9 +6,11 @@ import { OrderEntity } from '../infrastructure/persistence/orders/order.orm-enti
 import { CreateOrders1792519198708 } from './migrations/1792519198708-CreateOrders.js';
 import { AddDeletedAtToProducts1794342000000 } from './migrations/1794342000000-AddDeletedAtToProducts.js';
 import { EnableUuidOssp1792519198707 } from './migrations/1792519198707-EnableUuidOssp.js';
+import { UserOrmEntity } from '../infrastructure/persistence/users/user.orm-entity.js';
+import { CreateUsersTable1795990838196 } from './migrations/1795990838196-CreateUsersTable.js';
 
 export interface TestDataSourceOptions {
-  /** Inclui entidade e migration de `orders` (necessário ao E2E). Padrão: somente `products`. */
+  /** Inclui entidade e migration de `orders` (necessário ao E2E). Padrão: `products` e usuários. */
   includeOrders?: boolean;
 }
 
@@ -46,16 +48,21 @@ export function createTestDataSource(
     password,
     database,
     entities: options.includeOrders
-      ? [ProductOrmEntity, OrderEntity]
-      : [ProductOrmEntity],
+      ? [ProductOrmEntity, OrderEntity, UserOrmEntity]
+      : [ProductOrmEntity, UserOrmEntity],
     migrations: options.includeOrders
       ? [
           EnableUuidOssp1792519198707,
           CreateOrders1792519198708,
           CreateProductsTable1794255600000,
           AddDeletedAtToProducts1794342000000,
+          CreateUsersTable1795990838196,
         ]
-      : [CreateProductsTable1794255600000, AddDeletedAtToProducts1794342000000],
+      : [
+          CreateProductsTable1794255600000,
+          AddDeletedAtToProducts1794342000000,
+          CreateUsersTable1795990838196,
+        ],
     synchronize: false,
   });
 }

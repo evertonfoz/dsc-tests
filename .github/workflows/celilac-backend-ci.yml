@@ -104,13 +104,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Criar .env efêmero com senhas geradas
+      - name: Criar .env efêmero com senhas e segredo gerados
         run: |
           cp .env.example .env
           echo "DB_PASSWORD=$(openssl rand -hex 16)" >> .env
           echo "TEST_DB_PASSWORD=$(openssl rand -hex 16)" >> .env
-          # Remove as linhas de senha vazias do exemplo (as geradas acima prevalecem).
-          sed -i '/^DB_PASSWORD=$/d;/^TEST_DB_PASSWORD=$/d' .env
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> .env
+          # Remove as linhas vazias do exemplo (as geradas acima prevalecem).
+          sed -i '/^DB_PASSWORD=$/d;/^TEST_DB_PASSWORD=$/d;/^JWT_SECRET=$/d' .env
       - name: Subir API e banco
         run: docker compose up -d --build api postgres
       - name: Aguardar a API responder
