@@ -28,6 +28,9 @@ export interface LoginResult {
   user: AuthenticatedUser;
 }
 
+const MAX_EMAIL_LENGTH = 254;
+const MAX_PASSWORD_LENGTH = 128;
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -42,6 +45,14 @@ export class AuthService {
   async login(command: LoginCommand): Promise<LoginResult> {
     // RN01: só confere se há conteúdo; a senha segue sem alteração.
     if (command.email.trim() === '' || command.password.trim() === '') {
+      throw new InvalidLoginDataException();
+    }
+
+    // RN05 (ADR-021): o e-mail é contado sem os espaços das pontas.
+    if (
+      command.email.trim().length > MAX_EMAIL_LENGTH ||
+      command.password.length > MAX_PASSWORD_LENGTH
+    ) {
       throw new InvalidLoginDataException();
     }
 
