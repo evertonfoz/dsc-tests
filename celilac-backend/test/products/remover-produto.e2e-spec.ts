@@ -18,7 +18,7 @@ describe('DELETE /products/:productId (UC16, e2e)', () => {
     }).compile();
     app = moduleFixture.createNestApplication();
     app.useGlobalPipes(createValidationPipe());
-    await app.init();
+    await app.listen(0, '127.0.0.1');
     dataSource = app.get<DataSource>(getDataSourceToken());
   });
 
