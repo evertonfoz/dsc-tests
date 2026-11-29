@@ -1,0 +1,237 @@
+**O que foi executado:** Os mesmos testes do backend com uma quebra temporária e proposital: a página padrão da listagem trocada de 1 para 2<br>
+**Data e hora UTC:** 2026-11-29T17:27:09Z<br>
+**Commit de base:** 14fa68fd8e031b2b9a90f74b023285d20eafc289<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+diff --git a/celilac-backend/src/modules/products/services/products.service.ts b/celilac-backend/src/modules/products/services/products.service.ts
+index 0bcea29..d7069a0 100644
+--- a/celilac-backend/src/modules/products/services/products.service.ts
++++ b/celilac-backend/src/modules/products/services/products.service.ts
+@@ -50 +50 @@ export class ProductsService {
+-    const page = query.page ?? 1;
++    const page = query.page ?? 2;
+commit: 14fa68f | alterações locais:
+   M src/modules/products/services/products.service.ts
+$ vitest run --exclude '**/orders.services.spec.ts'
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.11 <raiz>/celilac-backend
+
+ ❯ src/modules/products/controllers/products.list.controller.spec.ts (13 tests | 2 failed) 428ms
+     × should return 200 with the page envelope and only productId and name per item (CA01, CA07) 128ms
+     × should return 200 with an empty page when there are no active products (CA02) 14ms
+ ❯ src/modules/products/services/products.service.list.spec.ts (15 tests | 6 failed) 12ms
+     × should list the active products with productId and name (CA01) 6ms
+     × should exclude soft-deleted products from the list and the total (CA05) 0ms
+     × should paginate with default limit 20 and navigate pages without gaps (CA03, CA04) 1ms
+     × should order names linguistically, ignoring case and accents like the database (CA08) 1ms
+     × should not ignore spaces when ordering names, like the pinned ICU pt-BR collation (CA08) 0ms
+     × should order by name then productId deterministically (CA08) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), com serviço real e repositório em memória > should return 200 with the page envelope and only productId and name per item (CA01, CA07)
+AssertionError: expected { items: [], page: 2, limit: 20, …(1) } to deeply equal { items: [ { …(2) } ], page: 1, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "items": [
+-     {
+-       "name": "Leite sem lactose",
+-       "productId": "11111111-1111-4111-8111-111111111111",
+-     },
+-   ],
++   "items": [],
+    "limit": 20,
+-   "page": 1,
++   "page": 2,
+    "total": 1,
+  }
+
+ ❯ src/modules/products/controllers/products.list.controller.spec.ts:56:27
+     54|       .expect(200);
+     55|
+     56|     expect(response.body).toEqual({
+       |                           ^
+     57|       items: [
+     58|         {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/modules/products/controllers/products.list.controller.spec.ts > GET /products (UC13), com serviço real e repositório em memória > should return 200 with an empty page when there are no active products (CA02)
+AssertionError: expected { items: [], page: 2, limit: 20, …(1) } to deeply equal { items: [], page: 1, limit: 20, …(1) }
+
+- Expected
++ Received
+
+  {
+    "items": [],
+    "limit": 20,
+-   "page": 1,
++   "page": 2,
+    "total": 0,
+  }
+
+ ❯ src/modules/products/controllers/products.list.controller.spec.ts:74:27
+     72|       .expect(200);
+     73|
+     74|     expect(response.body).toEqual({ items: [], page: 1, limit: 20, tot…
+       |                           ^
+     75|   });
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/modules/products/services/products.service.list.spec.ts > ProductsService.listProducts (UC13) > should list the active products with productId and name (CA01)
+AssertionError: expected [] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "name": "Leite sem lactose",
+-     "productId": "11111111-1111-4111-8111-111111111111",
+-   },
+- ]
++ []
+
+ ❯ src/modules/products/services/products.service.list.spec.ts:24:7
+     22|     expect(
+     23|       page.items.map(({ productId, name }) => ({ productId, name })),
+     24|     ).toEqual([
+       |       ^
+     25|       {
+     26|         productId: '11111111-1111-4111-8111-111111111111',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/modules/products/services/products.service.list.spec.ts > ProductsService.listProducts (UC13) > should exclude soft-deleted products from the list and the total (CA05)
+AssertionError: expected [] to deeply equal [ 'Ativo' ]
+
+- Expected
++ Received
+
+- [
+-   "Ativo",
+- ]
++ []
+
+ ❯ src/modules/products/services/products.service.list.spec.ts:46:55
+     44|     const page = await service.listProducts();
+     45|
+     46|     expect(page.items.map((product) => product.name)).toEqual(['Ativo'…
+       |                                                       ^
+     47|     expect(page.total).toBe(1);
+     48|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/modules/products/services/products.service.list.spec.ts > ProductsService.listProducts (UC13) > should paginate with default limit 20 and navigate pages without gaps (CA03, CA04)
+AssertionError: expected { …(4) } to match object { page: 1, limit: 20, total: 45 }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "limit": 20,
+-   "page": 1,
++   "page": 2,
+    "total": 45,
+  }
+
+ ❯ src/modules/products/services/products.service.list.spec.ts:79:19
+     77|     const custom = await service.listProducts({ page: 1, limit: 50 });
+     78|
+     79|     expect(first).toMatchObject({ page: 1, limit: 20, total: 45 });
+       |                   ^
+     80|     expect(first.items).toHaveLength(20);
+     81|     expect(second.items).toHaveLength(20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/modules/products/services/products.service.list.spec.ts > ProductsService.listProducts (UC13) > should order names linguistically, ignoring case and accents like the database (CA08)
+AssertionError: expected [] to deeply equal [ 'abacaxi', 'Ácido', 'arroz', …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "abacaxi",
+-   "Ácido",
+-   "arroz",
+-   "Banana",
+-   "Zebra",
+- ]
++ []
+
+ ❯ src/modules/products/services/products.service.list.spec.ts:101:55
+     99|     const page = await service.listProducts();
+    100|
+    101|     expect(page.items.map((product) => product.name)).toEqual([
+       |                                                       ^
+    102|       'abacaxi',
+    103|       'Ácido',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/modules/products/services/products.service.list.spec.ts > ProductsService.listProducts (UC13) > should not ignore spaces when ordering names, like the pinned ICU pt-BR collation (CA08)
+AssertionError: expected [] to deeply equal [ 'A B', 'AA' ]
+
+- Expected
++ Received
+
+- [
+-   "A B",
+-   "AA",
+- ]
++ []
+
+ ❯ src/modules/products/services/products.service.list.spec.ts:120:55
+    118|     const page = await service.listProducts();
+    119|
+    120|     expect(page.items.map((product) => product.name)).toEqual(['A B', …
+       |                                                       ^
+    121|   });
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/modules/products/services/products.service.list.spec.ts > ProductsService.listProducts (UC13) > should order by name then productId deterministically (CA08)
+AssertionError: expected [] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+- [
+-   "00000000-0000-4000-8000-000000000001",
+-   "00000000-0000-4000-8000-000000000002",
+-   "00000000-0000-4000-8000-000000000003",
+- ]
++ []
+
+ ❯ src/modules/products/services/products.service.list.spec.ts:137:49
+    135|     const second = await service.listProducts();
+    136|
+    137|     expect(first.items.map((p) => p.productId)).toEqual([
+       |                                                 ^
+    138|       '00000000-0000-4000-8000-000000000001',
+    139|       '00000000-0000-4000-8000-000000000002',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed | 12 passed (14)
+      Tests  8 failed | 91 passed (99)
+   Start at  14:27:09
+   Duration  1.54s (transform 687ms, setup 0ms, import 7.29s, tests 2.91s, environment 1ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+```
+
+**Leitura do resultado:** A ferramenta acusou a quebra: 8 testes da listagem falharam em 2 arquivos (91 passaram), por comparação de valores, e não por erro de importação ou de compilação. A alteração é temporária. Não é um RED de TDD: o código já existia.

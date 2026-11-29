@@ -1,0 +1,24 @@
+**O que foi executado:** Com autorização de `evertonfoz`: integração do PR #200 com commit de merge (`gh pr merge 200 --merge --match-head-commit`), sem apagar a branch; estado conferido depois da CI da main<br>
+**Data e hora UTC:** 2026-11-29T17:23:23Z<br>
+**Commit de base:** 14fa68fd8e031b2b9a90f74b023285d20eafc289<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## integração
+{"merge":"14fa68fd8e031b2b9a90f74b023285d20eafc289","mergedAt":"2026-11-29T17:21:31Z","state":"MERGED"}
+14fa68f pais: 50ea994 c667e4b | Merge pull request #200 from evertonfoz/chore/uc18-base
+## CI da main no commit do merge
+{"conclusion":"success","headSha":"14fa68fd8e031b2b9a90f74b023285d20eafc289","jobs":[{"conclusion":"success","name":"Smoke do Docker Compose (API + banco + run-checks)"},{"conclusion":"success","name":"Integração e E2E (PostgreSQL de testes)"},{"conclusion":"success","name":"Qualidade (lint, build, testes rápidos, método)"}],"status":"completed"}
+## testes no registro do job de integração e ponta a ponta
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+## issues e branch mantidas
+{"number":179,"state":"OPEN"}
+{"number":27,"state":"OPEN"}
+c667e4b411dc7cb7079ea31056d663c9de2aa5bb	refs/heads/chore/uc18-base
+```
+
+**Leitura do resultado:** O PR #200 foi integrado no commit de merge `14fa68f`. A CI da main passou nos três jobs, com 24 testes de integração e 25 de ponta a ponta. As issues #179 e #27 continuam abertas e a branch continua no repositório.

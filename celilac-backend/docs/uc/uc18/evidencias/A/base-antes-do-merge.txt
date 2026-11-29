@@ -1,0 +1,18 @@
+**O que foi executado:** Conferência do PR #200 imediatamente antes da integração autorizada por `evertonfoz`<br>
+**Data e hora UTC:** 2026-11-29T17:21:05Z<br>
+**Commit de base:** c667e4b411dc7cb7079ea31056d663c9de2aa5bb<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+main remota: 50ea994a8c62f063b6f852fd13221b03691e8edc
+ponta da branch: c667e4b411dc7cb7079ea31056d663c9de2aa5bb
+main é a base da branch: sim
+{"comentarios":0,"headRefOid":"c667e4b411dc7cb7079ea31056d663c9de2aa5bb","isDraft":false,"issuesQueSeriamFechadas":0,"mergeStateStatus":"CLEAN","mergeable":"MERGEABLE","revisoes":0,"state":"OPEN"}
+GitGuardian Security Checks | pass
+Integração e E2E (PostgreSQL de testes) | pass
+Qualidade (lint, build, testes rápidos, método) | pass
+Smoke do Docker Compose (API + banco + run-checks) | pass
+```
+
+**Leitura do resultado:** PR aberto, integrável, com a CI e o GitGuardian aprovados no commit `c667e4b`, sobre a `main` atual. Não há revisões nem comentários: não houve revisão independente.
