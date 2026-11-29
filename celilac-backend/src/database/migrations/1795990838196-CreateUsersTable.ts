@@ -13,7 +13,9 @@ export class CreateUsersTable1795990838196 implements MigrationInterface {
         "email" text NOT NULL,
         "role" character varying(5) NOT NULL,
         "passwordHash" text NOT NULL,
-        CONSTRAINT "PK_users_userId" PRIMARY KEY ("userId")
+        CONSTRAINT "PK_users_userId" PRIMARY KEY ("userId"),
+        CONSTRAINT "UQ_users_email" UNIQUE ("email"),
+        CONSTRAINT "CK_users_role" CHECK ("role" IN ('admin', 'user'))
       )
     `);
   }
