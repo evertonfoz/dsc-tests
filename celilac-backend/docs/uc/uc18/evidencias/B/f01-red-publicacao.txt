@@ -1,0 +1,35 @@
+**O que foi executado:** Com autorização de `evertonfoz`: commit do RED, envio da branch, abertura do PR #202 em rascunho e mudança da issue #180 para `In Progress`; estado conferido depois da CI<br>
+**Data e hora UTC:** 2026-11-29T17:48:35Z<br>
+**Commit de base:** 892700bfda7a3e09c20ea792fede0e5eb94e9289<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## commits enviados
+892700b test(auth): login aceito devolve o token e os dados do usuário (refs #180)
+9799ddd docs(uc18): registra a publicação e a integração do PR #201 (refs #179)
+## PR
+{"baseRefName":"main","headRefName":"feature/uc18-f01-login-aceito","isDraft":true,"issuesQueSeriamFechadas":0,"number":202,"state":"OPEN","url":"https://github.com/evertonfoz/dsc-tests/pull/202"}
+## verificações do PR
+GitGuardian Security Checks | skipping
+Integração e E2E (PostgreSQL de testes) | pass
+Qualidade (lint, build, testes rápidos, método) | fail
+Smoke do Docker Compose (API + banco + run-checks) | pass
+{"conclusion":"NEUTRAL","name":"GitGuardian Security Checks"}
+## falha na CI, no job de qualidade
+[01] Lint                                                       OK    (1s)
+[02] Build                                                      OK    (2s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        FALHOU (4s)
+Test Files  1 failed | 14 passed (15)
+Tests  1 failed | 99 passed (100)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (1s)
+RESULTADO: 1 de 6 passo(s) falharam:
+teste que falhou:
+src/modules/auth/services/auth.service.spec.ts > UC18 — AuthService.login > should return a token and the user when the credentials are valid (CA01),line=44,column=20::AssertionError: expected { accessToken: '', user: { …(4) } } to strictly equal { accessToken: 'token-emitido', …(1) }
+## issue no Project
+{"itens":[{"projeto":"CeliLac — UC18 Entrar com e-mail e senha","status":"In Progress"}],"number":180,"state":"OPEN"}
+```
+
+**Leitura do resultado:** PR em rascunho, com a CI vermelha no job de qualidade pelo motivo esperado: o teste do CA01 falha na comparação (1 de 100). Integração e ponta a ponta e o teste de subida passaram. **Correção posterior desta leitura:** o check do GitGuardian aparece como neutro, mas o serviço comentou no PR, na mesma hora, apontando um possível segredo no arquivo de teste (commit `892700b`). A primeira versão desta leitura olhou só o check e afirmou que não havia resultado, o que estava errado. Ver f01-green-publicacao.txt. A #180 está aberta, em `In Progress`.

@@ -1,0 +1,22 @@
+**O que foi executado:** F01, regressão: verificação local rápida do backend no commit do GREEN<br>
+**Data e hora UTC:** 2026-11-29T17:50:49Z<br>
+**Commit de base:** 50bd762a06882dc7fc9625b4fbc1b1965be682e4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+branch: feature/uc18-f01-login-aceito | HEAD: 50bd762 | main remota: aa14cc8
+alterações de código sem commit: 0
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (1s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+----------------------------------------------------------------------
+RESULTADO: 6 passo(s), todos OK.
+```
+
+**Leitura do resultado:** Os 6 passos passaram no commit do GREEN. Em relação à linha de base (99 testes rápidos aprovados), há 1 teste a mais e nenhum que passava passou a falhar. Integração e ponta a ponta são executadas pela CI do PR.

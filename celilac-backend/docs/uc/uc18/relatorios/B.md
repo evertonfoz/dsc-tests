@@ -9,15 +9,15 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | nenhuma ainda: o preparo dos testes não muda o código |
-| Commit de referência | `14fa68fd8e031b2b9a90f74b023285d20eafc289` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (em revisão) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
 
 ## 2. O que foi feito
 ### 2.1. Preparo: a ferramenta de testes roda e acusa uma quebra
-Autorizado por `evertonfoz` em 2026-11-29. Executado no commit de referência, em uma pasta de trabalho separada, sem banco e sem commit.
+Autorizado por `evertonfoz` em 2026-11-29. Executado no commit `14fa68f`, em uma pasta de trabalho separada, sem banco e sem commit.
 
 | Projeto | Antes | Quebra temporária | Com a quebra | Depois de desfazer |
 |---|---|---|---|---|
@@ -28,6 +28,23 @@ Autorizado por `evertonfoz` em 2026-11-29. Executado no commit de referência, e
 - **Não é um RED de TDD:** o código já existia. O exercício prova que a ferramenta roda e acusa erros.
 - **Limite:** não cobre os testes que usam banco (integração e ponta a ponta), necessários nos adaptadores. A ferramenta deles acusou uma falha real na linha de base (#198).
 - Preparo **validado por `evertonfoz` em 2026-11-29**, com esse limite.
+
+### 2.2. F01 — login aceito (#180)
+Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apresentados antes.
+
+- *Executado nesta fase:* **RED** com o teste `should return a token and the user when the credentials are valid (CA01)`. Rodaram 100 testes: 99 passaram e 1 falhou por comparação de valores. Análise estática e compilação passaram.
+- Antes do teste entrou somente o mínimo para compilar e executar: entidade do usuário, interfaces, usuários em memória e o serviço sem comportamento (commit `892700b`, junto do teste).
+- *Executado nesta fase:* PR #202 em rascunho, com a CI vermelha no job de qualidade pelo mesmo teste.
+- *Executado nesta fase:* **GREEN** com o código mínimo no serviço, sem mudança no teste: 100 testes aprovados.
+- **Sem REFACTOR:** o método é curto e não foi identificada melhoria que justificasse mudar o código ou o teste.
+- *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `50bd762`.
+- *Executado nesta fase:* PR #202 marcado como pronto e #180 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Estado intermediário:** o serviço consulta a conferência de senha, mas não recusa o login (F03), e um e-mail inexistente termina em erro não tratado (F04). Nenhuma rota chega a esse serviço.
+- **Alerta do GitGuardian:** possível segredo no arquivo de teste do commit `892700b`. Por leitura do código, é a senha fictícia do teste; o valor apontado pelo serviço não foi visto. A leitura da evidência 12 foi corrigida: ela dizia que não havia resultado.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA01, RF02, RN01 (senha sem alteração) | `should return a token and the user when the credentials are valid (CA01)` | passa; teve RED |
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -42,6 +59,11 @@ Autorizado por `evertonfoz` em 2026-11-29. Executado no commit de referência, e
 | 8 | Commit dos registros, envio, PR #201 e CI | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-registros-publicacao.txt` |
 | 9 | Conferência do PR #201 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-registros-antes-do-merge.txt` |
 | 10 | Integração do PR #201, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/preparo-registros-integracao.txt` |
+| 11 | F01: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-red.txt` |
+| 12 | F01: PR #202 em rascunho, CI vermelha pelo RED e #180 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-red-publicacao.txt` |
+| 13 | F01: GREEN | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-green.txt` |
+| 14 | F01: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-suite.txt` |
+| 15 | F01: CI verde, PR pronto, #180 em revisão e alerta do GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-green-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -56,6 +78,7 @@ Autorizado por `evertonfoz` em 2026-11-29. Executado no commit de referência, e
 As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md).
 
 ## 6. Pendências e riscos
+- Alerta do GitGuardian no PR #202 por tratar antes da integração.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.
