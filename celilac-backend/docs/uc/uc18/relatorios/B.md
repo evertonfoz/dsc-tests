@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (rascunho) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -215,6 +215,18 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 - *Executado nesta fase:* #198 encerrada como concluída, com comentário que liga o PR e as evidências. **Bug corrigido antes do adaptador de banco.**
 - **Limite:** o teste deixa de exercitar o mecanismo que desfaz a última *migration* registrada; continua conferindo que a do UC13 pode ser desfeita e refeita sem perder produtos.
 
+### 2.10. F06 — envio das credenciais pela tela (#187)
+`evertonfoz` autorizou o início, até o RED, em 2026-11-29. É a primeira fatia da tela, depois dos adaptadores.
+
+> Dado o formulário preenchido, quando é enviado, então o e-mail e a senha vão para `POST /auth/login`, sem recarregar a página.
+
+- *Executado nesta fase:* branch criada a partir da `main` (`cfcec2a`), #187 em `In Progress` e verificação local do frontend na `main` com 7 passos aprovados e 8 testes.
+- *Executado nesta fase:* **RED** com o teste `should send the credentials when the filled form is submitted (CA06)`. Rodaram 8 testes: 7 passaram e 1 falhou por asserção, porque a tela não faz requisição. Análise estática e compilação passaram (commit `8bbc3cf`).
+- A conferência de que a página não é recarregada **não foi alcançada no RED**; precisa ser provada no GREEN. O navegador simulado avisou que não envia formulários, o que indica que hoje o envio não é cancelado.
+- O teste observa o transporte do cliente HTTP, trocado no próprio teste: nenhuma requisição sai da máquina. Antes dele entrou somente a instância única do cliente, que a tela ainda não usa.
+- O teste do CA07 do UC17 foi substituído, e a especificação do UC17 recebeu somente as notas junto à RN02 e ao CA07 (commit `46aa376`; ADR-008 do frontend).
+- *Executado nesta fase:* PR #212 em rascunho, com o GitGuardian sem segredos. A CI do backend passou, mas não executa o frontend (ADR-007).
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -310,6 +322,9 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 | 90 | #198: conferência do PR #209 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-antes-do-merge.txt` |
 | 91 | #198: integração do PR #209, CI da `main` e verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-integracao.txt` |
 | 92 | #198: encerramento | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-encerramento.txt` |
+| 93 | F06: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-inicio.txt` |
+| 94 | F06: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-red.txt` |
+| 95 | F06: PR #212 em rascunho e #187 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-red-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -329,6 +344,7 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - *Aguardando evidência:* em casos raros a conversão para minúsculas aumenta o e-mail (a letra `İ` vira dois caracteres), e o limite do CA19 é conferido antes dela. No login isso só leva à recusa; precisa ser decidido no adaptador de banco e no comando que cria o usuário (#195).
 - *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados. Aplicado na evidência da conferência acrescentada na F13.
 - O frontend não tem CI: o item dele no gate fica pendente.
+- Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.
 - Revisão em modo solo não é revisão independente.

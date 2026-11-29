@@ -124,12 +124,12 @@ fatias:
     comportamento: "Tela: o formulário preenchido envia as credenciais sem recarregar a página"
     criterios: [CA06, RN01, RF03]
     issue: 187
-    branch: null
-    pr: null
-    status: planejada
+    branch: feature/uc18-f06-envio-das-credenciais
+    pr: 212
+    status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: []
+    evidencias: [evidencias/B/f06-inicio.txt, evidencias/B/f06-red.txt, evidencias/B/f06-red-publicacao.txt]
   - id: F12
     comportamento: "Tela: a resposta do login aparece no console somente em desenvolvimento"
     criterios: [CA17]

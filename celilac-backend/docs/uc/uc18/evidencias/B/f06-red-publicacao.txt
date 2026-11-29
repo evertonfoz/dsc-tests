@@ -1,0 +1,33 @@
+**O que foi executado:** Publicação do RED da F06: PR em rascunho, verificações automáticas e issue.<br>
+**Data e hora UTC:** 2026-11-29T23:41:56Z<br>
+**Commit de base:** 86cc3e818bb131bb3c679c383ee2f8d0411f0391<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 212
+#212 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18
+ponta: 86cc3e818bb131bb3c679c383ee2f8d0411f0391
+https://github.com/evertonfoz/dsc-tests/pull/212
+
+$ git diff --stat origin/main...origin/feature/uc18-f06-envio-das-credenciais -- celilac-frontend
+ .../planejamento/uc17-autenticar-usuario/uc-17.md  |  4 ++
+ celilac-frontend/src/api/apiClient.ts              |  5 ++
+ celilac-frontend/src/pages/LoginPage.test.tsx      | 68 +++++++++++++++-------
+ 3 files changed, 57 insertions(+), 20 deletions(-)
+
+$ gh run view 46324597718 (CI do backend, acionada pelos registros)
+conclusão: success | commit: 86cc3e818bb131bb3c679c383ee2f8d0411f0391
+Qualidade (lint, build, testes rápidos, método): success
+Integração e E2E (PostgreSQL de testes): success
+Smoke do Docker Compose (API + banco + run-checks): success
+(este fluxo não executa os testes nem o build do frontend)
+
+$ gh pr checks 212 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 187
+#187 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** PR #212 em rascunho e #187 em `In Progress`. O GitGuardian não acusou nada. A CI do backend passou porque a branch leva registros do UC18; ela não executa o frontend, então não diz nada sobre o teste que falha (ADR-007). A prova do RED é a execução local.
