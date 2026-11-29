@@ -1,0 +1,31 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio, da abertura do PR #207 em rascunho e da mudança da #185, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T21:07:54Z<br>
+**Commit de base:** 6e9c59f696f6ef09a4f51a296e1840ac6453f3ae<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f13-email-normalizado
+f701831 docs(uc18): registra o merge e o encerramento da F04 (refs #184)
+6e9c59f test(auth): e-mail com maiúsculas ou espaços é aceito (refs #185)
+
+$ gh pr view 207
+PR #207: OPEN, rascunho=true, feature/uc18-f13-email-normalizado, ponta 6e9c59f, 6 arquivos, +119 -5, issues que o merge fecharia: 0, rótulos: uc18
+
+$ gh run view 46310258333  (CI no commit do RED)
+6e9c59f: completed, failure
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): failure
+|  Test Files  1 failed | 14 passed (15)
+|       Tests  1 failed | 111 passed (112)
+
+$ gh api .../check-runs  (GitGuardian no commit do RED)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh api graphql  (estado da #185 no Project)
+#185: OPEN
+Project #8: In Progress
+```
+
+**Leitura do resultado:** PR #207 em rascunho com o registro pendente da F04 e o RED; a CI falhou no job de qualidade, com 1 teste falhando e 111 aprovados, os mesmos números do RED local. O GitGuardian não detectou segredo. #185 em andamento. Os números de arquivos e linhas incluem os registros da F04.

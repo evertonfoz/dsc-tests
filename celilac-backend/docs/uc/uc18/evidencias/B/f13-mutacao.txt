@@ -1,0 +1,133 @@
+**O que foi executado:** prova por mutação da F13: seis mudanças temporárias no serviço, uma por vez, cada uma desfeita em seguida<br>
+**Data e hora UTC:** 2026-11-29T21:10:00Z<br>
+**Commit de base:** 6af138a8d84ef51085a2b9b3abef8fb8e6014107<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== Mudança 1: consultar sem converter para minúsculas. Esperado: falha o teste do CA18
+$ git diff  (mudança temporária)
+@@ -51,3 +51,3 @@ export class AuthService {
+     const user = await this.usersRepository.findByEmail(
+-      command.email.trim().toLowerCase(),
++      command.email.trim(),
+     );
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+     × should accept the email when it differs only in case and surrounding spaces (CA18) 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+arquivo restaurado: igual ao do commit 6af138a
+
+===== Mudança 2: consultar sem retirar os espaços das pontas. Esperado: falha o teste do CA18
+$ git diff  (mudança temporária)
+@@ -51,3 +51,3 @@ export class AuthService {
+     const user = await this.usersRepository.findByEmail(
+-      command.email.trim().toLowerCase(),
++      command.email.toLowerCase(),
+     );
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+     × should accept the email when it differs only in case and surrounding spaces (CA18) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+arquivo restaurado: igual ao do commit 6af138a
+
+===== Mudança 3: retirar os espaços das pontas da senha. Esperado: falha a conferência da senha no CA18
+$ git diff  (mudança temporária)
+@@ -57,3 +57,3 @@ export class AuthService {
+     const passwordMatches = await this.passwordVerifier.verify(
+-      command.password,
++      command.password.trim(),
+       user?.passwordHash ?? this.passwordVerifier.unusedHash,
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+     × should return a token and the user when the credentials are valid (CA01) 4ms
+     × should reject with the same error when the email is unknown (CA04) 0ms
+     × should accept the email when it differs only in case and surrounding spaces (CA18) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called with arguments: [ ' senha de teste ', …(1) ]
+     74|     expect(verify).toHaveBeenCalledWith(PASSWORD, 'resumo-guardado');
+     75|     expect(issue).toHaveBeenCalledWith({
+AssertionError: expected "vi.fn()" to be called once with arguments: [ Array(2) ]
+    153|     await expect(result).rejects.toBeInstanceOf(InvalidCredentialsExce…
+    154|     await expect(result).rejects.toThrow('Invalid email or password.');
+    155|     expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, UNUSED_HA…
+    156|     expect(issue).not.toHaveBeenCalled();
+AssertionError: expected "vi.fn()" to be called once with arguments: [ ' senha de teste ', …(1) ]
+    166|     expect(result).toHaveProperty('user.id', USER_ID);
+    168|     expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, 'resumo-g…
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+arquivo restaurado: igual ao do commit 6af138a
+
+===== Mudança 4: devolver o token vazio. Esperado: falha a conferência do token no CA18
+$ git diff  (mudança temporária)
+@@ -71,3 +71,3 @@ export class AuthService {
+     return {
+-      accessToken,
++      accessToken: '',
+       user: {
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+     × should return a token and the user when the credentials are valid (CA01) 4ms
+     × should accept a field when its length is at the limit (CA19): e-mail com 254 caracteres 1ms
+     × should accept a field when its length is at the limit (CA19): senha com 128 caracteres 0ms
+     × should accept a field when its length is at the limit (CA19): e-mail com 254 caracteres e espaços nas pontas 0ms
+     × should accept the email when it differs only in case and surrounding spaces (CA18) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { accessToken: '', user: { …(4) } } to strictly equal { accessToken: 'token-emitido', …(1) }
+     65|     expect(result).toStrictEqual({
+AssertionError: expected { accessToken: '', user: { …(4) } } to have property "accessToken" with value 'token-emitido'
+    125|       await expect(service.login({ email, password })).resolves.toHave…
+AssertionError: expected { accessToken: '', user: { …(4) } } to have property "accessToken" with value 'token-emitido'
+    165|     expect(result).toHaveProperty('accessToken', 'token-emitido');
+    166|     expect(result).toHaveProperty('user.id', USER_ID);
+ Test Files  1 failed (1)
+      Tests  5 failed | 8 passed (13)
+arquivo restaurado: igual ao do commit 6af138a
+
+===== Mudança 5: devolver o identificador vazio. Esperado: falha a conferência do identificador no CA18
+$ git diff  (mudança temporária)
+@@ -73,3 +73,3 @@ export class AuthService {
+       user: {
+-        id: user.id,
++        id: '',
+         name: user.name,
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+     × should return a token and the user when the credentials are valid (CA01) 4ms
+     × should accept the email when it differs only in case and surrounding spaces (CA18) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { accessToken: 'token-emitido', …(1) } to strictly equal { accessToken: 'token-emitido', …(1) }
+     65|     expect(result).toStrictEqual({
+AssertionError: expected { accessToken: 'token-emitido', …(1) } to have property "user.id" with value '11111111-1111-4111-8111-111111111111'
+    165|     expect(result).toHaveProperty('accessToken', 'token-emitido');
+    166|     expect(result).toHaveProperty('user.id', USER_ID);
+    168|     expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, 'resumo-g…
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+arquivo restaurado: igual ao do commit 6af138a
+
+===== Mudança 6 (sondagem): devolver o e-mail como foi digitado, e não o cadastrado. Nenhum teste confere isso com um e-mail diferente do cadastrado; esperado: nenhum teste falha
+$ git diff  (mudança temporária)
+@@ -75,3 +75,3 @@ export class AuthService {
+         name: user.name,
+-        email: user.email,
++        email: command.email,
+         role: user.role,
+
+$ pnpm test src/modules/auth  (testes que falharam e comparações)
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+arquivo restaurado: igual ao do commit 6af138a
+
+$ pnpm test src/modules/auth  (depois das restaurações)
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+código de saída: 0
+```
+
+**Leitura do resultado:** os testes acusaram as cinco primeiras mudanças: sem converter para minúsculas ou sem retirar os espaços, o CA18 falha; alterar a senha, esvaziar o token ou o identificador derruba a conferência correspondente no CA18. A sexta mudança, de sondagem, não foi acusada: nenhum teste distingue se a resposta devolve o e-mail cadastrado ou o digitado. É uma lacuna de teste, não um defeito do código commitado, que devolve o cadastrado. Depois de cada mudança o arquivo voltou a ser igual ao do commit, e os 13 testes do módulo passaram. Nenhuma mudança temporária foi commitada. É prova por mutação, não um RED.
