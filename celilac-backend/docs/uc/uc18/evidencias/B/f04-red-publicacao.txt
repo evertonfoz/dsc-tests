@@ -1,0 +1,32 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio, da abertura do PR #206 em rascunho e da mudança da #184, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:45:11Z<br>
+**Commit de base:** 5cd9d54085083129abf9c3ca3092d9bd7a78c944<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f04-email-inexistente
+99aeb6f docs(uc18): registra o merge e o encerramento da F03 (refs #183)
+a1ef644 docs(adr): define a origem do resumo de senha sem uso no UC18 (refs #184)
+5cd9d54 test(auth): e-mail inexistente é recusado como a senha errada (refs #184)
+
+$ gh pr view 206
+PR #206: OPEN, rascunho=true, feature/uc18-f04-email-inexistente, ponta 5cd9d54, 8 arquivos, +158 -6, issues que o merge fecharia: 0, rótulos: uc18
+
+$ gh run view 46308148938  (CI no commit do RED)
+5cd9d54: completed, failure
+  Qualidade (lint, build, testes rápidos, método): failure
+  Integração e E2E (PostgreSQL de testes): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+|  Test Files  1 failed | 14 passed (15)
+|       Tests  1 failed | 110 passed (111)
+
+$ gh api .../check-runs  (GitGuardian no commit do RED)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh api graphql  (estado da #184 no Project)
+#184: OPEN
+Project #8: In Progress
+```
+
+**Leitura do resultado:** PR #206 em rascunho com o registro pendente da F03, a ADR-024 e o RED; a CI falhou no job de qualidade, com o mesmo teste do RED local e 110 testes aprovados. O GitGuardian não detectou segredo. #184 em andamento. Os números de arquivos e linhas incluem os registros da F03 e a ADR.

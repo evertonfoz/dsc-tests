@@ -1,0 +1,32 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio do GREEN, da atualização da descrição, da marcação do PR #206 como pronto e da mudança da #184, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:50:37Z<br>
+**Commit de base:** 488cab43a9369a3362a88b152ec4410aeffd3bb4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f04-email-inexistente
+99aeb6f docs(uc18): registra o merge e o encerramento da F03 (refs #183)
+a1ef644 docs(adr): define a origem do resumo de senha sem uso no UC18 (refs #184)
+5cd9d54 test(auth): e-mail inexistente é recusado como a senha errada (refs #184)
+488cab4 feat(auth): recusa o e-mail inexistente como a senha errada (refs #184)
+
+$ gh run view 46308616781  (CI no commit do GREEN)
+488cab4: completed, success
+  Integração e E2E (PostgreSQL de testes): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Qualidade (lint, build, testes rápidos, método): success
+
+$ gh api .../check-runs  (GitGuardian no commit do GREEN)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh pr view 206
+PR #206: OPEN, rascunho=false, ponta 488cab4, MERGEABLE/CLEAN, revisões registradas: 0, issues que o merge fecharia: 0
+linha de situação na descrição (atualizada): **Situação: pronto para revisão**, com o RED (teste falhando) e o GREEN (código mínimo para passar) em commits separados.
+
+$ gh api graphql  (estado da #184 no Project)
+#184: OPEN
+Project #8: In Review
+```
+
+**Leitura do resultado:** GREEN enviado, CI com os três jobs aprovados e GitGuardian sem segredos. Descrição atualizada, PR #206 pronto para revisão e sem conflito; #184 em `In Review`. Não houve merge.
