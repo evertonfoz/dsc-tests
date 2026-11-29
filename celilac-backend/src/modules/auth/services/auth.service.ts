@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { InvalidLoginDataException } from '../../../common/exceptions/invalid-login-data.exception.js';
 import { UserRole } from '../entities/user.entity.js';
 import {
   USERS_REPOSITORY,
@@ -39,6 +40,11 @@ export class AuthService {
   ) {}
 
   async login(command: LoginCommand): Promise<LoginResult> {
+    // RN01: só confere se há conteúdo; a senha segue sem alteração.
+    if (command.email.trim() === '' || command.password.trim() === '') {
+      throw new InvalidLoginDataException();
+    }
+
     // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
     const user = (await this.usersRepository.findByEmail(command.email))!;
     await this.passwordVerifier.verify(command.password, user.passwordHash);
