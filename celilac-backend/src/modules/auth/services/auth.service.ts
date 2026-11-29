@@ -47,16 +47,7 @@ export class AuthService {
   async login(command: LoginCommand): Promise<LoginResult> {
     this.assertValidCommand(command);
 
-    // A consulta usa o e-mail sem os espaços das pontas e em minúsculas
-    // (RN04, ADR-020). A senha segue como foi informada (RN01).
-    let user: User | null;
-    try {
-      user = await this.usersRepository.findByEmail(
-        command.email.trim().toLowerCase(),
-      );
-    } catch (error) {
-      throw new UserLookupFailedException(error);
-    }
+    const user = await this.findUser(command.email);
 
     // Sem usuário, a senha é conferida assim mesmo, contra um resumo sem uso,
     // para as duas recusas levarem tempo parecido (ADR-016, ADR-024).
@@ -83,6 +74,19 @@ export class AuthService {
         role: user.role,
       },
     };
+  }
+
+  /**
+   * Consulta com o e-mail sem os espaços das pontas e em minúsculas
+   * (RN04, ADR-020). Se a consulta falhar, a mensagem não leva a causa,
+   * que fica guardada na exceção (ADR-016).
+   */
+  private async findUser(email: string): Promise<User | null> {
+    try {
+      return await this.usersRepository.findByEmail(email.trim().toLowerCase());
+    } catch (error) {
+      throw new UserLookupFailedException(error);
+    }
   }
 
   /**
