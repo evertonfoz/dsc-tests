@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #195 (C2), #196 (C1) |
-| Branch / PR | `feature/uc18-c2-persistencia-e-seguranca` / ainda não aberto |
-| Commit de referência | `2663a00d` (ponta da `main` no início do C2) |
+| Branch / PR | `feature/uc18-c2-persistencia-e-seguranca` / #210 (pronto para revisão) |
+| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5` |
 
 ## 1. Objetivo da fase
 Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do JWT (C2) e à web (C1), somente no necessário para a tela chamar a API. A [ADR-023](../../../adr/ADR-023-adaptadores-alem-do-modulo-3-uc18.md) declara esta fase como trabalho além do módulo 3 e permite iniciá-la com a fase B aberta.
@@ -18,6 +18,17 @@ Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do
 ## 2. O que foi feito
 - **Executado nesta fase:** branch do C2 criada a partir da `main`, #195 movida para `In Progress` e conferências de início.
 - **Documentado:** plano do C2 (seção 3), aprovado por `evertonfoz` em 2026-11-29, antes de qualquer uso do banco, como manda o [playbook da fase C](../../../../method/playbooks/fase-C-adaptadores-http-e-persistencia.md). A tabela e as regras do comando estão na [ADR-025](../../../adr/ADR-025-tabela-de-usuarios-e-comando-de-criacao-uc18.md).
+
+- **Executado nesta fase (RED):** testes do C2 em três commits (persistência `5df1c74`, segurança `4fce4cc` e comando `f876ac6`), com o código mínimo para compilar. Lint e build aprovados. Testes rápidos: 141 executados, 27 falharam por asserção e 114 passaram. Integração de usuários: 7 executados e 7 falharam por asserção, em banco novo no servidor temporário de testes.
+- **Executado nesta fase:** PR #210 aberto em rascunho; a CI falhou nos testes rápidos e na integração, como esperado, e o GitGuardian não apontou segredo.
+- **Caracterização, não RED:** o teste do segredo com 32 caracteres passou de primeira, porque o código mínimo devolve o valor recebido. **Executado nesta fase:** a mutação M6 o fez falhar.
+- **Executado nesta fase:** a *migration* do RED criava a tabela sem a unicidade do e-mail e sem a verificação do perfil. O GREEN alterou o mesmo arquivo antes de qualquer integração; a versão do RED só foi aplicada em bancos descartáveis (um banco temporário e o da CI). A versão final foi aplicada em outro banco novo e no banco com histórico.
+- **Executado nesta fase (GREEN):** usuários no banco (`ddfbd61`), Argon2id e JWT (`1915698`), criação do usuário (`5c6fe97`) e ligação do módulo, exigência do segredo e comando (`52101c0`).
+- **Executado nesta fase (REFACTOR):** as regras do e-mail e da senha passaram a ter um só lugar no núcleo, usado pelo login e pela criação (`e873ce5`). A assinatura e as interfaces do login não mudaram.
+- **Executado nesta fase:** verificação local completa com 9 passos aprovados (141 testes rápidos, 31 de integração e 25 de ponta a ponta), comando e login provados no banco temporário, API recusando subir sem segredo válido e 13 mutações detectadas.
+- **Executado nesta fase:** CI do commit `ea53b94` aprovada, GitGuardian sem apontamento, PR #210 pronto para revisão e #195 em `In Review`.
+- **Aguardando evidência:** o comando de criação dentro do contêiner da API, descrito no `README.md`, não foi executado.
+- **Aguardando evidência:** revisão humana do PR #210. A revisão de quem escreveu o código não é independente.
 
 ## 3. Plano do C2 (aprovado)
 
@@ -83,6 +94,16 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 |---|---|---|---|
 | 1 | Início do C2: branch, GitHub, Project e consultas ao Node | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-inicio.txt` |
 | 2 | Verificação local completa aprovada no commit de partida | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-integracao.txt` |
+| 3 | C2: RED local, em banco novo | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-red.txt` |
+| 4 | C2: restrições da tabela no RED | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-red-banco.txt` |
+| 5 | C2: PR de rascunho, CI e GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-publicacao.txt` |
+| 6 | C2: *migration* em banco novo e em banco com histórico | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-migration.txt` |
+| 7 | C2: comando de criação e recusas | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-comando.txt` |
+| 8 | C2: login com os adaptadores reais e tempo das recusas | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-login.txt` |
+| 9 | C2: API e Docker Compose sem o segredo | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-sem-segredo.txt` |
+| 10 | C2: verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-suite.txt` |
+| 11 | C2: mutações | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-mutacao.txt` |
+| 12 | C2: CI aprovada e PR pronto para revisão | Executado nesta fase | `docs/uc/uc18/evidencias/C/c2-green-publicacao.txt` |
 
 ## 5. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -97,3 +118,11 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 - `evertonfoz` aprovou em 2026-11-29 o plano com as quatro propostas da seção 3.3 e um só PR para o C2. As propostas 1 e 2 e a tabela estão na ADR-025.
 - Proposta 3: resumo de senha fora do formato é falha interna.
 - Proposta 4: o segredo usado nos testes e na CI é descartável, gerado a cada execução.
+- Testes acrescentados à lista da seção 3.4, durante o RED: verificação do perfil no banco; resumo fora do formato (proposta 3); parâmetros gravados no resumo (ADR-013); e-mail que cresce em minúsculas (ADR-025); valores no limite; leitura das variáveis do comando.
+- Hipótese a confirmar: o nome é conferido e gravado como informado, sem retirar espaços das pontas; a ADR-025 não trata disso.
+
+## 7. Pendências e riscos
+- Tamanho do PR: 1.042 linhas alteradas, 492 delas de testes. Referência: cerca de 300. As estimativas anteriores (800 e depois 950) ficaram abaixo.
+- Depois da integração, quem desenvolve precisa definir `JWT_SECRET` no `.env`.
+- O tempo das duas recusas foi medido em uma máquina e uma execução (medianas de 13,6 ms e 13,4 ms); não é um teste da suíte.
+- O nome do banco `celilac_test` é exigido pelo teste de produtos, o que impede rodar a integração inteira em um banco com outro nome.

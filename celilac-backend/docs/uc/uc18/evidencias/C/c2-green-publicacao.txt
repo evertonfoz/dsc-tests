@@ -1,0 +1,32 @@
+**O que foi executado:** GREEN do adaptador C2 (#195): CI aprovada, PR pronto para revisão e situação da issue<br>
+**Data e hora UTC:** 2026-11-29T22:53:02Z<br>
+**Commit de base:** ea53b94856e8bfd4b0471b7d1d19fb0f5f139216<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 210
+#210 [OPEN] rascunho: false | integrável: MERGEABLE | base: main | revisões registradas: 0
+ponta: ea53b94856e8bfd4b0471b7d1d19fb0f5f139216
+https://github.com/evertonfoz/dsc-tests/pull/210
+
+$ gh run view 46320072974 (CI do PR)
+conclusão: success | commit: ea53b94856e8bfd4b0471b7d1d19fb0f5f139216
+Qualidade (lint, build, testes rápidos, método): success
+Smoke do Docker Compose (API + banco + run-checks): success
+Integração e E2E (PostgreSQL de testes): success
+
+$ totais no registro da CI
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T22:51:47.6796214Z  Test Files  3 passed (3)
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T22:51:47.6797473Z       Tests  31 passed (31)
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T22:51:52.7105873Z  Test Files  7 passed (7)
+Integração e E2E (PostgreSQL de testes)	E2E (banco de testes, sem as falhas conhecidas)	2026-11-29T22:51:52.7106640Z       Tests  25 passed (25)
+
+$ gh pr checks 210 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 195
+#195 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Review
+```
+
+**Leitura do resultado:** CI aprovada nos três jobs no commit `ea53b94` (31 de integração e 25 de ponta a ponta no registro), GitGuardian sem apontamento, PR #210 pronto para revisão, sem revisão registrada no GitHub, e #195 aberta em `In Review`.

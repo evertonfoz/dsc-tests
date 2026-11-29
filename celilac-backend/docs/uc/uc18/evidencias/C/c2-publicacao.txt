@@ -1,0 +1,47 @@
+**O que foi executado:** RED do adaptador C2 (#195): PR de rascunho, CI, GitGuardian e situação da issue<br>
+**Data e hora UTC:** 2026-11-29T22:36:11Z<br>
+**Commit de base:** 790c2dc17255a98d4a6032f91c144fd2faffb440<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 210
+#210 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18
+ponta: 790c2dc17255a98d4a6032f91c144fd2faffb440
+https://github.com/evertonfoz/dsc-tests/pull/210
+
+$ git log --oneline origin/main..origin/feature/uc18-c2-persistencia-e-seguranca
+790c2dc docs(uc18): registra o RED do adaptador C2 (refs #195)
+f876ac6 test(auth): criação do usuário de teste, ainda falhando (refs #195)
+4fce4cc test(auth): proteção da senha e assinatura do token, ainda falhando (refs #195)
+5df1c74 test(auth): leitura e gravação de usuários no banco, ainda falhando (refs #195)
+2a04a5c docs(uc18): planeja o adaptador C2 e registra a ADR-025 (refs #195)
+ab9025e docs(uc18): registra o merge e o encerramento da #198 (refs #198)
+
+$ gh run view 46318552549 (CI do PR)
+conclusão: failure | commit: 790c2dc17255a98d4a6032f91c144fd2faffb440
+Smoke do Docker Compose (API + banco + run-checks): success
+Qualidade (lint, build, testes rápidos, método): failure | passo que falhou: Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)
+Integração e E2E (PostgreSQL de testes): failure | passo que falhou: Integração (banco real)
+
+$ totais da integração no registro da CI
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T22:35:12.1403220Z  Test Files  2 failed | 1 passed (3)
+Integração e E2E (PostgreSQL de testes)	Integração (banco real)	2026-11-29T22:35:12.1404192Z       Tests  7 failed | 24 passed (31)
+
+$ passos da verificação rápida no registro da CI
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T22:34:52.6800222Z [01] Lint                                                       OK    (1s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T22:34:55.3362176Z [02] Build                                                      OK    (3s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T22:35:00.5796062Z [03] Testes rápidos (sem as falhas conhecidas, ADR-001)        FALHOU (5s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T22:35:01.4250939Z [04] Testes dos validadores do método (estado e links)         OK    (1s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T22:35:01.5228416Z [05] Documentos: links e caminhos citados existem               OK    (0s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T22:35:01.7471954Z [06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+Qualidade (lint, build, testes rápidos, método)	Verificação (scripts/verify.sh - lint, build, testes rápidos, método, links, estado)	2026-11-29T22:35:01.7473294Z RESULTADO: 1 de 6 passo(s) falharam:
+
+$ gh pr checks 210 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 195
+#195 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** PR #210 aberto em rascunho, com a CI vermelha pelo motivo esperado: o passo de testes rápidos e o de integração falharam (7 de integração falharam e 24 passaram). Lint, build, validadores do método e o teste do Docker Compose passaram, e o GitGuardian não apontou segredo. O E2E não chegou a rodar na CI, porque o passo anterior falhou. A #195 continua aberta, em `In Progress`.
