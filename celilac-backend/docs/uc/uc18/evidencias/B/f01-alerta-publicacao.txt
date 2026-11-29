@@ -1,0 +1,40 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio dos registros do falso positivo e da atualização da descrição do PR #202<br>
+**Data e hora UTC:** 2026-11-29T19:43:01Z<br>
+**Commit de base:** 656236bd79e38eec36bffe3f8f458e9318cabd24<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f01-login-aceito
+9799ddd docs(uc18): registra a publicação e a integração do PR #201 (refs #179)
+892700b test(auth): login aceito devolve o token e os dados do usuário (refs #180)
+50bd762 feat(auth): devolve o token e os dados do usuário no login aceito (refs #180)
+1f236b6 docs(uc18): registra o RED, o GREEN e a revisão da F01 (refs #180)
+656236b docs(uc18): registra o falso positivo de segredo na F01 (refs #180)
+
+$ gh pr checks 202
+GitGuardian Security Checks: pass (3s)
+Integração e E2E (PostgreSQL de testes): pass (34s)
+Qualidade (lint, build, testes rápidos, método): pass (26s)
+Smoke do Docker Compose (API + banco + run-checks): pass (58s)
+
+$ gh run view 46302227842
+CI do backend em 656236b: completed, success
+
+$ gh api .../commits/656236b/check-runs  (GitGuardian)
+GitGuardian Security Checks: success, concluída em 2026-11-29T19:40:43Z, título: No secrets detected ✅ | 5 commits were scanned without uncovering any secrets.
+
+$ gh api .../issues/comments/7259955945  (comentário do GitGuardian)
+atualizado em 2026-11-29T19:40:43Z: #### ️✅ There are no secrets present in this pull request anymore.
+
+$ gh pr view 202
+PR #202: OPEN, rascunho=false, ponta 656236b, CLEAN, 19 arquivos, +581 -8, revisões registradas: 0
+
+$ gh pr view 202 --json body  (linha de situação da nova descrição)
+**Situação: pronto para revisão**, com o RED (teste falhando) e o GREEN (código mínimo para passar) em commits separados. Ainda não integrado.
+
+$ gh issue view 180
+#180: OPEN
+```
+
+**Leitura do resultado:** registros enviados; no commit `656236b`, os três jobs da CI e o GitGuardian passaram, e o serviço informa não haver mais segredos no PR, o que confirma a marcação do incidente. Descrição atualizada. PR aberto, sem integração, e #180 aberta.

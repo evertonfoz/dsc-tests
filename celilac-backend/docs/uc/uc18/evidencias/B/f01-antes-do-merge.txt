@@ -1,0 +1,32 @@
+**O que foi executado:** conferência, somente em leitura, do PR #202 antes da integração autorizada por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T19:44:04Z<br>
+**Commit de base:** 656236bd79e38eec36bffe3f8f458e9318cabd24<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 202
+PR #202: OPEN, rascunho=false, feature/uc18-f01-login-aceito -> main, ponta 656236b, MERGEABLE/CLEAN, revisões registradas no GitHub: 0, issues que o merge fecharia: 0
+
+$ gh pr checks 202
+GitGuardian Security Checks: pass (3s)
+Integração e E2E (PostgreSQL de testes): pass (34s)
+Qualidade (lint, build, testes rápidos, método): pass (26s)
+Smoke do Docker Compose (API + banco + run-checks): pass (58s)
+
+$ gh run list (última execução da CI na branch)
+execução 46302227842 em 656236b: completed, success
+
+$ main e branch
+origin/main: aa14cc8
+base comum com a branch: aa14cc8
+ponta remota da branch: 656236b
+
+$ gh api repos/evertonfoz/dsc-tests
+apagar a branch automaticamente depois do merge: false
+
+$ gh issue view 180
+#180: OPEN
+```
+
+**Leitura do resultado:** PR verde e sem conflito, com a branch em dia com a `main`; o merge não fecha issue nem apaga a branch. A revisão foi declarada por `evertonfoz` na autorização da integração; não há revisão registrada no GitHub, e em modo solo ela não é independente.
