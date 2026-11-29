@@ -1,0 +1,202 @@
+# state.yaml — fonte da verdade do caso de uso UC18 (backend e frontend).
+# Valide com:  method/scripts/check-state.sh docs/uc/uc18/state.yaml [--remote]
+
+uc: UC18
+nome: Entrar com e-mail e senha
+documento: ../../planejamento/uc18-entrar-com-email-e-senha/uc-18.md
+arquetipo: autenticar
+epic: { issue: 179, estado: open }
+fase_atual: B
+
+fases:
+  A:
+    status: concluida
+    relatorio: relatorios/A.md
+    # Validado em 2026-11-29 com quatro ressalvas, descritas na seção 6 do relatório.
+    gate:
+      - { item: "Todo item do caso de uso mapeado em fatia, decisão ou pendência", resultado: aprovado, por: evertonfoz }
+      - { item: "Epic e Sub-Issues criadas e reconciliadas com este arquivo", resultado: aprovado, por: evertonfoz }
+      - { item: "Cada fatia com teste RED nomeado e prontidão avaliada", resultado: aprovado, por: evertonfoz }
+      - { item: "GitHub Project configurado com os 5 estados", resultado: aprovado, por: evertonfoz }
+      - { item: "Links e caminhos dos documentos existem", resultado: aprovado, por: evertonfoz }
+    evidencias: [evidencias/A/busca-existencia.txt, evidencias/A/api-sem-login.txt, evidencias/A/argon2-no-node.txt, evidencias/A/estado-valido.txt, evidencias/A/estado-quebrado-de-proposito.txt, evidencias/A/estado-fase-c-com-b-aberta.txt, evidencias/A/estado-restaurado.txt, evidencias/A/links.txt, evidencias/A/publicacao.txt, evidencias/A/estado-remoto.txt, evidencias/A/fatias-prontas.txt, evidencias/A/conferencia-do-gate.txt, evidencias/A/gate-aprovado.txt, evidencias/A/verificacao-backend.txt, evidencias/A/verificacao-frontend.txt]
+  # A fase C começa com a B aberta e fase_atual em B (ADR-023).
+  # O frontend não tem integração contínua: o item dele fica pendente (ADR-007 do frontend).
+  B:
+    status: pendente
+    relatorio: null
+    gate:
+      - { item: "Todas as fatias integradas na branch principal", resultado: pendente }
+      - { item: "CI do backend verde na branch principal", resultado: pendente }
+      - { item: "CI do frontend verde na branch principal", resultado: pendente }
+      - { item: "Cada fatia com teste RED e GREEN em commits separados", resultado: pendente }
+      - { item: "Tabela fatia → teste confere com o código", resultado: pendente }
+    evidencias: []
+  C:
+    status: pendente
+    relatorio: null
+    gate:
+      - { item: "Cada critério dos adaptadores com teste", resultado: pendente }
+      - { item: "Dados gravados relidos do banco de testes", resultado: pendente }
+      - { item: "Migration aplicada em banco novo e em banco com histórico", resultado: pendente }
+      - { item: "Contratos do núcleo preservados", resultado: pendente }
+      - { item: "CI do backend verde na branch principal", resultado: pendente }
+    evidencias: []
+  D: { status: pendente, relatorio: null, gate: [], evidencias: [] }
+  E: { status: pendente, relatorio: null, gate: [], evidencias: [] }
+  F: { status: pendente, relatorio: null, gate: [], evidencias: [] }
+
+# Modo solo: responsável e revisor são a mesma pessoa; o registro não é uma revisão independente.
+# Na ordem de execução. Os adaptadores entram entre a F05 e a F06 e não são fatias:
+# C2 (banco e segurança) na issue #195 e C1 (web) na issue #196.
+fatias:
+  - id: F01
+    comportamento: "API: login aceito devolve o JWT e os dados do usuário"
+    criterios: [CA01, RN01, RF02]
+    issue: 180
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F02
+    comportamento: "API: campo vazio é recusado sem consultar usuários"
+    criterios: [CA02, RN01, RF04, FA01]
+    issue: 181
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F14
+    comportamento: "API: campo acima do limite é recusado sem consultar usuários"
+    criterios: [CA19, RN05, FA03]
+    issue: 182
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F03
+    comportamento: "API: senha errada é recusada"
+    criterios: [CA03, RN02, RF05, FA02]
+    issue: 183
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F04
+    comportamento: "API: e-mail inexistente tem a mesma recusa da senha errada"
+    criterios: [CA04, RN02, RF05, FA02]
+    issue: 184
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F13
+    comportamento: "API: e-mail é aceito com maiúsculas ou espaços nas pontas"
+    criterios: [CA18, RN04]
+    issue: 185
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F05
+    comportamento: "API: falha na consulta de usuários é informada sem a causa"
+    criterios: [CA05, RF07, FE01]
+    issue: 186
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F06
+    comportamento: "Tela: o formulário preenchido envia as credenciais sem recarregar a página"
+    criterios: [CA06, RN01, RF03]
+    issue: 187
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F12
+    comportamento: "Tela: a resposta do login aparece no console somente em desenvolvimento"
+    criterios: [CA17]
+    issue: 188
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F07
+    comportamento: "Tela: campo vazio mostra o aviso de campos obrigatórios e nada é enviado"
+    criterios: [CA07, RN01, RF04, FA01]
+    issue: 189
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F08
+    comportamento: "Tela: a recusa da API mostra a mensagem de e-mail ou senha inválidos"
+    criterios: [CA08, RN02, RF05, FA02]
+    issue: 190
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F09
+    comportamento: "Tela: o botão fica bloqueado enquanto o envio está em andamento"
+    criterios: [CA09, RF06]
+    issue: 191
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F11
+    comportamento: "Tela: a mensagem de erro anterior some em um novo envio"
+    criterios: [CA11]
+    issue: 192
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F10
+    comportamento: "Tela: falha diferente da recusa mostra a mensagem de indisponibilidade"
+    criterios: [CA10, RF07, FE02, FA03]
+    issue: 193
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: evertonfoz
+    evidencias: []
+  - id: F15
+    comportamento: "Tela: um pedido sem resposta é encerrado após 10 segundos"
+    criterios: [CA20, RF07, FE02]
+    issue: 194
+    branch: null
+    pr: null
+    status: planejada
+    responsavel: evertonfoz
+    revisor: null
+    evidencias: []

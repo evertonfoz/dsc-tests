@@ -1,0 +1,17 @@
+**O que foi executado:** A fatia F01 foi marcada como `integrada` sem provas e o mesmo comando foi repetido, em `celilac-backend/`<br>
+**Data e hora UTC:** 2026-11-29T15:38:37Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+ERRO   fatias[0] (integrada) exige issue
+ERRO   fatias[0] (integrada) exige branch
+ERRO   fatias[0] (integrada) exige pr
+ERRO   fatias[0] (integrada) exige evidencias
+ERRO   fatias[0] (integrada) exige revisor
+
+FALHOU: 5 erro(s).
+```
+
+**Leitura do resultado:** Quebra proposital (módulo 2). A recusa é o resultado esperado.

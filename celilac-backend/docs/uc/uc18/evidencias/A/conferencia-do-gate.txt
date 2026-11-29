@@ -1,0 +1,37 @@
+**O que foi executado:** Conferência anterior ao gate da fase A: `check-state.sh --remote`, leitura do Project e das sub-issues e `check-links.mjs` completo nos dois projetos<br>
+**Data e hora UTC:** 2026-11-29T15:50:31Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## backend: state.yaml com o GitHub
+AVISO  fatias[0]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[1]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[2]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[3]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[4]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[5]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[6]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[7]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[8]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[9]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[10]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[11]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[12]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+AVISO  fatias[13]: revisor igual ao responsável (modo solo?). Registre como papel, não como aprovação independente
+
+OK: docs/uc/uc18/state.yaml válido (local + GitHub).
+## GitHub Project #8: itens por estado
+{"Backlog":4,"Ready":14}
+## issue principal: sub-issues
+17
+## backend: links (conferência completa do projeto)
+
+OK: 166 documento(s), 719 referência(s) verificada(s), nenhuma quebrada.
+## frontend: links (mesmo conjunto da verificação local)
+
+OK: 57 documento(s), 320 referência(s) verificada(s), nenhuma quebrada.
+```
+
+**Leitura do resultado:** Resultado de cada conferência acima. Ela não aprova o gate: a validação é de uma pessoa.

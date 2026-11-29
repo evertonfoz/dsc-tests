@@ -1,0 +1,12 @@
+**O que foi executado:** Validação de uma **cópia temporária** com dados simulados (epic 1 e gate A aprovado por `simulacao`), `fase_atual: B` e fases B e C em andamento, em `celilac-backend/`<br>
+**Data e hora UTC:** 2026-11-29T15:38:37Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+
+OK: docs/uc/uc18/state.simulacao.yaml válido (local).
+```
+
+**Leitura do resultado:** O validador aceita o formato previsto na ADR-023. Os dados são fictícios, a cópia foi apagada e nenhuma aprovação foi registrada no estado real.

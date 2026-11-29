@@ -1,0 +1,43 @@
+**O que foi executado:** Com autorização de `evertonfoz`, em 2026-11-29: catorze fatias movidas para `Ready` no GitHub Project #8 pela ferramenta `gh`, seguidas de leitura de volta (script temporário, fora do repositório)<br>
+**Data e hora UTC:** 2026-11-29T15:49:57Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+F01 (#180): Ready
+F02 (#181): Ready
+F14 (#182): Ready
+F03 (#183): Ready
+F04 (#184): Ready
+F13 (#185): Ready
+F05 (#186): Ready
+F06 (#187): Ready
+F12 (#188): Ready
+F07 (#189): Ready
+F08 (#190): Ready
+F09 (#191): Ready
+F11 (#192): Ready
+F10 (#193): Ready
+leitura de volta: 18 itens {'Backlog': 4, 'Ready': 14}
+  #179 Backlog
+  #180 Ready
+  #181 Ready
+  #182 Ready
+  #183 Ready
+  #184 Ready
+  #185 Ready
+  #186 Ready
+  #187 Ready
+  #188 Ready
+  #189 Ready
+  #190 Ready
+  #191 Ready
+  #192 Ready
+  #193 Ready
+  #194 Backlog
+  #195 Backlog
+  #196 Backlog
+```
+
+**Leitura do resultado:** As catorze fatias autorizadas estão em `Ready`; a issue principal, a F15 (#194) e os adaptadores (#195 e #196) seguem em `Backlog`. A revisão foi feita pela própria pessoa responsável (modo solo) e não é independente.

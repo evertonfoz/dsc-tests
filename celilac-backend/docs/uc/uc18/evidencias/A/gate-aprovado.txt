@@ -1,0 +1,12 @@
+**O que foi executado:** `method/scripts/check-state.sh docs/uc/uc18/state.yaml --remote` depois de registrar a validação, em `celilac-backend/` (os 14 avisos de modo solo foram omitidos desta saída)<br>
+**Data e hora UTC:** 2026-11-29T15:51:39Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+
+OK: docs/uc/uc18/state.yaml válido (local + GitHub).
+```
+
+**Leitura do resultado:** O estado, com a fase A concluída e a fase atual B, é coerente com o GitHub. A validação do gate é de `evertonfoz`; o programa não valida gates.

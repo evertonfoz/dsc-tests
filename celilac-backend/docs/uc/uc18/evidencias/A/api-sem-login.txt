@@ -1,0 +1,12 @@
+**O que foi executado:** busca textual por login e bibliotecas relacionadas no código (somente leitura)<br>
+**Data e hora UTC:** 2026-11-29T14:47:29Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git grep -niE "auth/login|@nestjs/jwt|passport|jsonwebtoken|access_token|argon2|bcrypt|scrypt|enableCors|axios" -- <código dos três projetos, sem documentos nem dependências>
+(saída 1; 1 = nada encontrado)
+```
+
+**Leitura do resultado:** nenhum dos termos foi encontrado no código, nos testes e nos `package.json` do `celilac-backend`, do `celillac-backend-prepare` e do `celilac-frontend`. É uma busca textual por termos conhecidos: não prova a ausência de login em outro repositório.
