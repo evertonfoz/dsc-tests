@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (em revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -70,6 +70,10 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 |---|---|---|
 | CA02, RN01, RF04 e FA01, na API | `should reject the login without querying users when a field is blank (CA02)`, 4 casos | passa; teve RED; a conferência de consulta foi provada por mutação |
 
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #203 e autorizou a atualização da descrição, a integração e o encerramento da #181 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* PR #203 integrado no commit `0a3508d`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 104 testes. Branch mantida.
+- *Executado nesta fase:* #181 encerrada como concluída, com comentário que liga o PR e as evidências, e movida para `Done`. **F02 concluída.**
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -100,6 +104,9 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 25 | F02: prova por mutação da conferência de que usuários não são consultados | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-mutacao.txt` |
 | 26 | F02: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-suite.txt` |
 | 27 | F02: CI verde, PR pronto e #181 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-green-publicacao.txt` |
+| 28 | F02: descrição atualizada e conferência do PR #203 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-antes-do-merge.txt` |
+| 29 | F02: integração do PR #203, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-integracao.txt` |
+| 30 | F02: encerramento da #181 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-encerramento.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
