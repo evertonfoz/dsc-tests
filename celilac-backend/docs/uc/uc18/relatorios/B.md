@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (em revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (em revisão) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -42,11 +42,33 @@ Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apres
 - **Estado intermediário:** o serviço consulta a conferência de senha, mas não recusa o login (F03), e um e-mail inexistente termina em erro não tratado (F04). Nenhuma rota chega a esse serviço.
 - **Alerta do GitGuardian (falso positivo):** no arquivo de teste do commit `892700b`, o serviço apontou o e-mail fictício `pessoa@exemplo.com` (linha 49) como usuário e o texto fictício `resumo-guardado` (linha 53) como senha. Nenhum segredo foi exposto. Os valores foram vistos em uma captura do painel enviada por `evertonfoz`.
 - **Duas leituras corrigidas sobre o alerta:** a evidência 12 dizia que não havia resultado; depois, a suposição de que o valor apontado era a senha fictícia do teste (linha 11) também se mostrou errada.
-- **Tratamento do alerta:** `evertonfoz` informou, em 2026-11-29, ter marcado o incidente 42425872 como ignorado, por ser credencial de teste. *Aguardando evidência:* a varredura exibida no PR é anterior à marcação.
+- **Tratamento do alerta:** `evertonfoz` informou, em 2026-11-29, ter marcado o incidente 42425872 como ignorado, por ser credencial de teste. *Executado nesta fase:* no commit `656236b`, a nova varredura não detectou segredo nos 5 commits do PR, o que confirma a marcação.
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #202 e autorizou a integração em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* PR #202 integrado no commit `dc37064`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 100 testes. Branch mantida.
+- *Executado nesta fase:* com autorização de `evertonfoz`, #180 encerrada como concluída, com comentário que liga o PR e as evidências, e movida para `Done`. **F01 concluída.**
 
 | Critério | Teste | Situação |
 |---|---|---|
 | CA01, RF02, RN01 (senha sem alteração) | `should return a token and the user when the credentials are valid (CA01)` | passa; teve RED |
+
+### 2.3. F02 — campo vazio (#181)
+Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o teste, os casos e o nome do erro apresentados antes. A continuação, do GREEN até a revisão, foi autorizada depois do RED.
+
+- *Executado nesta fase:* **RED** com o teste `should reject the login without querying users when a field is blank (CA02)`, em quatro casos. Rodaram 104 testes: 100 passaram e 4 falharam pelo comportamento ausente. Análise estática e compilação passaram.
+- Com e-mail vazio ou só com espaços, o serviço rejeitava com um `TypeError`, por não achar o usuário; com senha vazia ou só com espaços, aceitava o login.
+- A conferência de que usuários não são consultados vem depois da primeira no teste e **não foi alcançada no RED**; precisa ser conferida no GREEN.
+- Antes do teste entrou somente a classe `InvalidLoginDataException`, sem uso no serviço (commit `1d7e0cc`, junto do teste).
+- *Executado nesta fase:* PR #203 em rascunho, com a CI vermelha no job de qualidade pelos mesmos 4 casos, GitGuardian sem segredos e #181 em `In Progress`.
+- *Executado nesta fase:* **GREEN** com a recusa no início do serviço, sem mudança no teste: 104 testes aprovados (commit `0a8f663`). A senha segue sem alteração.
+- *Executado nesta fase:* **prova por mutação** da conferência não alcançada no RED: com a recusa movida temporariamente para depois da consulta, os 4 casos falharam em `expect(findByEmail).not.toHaveBeenCalled()`. O arquivo foi restaurado e a mudança não foi commitada.
+- **Sem REFACTOR:** a condição nova é curta e única; não foi identificada melhoria que justificasse mudar o código ou o teste.
+- *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `0a8f663`; GitGuardian sem segredos.
+- *Executado nesta fase:* PR #203 marcado como pronto e #181 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Estado intermediário:** senha errada (F03) e e-mail inexistente (F04) continuam sem tratamento. Nenhuma rota chega a esse serviço.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA02, RN01, RF04 e FA01, na API | `should reject the login without querying users when a field is blank (CA02)`, 4 casos | passa; teve RED; a conferência de consulta foi provada por mutação |
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -68,6 +90,16 @@ Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apres
 | 15 | F01: CI verde, PR pronto, #180 em revisão e alerta do GitGuardian | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-green-publicacao.txt` |
 | 16 | F01: trecho apontado pelo GitGuardian e situação no GitHub depois da marcação informada | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-alerta-gitguardian.txt` |
 | 17 | F01: verificação local rápida antes do commit dos registros do alerta | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-alerta-verificacao.txt` |
+| 18 | F01: envio dos registros, nova descrição, CI e GitGuardian aprovados | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-alerta-publicacao.txt` |
+| 19 | F01: conferência do PR #202 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-antes-do-merge.txt` |
+| 20 | F01: integração do PR #202, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-integracao.txt` |
+| 21 | F01: encerramento da #180 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f01-encerramento.txt` |
+| 22 | F02: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-red.txt` |
+| 23 | F02: PR #203 em rascunho, CI vermelha pelo RED e #181 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-red-publicacao.txt` |
+| 24 | F02: GREEN | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-green.txt` |
+| 25 | F02: prova por mutação da conferência de que usuários não são consultados | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-mutacao.txt` |
+| 26 | F02: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-suite.txt` |
+| 27 | F02: CI verde, PR pronto e #181 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f02-green-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -82,7 +114,6 @@ Início autorizado por `evertonfoz` em 2026-11-29, com a frase e o recorte apres
 As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md).
 
 ## 6. Pendências e riscos
-- Alerta do GitGuardian no PR #202: confirmar a marcação com uma nova varredura antes da integração.
 - *Proposta, a confirmar:* não excluir arquivos de teste da varredura e reutilizar nas próximas fatias os mesmos dois valores fictícios. Segundo a [documentação do GitGuardian](https://docs.gitguardian.com/internal-monitoring/detect/incident-statuses), uma nova ocorrência de um incidente ignorado não o reabre nem gera alerta; um valor diferente pode gerar um alerta novo.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.

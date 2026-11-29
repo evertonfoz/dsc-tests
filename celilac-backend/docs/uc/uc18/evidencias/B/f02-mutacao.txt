@@ -1,0 +1,131 @@
+**O que foi executado:** prova, por mudança temporária no serviço, da conferência de que usuários não são consultados, e restauração em seguida<br>
+**Data e hora UTC:** 2026-11-29T19:57:48Z<br>
+**Commit de base:** 0a8f663d2eccd138731d4a325b8bb492207469b1<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git diff  (mudança temporária: a recusa passa para depois da consulta)
+diff --git a/celilac-backend/src/modules/auth/services/auth.service.ts b/celilac-backend/src/modules/auth/services/auth.service.ts
+index bb37e4b..529243b 100644
+--- a/celilac-backend/src/modules/auth/services/auth.service.ts
++++ b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -40,13 +40,13 @@ export class AuthService {
+   ) {}
+
+   async login(command: LoginCommand): Promise<LoginResult> {
++    // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
++    const user = (await this.usersRepository.findByEmail(command.email))!;
+     // RN01: só confere se há conteúdo; a senha segue sem alteração.
+     if (command.email.trim() === '' || command.password.trim() === '') {
+       throw new InvalidLoginDataException();
+     }
+
+-    // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
+-    const user = (await this.usersRepository.findByEmail(command.email))!;
+     await this.passwordVerifier.verify(command.password, user.passwordHash);
+
+     const accessToken = await this.tokenIssuer.issue({
+
+$ pnpm test src/modules/auth
+$ vitest run src/modules/auth
+
+ RUN  v4.1.11 <raiz>/celilac-backend
+
+ ❯ src/modules/auth/services/auth.service.spec.ts (5 tests | 4 failed) 6ms
+     × should reject the login without querying users when a field is blank (CA02): e-mail vazio 2ms
+     × should reject the login without querying users when a field is blank (CA02): e-mail só com espaços 0ms
+     × should reject the login without querying users when a field is blank (CA02): senha vazia 0ms
+     × should reject the login without querying users when a field is blank (CA02): senha só com espaços 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/auth/services/auth.service.spec.ts > UC18 — AuthService.login > should reject the login without querying users when a field is blank (CA02): e-mail vazio
+AssertionError: expected "findByEmail" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st findByEmail call:
+
+    Array [
+      "",
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/modules/auth/services/auth.service.spec.ts:83:31
+     81|         InvalidLoginDataException,
+     82|       );
+     83|       expect(findByEmail).not.toHaveBeenCalled();
+       |                               ^
+     84|     },
+     85|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/modules/auth/services/auth.service.spec.ts > UC18 — AuthService.login > should reject the login without querying users when a field is blank (CA02): e-mail só com espaços
+AssertionError: expected "findByEmail" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st findByEmail call:
+
+    Array [
+      "   ",
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/modules/auth/services/auth.service.spec.ts:83:31
+     81|         InvalidLoginDataException,
+     82|       );
+     83|       expect(findByEmail).not.toHaveBeenCalled();
+       |                               ^
+     84|     },
+     85|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/modules/auth/services/auth.service.spec.ts > UC18 — AuthService.login > should reject the login without querying users when a field is blank (CA02): senha vazia
+ FAIL  src/modules/auth/services/auth.service.spec.ts > UC18 — AuthService.login > should reject the login without querying users when a field is blank (CA02): senha só com espaços
+AssertionError: expected "findByEmail" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st findByEmail call:
+
+    Array [
+      "pessoa@exemplo.com",
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/modules/auth/services/auth.service.spec.ts:83:31
+     81|         InvalidLoginDataException,
+     82|       );
+     83|       expect(findByEmail).not.toHaveBeenCalled();
+       |                               ^
+     84|     },
+     85|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  16:57:48
+   Duration  235ms (transform 30ms, setup 0ms, import 137ms, tests 6ms, environment 0ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+
+$ restauração do arquivo do commit GREEN
+arquivo igual ao do commit 0a8f663
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+código de saída depois de restaurar: 0
+```
+
+**Leitura do resultado:** com a recusa depois da consulta, os 4 casos falharam em `expect(findByEmail).not.toHaveBeenCalled()`: a conferência que o RED não alcançou detecta o erro que deve detectar. O arquivo voltou a ser igual ao do commit GREEN e os 5 testes do serviço passaram. A mudança temporária não foi commitada. Não é um RED de TDD (desenvolvimento guiado por testes), e sim uma prova por mutação.

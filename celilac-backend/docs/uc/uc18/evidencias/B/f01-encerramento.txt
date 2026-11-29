@@ -1,0 +1,19 @@
+**O que foi executado:** conferência depois do comentário, do encerramento da #180 e da mudança para Done, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T19:47:28Z<br>
+**Commit de base:** 656236bd79e38eec36bffe3f8f458e9318cabd24<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh issue view 180
+#180: CLOSED (COMPLETED), fechada em 2026-11-29T19:47:25Z, comentários: 1, comentário: https://github.com/evertonfoz/dsc-tests/issues/180#issuecomment-7261556642
+
+$ gh api graphql  (estado da #180 no Project)
+Project #8: Done
+
+$ demais issues do UC18 (não alteradas)
+#179: OPEN
+#181: OPEN
+```
+
+**Leitura do resultado:** #180 encerrada como concluída, com o comentário publicado, e em `Done` no Project. As demais issues consultadas continuam abertas. F01 concluída.

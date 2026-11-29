@@ -1,6 +1,16 @@
-import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
+import {
+  beforeEach,
+  describe,
+  expect,
+  it,
+  type Mock,
+  type MockInstance,
+  vi,
+} from 'vitest';
+import { InvalidLoginDataException } from '../../../common/exceptions/invalid-login-data.exception.js';
 import { User } from '../entities/user.entity.js';
 import { InMemoryUsersRepository } from '../repositories/in-memory-users.repository.js';
+import { UsersRepository } from '../repositories/users.repository.interface.js';
 import { AuthService } from './auth.service.js';
 import { PasswordVerifier } from './password-verifier.interface.js';
 import { TokenIssuer } from './token-issuer.interface.js';
@@ -11,6 +21,7 @@ const OTHER_ID = '22222222-2222-4222-8222-222222222222';
 const PASSWORD = ' senha de teste ';
 
 describe('UC18 — AuthService.login', () => {
+  let findByEmail: MockInstance<UsersRepository['findByEmail']>;
   let verify: Mock<PasswordVerifier['verify']>;
   let issue: Mock<TokenIssuer['issue']>;
   let service: AuthService;
@@ -29,6 +40,7 @@ describe('UC18 — AuthService.login', () => {
         'resumo-guardado',
       ),
     );
+    findByEmail = vi.spyOn(repository, 'findByEmail');
     verify = vi.fn<PasswordVerifier['verify']>().mockResolvedValue(true);
     issue = vi.fn<TokenIssuer['issue']>().mockResolvedValue('token-emitido');
     service = new AuthService(repository, { verify }, { issue });
@@ -56,4 +68,19 @@ describe('UC18 — AuthService.login', () => {
       role: 'admin',
     });
   });
+
+  it.each([
+    ['e-mail vazio', '', PASSWORD],
+    ['e-mail só com espaços', '   ', PASSWORD],
+    ['senha vazia', 'pessoa@exemplo.com', ''],
+    ['senha só com espaços', 'pessoa@exemplo.com', '   '],
+  ])(
+    'should reject the login without querying users when a field is blank (CA02): %s',
+    async (_case, email, password) => {
+      await expect(service.login({ email, password })).rejects.toBeInstanceOf(
+        InvalidLoginDataException,
+      );
+      expect(findByEmail).not.toHaveBeenCalled();
+    },
+  );
 });
