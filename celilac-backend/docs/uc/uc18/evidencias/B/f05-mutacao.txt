@@ -1,0 +1,73 @@
+**O que foi executado:** prova por mutação da F05, no código do REFACTOR: quatro mudanças temporárias, uma por vez, cada uma desfeita em seguida<br>
+**Data e hora UTC:** 2026-11-29T21:42:36Z<br>
+**Commit de base:** 00c6d0807974873c019d4f4757b01417cf5116e2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== Mudança 1: a mensagem passar a levar a causa. Esperado: falha o CA05 na mensagem
+$ git diff -U0  (mudança temporária)
++++ b/celilac-backend/src/common/exceptions/user-lookup-failed.exception.ts
+@@ -3 +3 @@ export class UserLookupFailedException extends Error {
+-    super('Login could not be completed.', { cause });
++    super(String(cause), { cause });
+
+$ pnpm test src/modules/auth  (só os nomes, os erros e os totais; sem trechos de código)
+     × should hide the cause when the user lookup fails (CA05) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected UserLookupFailedException: Error: falha n… to have property "message" with value 'Login could not be completed.'
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+arquivos restaurados: iguais aos do commit 00c6d08
+
+===== Mudança 2: não guardar a causa. Esperado: falha o CA05 na causa
+$ git diff -U0  (mudança temporária)
++++ b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -88 +88 @@ export class AuthService {
+-      throw new UserLookupFailedException(error);
++      throw new UserLookupFailedException();
+
+$ pnpm test src/modules/auth  (só os nomes, os erros e os totais; sem trechos de código)
+     × should hide the cause when the user lookup fails (CA05) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected UserLookupFailedException: Login could no… to have property "cause" with value Error: falha na conexão com o banco
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+arquivos restaurados: iguais aos do commit 00c6d08
+
+===== Mudança 3: emitir um token antes de informar a falha. Esperado: falha o CA05 na ausência de token
+$ git diff -U0  (mudança temporária)
++++ b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -87,0 +88 @@ export class AuthService {
++      await this.tokenIssuer.issue({ sub: '', role: 'user' });
+
+$ pnpm test src/modules/auth  (só os nomes, os erros e os totais; sem trechos de código)
+     × should hide the cause when the user lookup fails (CA05) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+arquivos restaurados: iguais aos do commit 00c6d08
+
+===== Mudança 4: devolver a consulta sem esperar por ela dentro da captura. Esperado: falha o CA05, porque o erro original escapa
+$ git diff -U0  (mudança temporária)
++++ b/celilac-backend/src/modules/auth/services/auth.service.ts
+@@ -86 +86 @@ export class AuthService {
+-      return await this.usersRepository.findByEmail(email.trim().toLowerCase());
++      return this.usersRepository.findByEmail(email.trim().toLowerCase());
+
+$ pnpm test src/modules/auth  (só os nomes, os erros e os totais; sem trechos de código)
+     × should hide the cause when the user lookup fails (CA05) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected Error: falha na conexão com o banco to be an instance of UserLookupFailedException
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+arquivos restaurados: iguais aos do commit 00c6d08
+
+$ pnpm test src/modules/auth  (depois das restaurações)
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+código de saída: 0
+```
+
+**Leitura do resultado:** os testes acusaram as quatro mudanças como esperado: mensagem levando a causa, causa não guardada, token emitido antes da falha e consulta devolvida sem espera dentro da captura. Cada uma derrubou o teste do CA05. Depois de cada mudança os arquivos voltaram a ser iguais aos do commit, e os 14 testes do módulo passaram. Nenhuma mudança temporária foi commitada. É prova por mutação, não um RED.

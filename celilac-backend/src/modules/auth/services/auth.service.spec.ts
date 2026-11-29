@@ -9,6 +9,7 @@ import {
 } from 'vitest';
 import { InvalidCredentialsException } from '../../../common/exceptions/invalid-credentials.exception.js';
 import { InvalidLoginDataException } from '../../../common/exceptions/invalid-login-data.exception.js';
+import { UserLookupFailedException } from '../../../common/exceptions/user-lookup-failed.exception.js';
 import { User } from '../entities/user.entity.js';
 import { InMemoryUsersRepository } from '../repositories/in-memory-users.repository.js';
 import { UsersRepository } from '../repositories/users.repository.interface.js';
@@ -168,5 +169,24 @@ describe('UC18 — AuthService.login', () => {
     expect(result).toHaveProperty('user.email', 'pessoa@exemplo.com');
     // Só o e-mail é convertido; a senha segue como foi informada (RN01).
     expect(verify).toHaveBeenCalledExactlyOnceWith(PASSWORD, 'resumo-guardado');
+  });
+
+  it('should hide the cause when the user lookup fails (CA05)', async () => {
+    const cause = new Error('falha na conexão com o banco');
+    findByEmail.mockRejectedValue(cause);
+
+    const result = service.login({
+      email: 'pessoa@exemplo.com',
+      password: PASSWORD,
+    });
+
+    await expect(result).rejects.toBeInstanceOf(UserLookupFailedException);
+    // A mensagem é só a genérica; a causa fica à parte, para o registro (ADR-016).
+    await expect(result).rejects.toHaveProperty(
+      'message',
+      'Login could not be completed.',
+    );
+    await expect(result).rejects.toHaveProperty('cause', cause);
+    expect(issue).not.toHaveBeenCalled();
   });
 });

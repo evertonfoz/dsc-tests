@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { InvalidCredentialsException } from '../../../common/exceptions/invalid-credentials.exception.js';
 import { InvalidLoginDataException } from '../../../common/exceptions/invalid-login-data.exception.js';
-import { UserRole } from '../entities/user.entity.js';
+import { UserLookupFailedException } from '../../../common/exceptions/user-lookup-failed.exception.js';
+import { User, UserRole } from '../entities/user.entity.js';
 import {
   USERS_REPOSITORY,
   type UsersRepository,
@@ -46,11 +47,7 @@ export class AuthService {
   async login(command: LoginCommand): Promise<LoginResult> {
     this.assertValidCommand(command);
 
-    // A consulta usa o e-mail sem os espaços das pontas e em minúsculas
-    // (RN04, ADR-020). A senha segue como foi informada (RN01).
-    const user = await this.usersRepository.findByEmail(
-      command.email.trim().toLowerCase(),
-    );
+    const user = await this.findUser(command.email);
 
     // Sem usuário, a senha é conferida assim mesmo, contra um resumo sem uso,
     // para as duas recusas levarem tempo parecido (ADR-016, ADR-024).
@@ -77,6 +74,19 @@ export class AuthService {
         role: user.role,
       },
     };
+  }
+
+  /**
+   * Consulta com o e-mail sem os espaços das pontas e em minúsculas
+   * (RN04, ADR-020). Se a consulta falhar, a mensagem não leva a causa,
+   * que fica guardada na exceção (ADR-016).
+   */
+  private async findUser(email: string): Promise<User | null> {
+    try {
+      return await this.usersRepository.findByEmail(email.trim().toLowerCase());
+    } catch (error) {
+      throw new UserLookupFailedException(error);
+    }
   }
 
   /**

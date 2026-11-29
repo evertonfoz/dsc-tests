@@ -1,0 +1,31 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio, da abertura do PR #208 em rascunho e da mudança da #186, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T21:39:31Z<br>
+**Commit de base:** 405e41f862e24bcd36e1250a5293016a7df1a052<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f05-falha-na-consulta
+826d8b7 docs(uc18): registra o merge e o encerramento da F13 (refs #185)
+405e41f test(auth): falha na consulta de usuários não expõe a causa (refs #186)
+
+$ gh pr view 208
+PR #208: OPEN, rascunho=true, feature/uc18-f05-falha-na-consulta, ponta 405e41f, 7 arquivos, +133 -5, issues que o merge fecharia: 0, rótulos: uc18
+
+$ gh run view 46313247700  (CI no commit do RED)
+405e41f: completed, failure
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): failure
+|  Test Files  1 failed | 14 passed (15)
+|       Tests  1 failed | 112 passed (113)
+
+$ gh api .../check-runs  (GitGuardian no commit do RED)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh api graphql  (estado da #186 no Project)
+#186: OPEN
+Project #8: In Progress
+```
+
+**Leitura do resultado:** PR #208 em rascunho com o registro pendente da F13 e o RED; a CI falhou no job de qualidade, com 1 teste falhando e 112 aprovados, os mesmos números do RED local. O GitGuardian não detectou segredo. #186 em andamento. Os números de arquivos e linhas incluem os registros da F13.

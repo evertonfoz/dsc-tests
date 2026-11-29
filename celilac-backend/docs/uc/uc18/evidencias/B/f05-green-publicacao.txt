@@ -1,0 +1,32 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio do GREEN e do REFACTOR, da atualização da descrição do PR #208, da marcação como pronto e da mudança da #186, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T21:44:47Z<br>
+**Commit de base:** 00c6d0807974873c019d4f4757b01417cf5116e2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f05-falha-na-consulta
+826d8b7 docs(uc18): registra o merge e o encerramento da F13 (refs #185)
+405e41f test(auth): falha na consulta de usuários não expõe a causa (refs #186)
+7095538 feat(auth): informa a falha na consulta de usuários sem a causa (refs #186)
+00c6d08 refactor(auth): separa a consulta de usuários no login (refs #186)
+
+$ gh run view 46313690927  (CI no commit do REFACTOR)
+00c6d08: completed, success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): success
+
+$ gh api .../check-runs  (GitGuardian no commit do REFACTOR)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh pr view 208
+PR #208: OPEN, rascunho=false, ponta 00c6d08, MERGEABLE/CLEAN, revisões registradas: 0, issues que o merge fecharia: 0
+linha de situação na descrição (atualizada): **Situação: pronto para revisão**, com o RED (teste falhando), o GREEN (código mínimo para passar) e o REFACTOR (reorganização sem mudar o comportamento) em commits separados.
+
+$ gh api graphql  (estado da #186 no Project)
+#186: OPEN
+Project #8: In Review
+```
+
+**Leitura do resultado:** GREEN e REFACTOR enviados, CI com os três jobs aprovados e GitGuardian sem segredos. Descrição atualizada, PR #208 pronto para revisão e sem conflito; #186 em `In Review`. Não houve merge.
