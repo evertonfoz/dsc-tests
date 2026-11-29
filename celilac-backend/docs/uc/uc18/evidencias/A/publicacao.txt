@@ -1,0 +1,53 @@
+**O que foi executado:** Com autorização de `evertonfoz`, em 2026-11-29: criação do rótulo, das issues, dos vínculos e do GitHub Project pela ferramenta `gh`, seguida de leitura de volta (script temporário, fora do repositório)<br>
+**Data e hora UTC:** 2026-11-29T15:44:48Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+rótulo uc18 criado
+EPIC: #179 [UC18] Entrar com e-mail e senha
+F01: #180 [UC18][F01] Login aceito devolve o token e os dados do usuário
+F02: #181 [UC18][F02] Recusar login com campo vazio
+F14: #182 [UC18][F14] Recusar login com campo acima do limite
+F03: #183 [UC18][F03] Recusar login com senha errada
+F04: #184 [UC18][F04] Recusar e-mail inexistente da mesma forma
+F13: #185 [UC18][F13] Aceitar o e-mail com maiúsculas ou espaços
+F05: #186 [UC18][F05] Informar a falha na consulta sem expor a causa
+F06: #187 [UC18][F06] Enviar as credenciais pela tela
+F12: #188 [UC18][F12] Mostrar a resposta no console só em desenvolvimento
+F07: #189 [UC18][F07] Avisar sobre campos obrigatórios
+F08: #190 [UC18][F08] Avisar sobre e-mail ou senha inválidos
+F09: #191 [UC18][F09] Bloquear o botão durante o envio
+F11: #192 [UC18][F11] Limpar o erro anterior em um novo envio
+F10: #193 [UC18][F10] Avisar quando não for possível entrar
+F15: #194 [UC18][F15] Encerrar a espera após 10 segundos
+C2: #195 [UC18][Fase C] Adaptador de banco e segurança
+C1: #196 [UC18][Fase C] Adaptador web do login
+sub-issues vinculadas: 17
+Project #8 criado; público: False
+estados do Project: Backlog, Ready, In Progress, In Review, Done
+itens em Backlog: 18
+conferência: issue principal #179 com 17 sub-issues:
+  #180 OPEN [UC18][F01] Login aceito devolve o token e os dados do usuário
+  #181 OPEN [UC18][F02] Recusar login com campo vazio
+  #182 OPEN [UC18][F14] Recusar login com campo acima do limite
+  #183 OPEN [UC18][F03] Recusar login com senha errada
+  #184 OPEN [UC18][F04] Recusar e-mail inexistente da mesma forma
+  #185 OPEN [UC18][F13] Aceitar o e-mail com maiúsculas ou espaços
+  #186 OPEN [UC18][F05] Informar a falha na consulta sem expor a causa
+  #187 OPEN [UC18][F06] Enviar as credenciais pela tela
+  #188 OPEN [UC18][F12] Mostrar a resposta no console só em desenvolvimento
+  #189 OPEN [UC18][F07] Avisar sobre campos obrigatórios
+  #190 OPEN [UC18][F08] Avisar sobre e-mail ou senha inválidos
+  #191 OPEN [UC18][F09] Bloquear o botão durante o envio
+  #192 OPEN [UC18][F11] Limpar o erro anterior em um novo envio
+  #193 OPEN [UC18][F10] Avisar quando não for possível entrar
+  #194 OPEN [UC18][F15] Encerrar a espera após 10 segundos
+  #195 OPEN [UC18][Fase C] Adaptador de banco e segurança
+  #196 OPEN [UC18][Fase C] Adaptador web do login
+conferência: itens no Project: 18 {'Backlog': 18}
+conferência: Project público: False
+```
+
+**Leitura do resultado:** O que foi criado está listado acima e foi relido do GitHub. Nenhuma issue existente foi alterada.

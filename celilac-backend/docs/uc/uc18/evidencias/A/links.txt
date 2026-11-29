@@ -1,0 +1,14 @@
+**O que foi executado:** `node method/scripts/check-links.mjs` nos documentos e decisões do UC18, no backend e depois no frontend<br>
+**Data e hora UTC:** 2026-11-29T15:43:38Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+
+OK: 16 documento(s), 46 referência(s) verificada(s), nenhuma quebrada.
+
+OK: 6 documento(s), 7 referência(s) verificada(s), nenhuma quebrada.
+```
+
+**Leitura do resultado:** Nenhuma referência quebrada nos documentos do UC18 dos dois projetos. Os demais documentos dos projetos não entraram nesta conferência.

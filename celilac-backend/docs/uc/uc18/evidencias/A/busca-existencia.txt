@@ -1,0 +1,51 @@
+**O que foi executado:** busca do código UC18 no repositório e no GitHub (comandos reproduzidos abaixo; somente leitura)<br>
+**Data e hora UTC:** 2026-11-29T14:47:23Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+# 1. main local e no GitHub
+$ git rev-parse HEAD
+4a20d921fa62ae19b4a8d499c83143416a6c7213
+(saída 0)
+
+$ git ls-remote --heads origin main
+4a20d921fa62ae19b4a8d499c83143416a6c7213	refs/heads/main
+(saída 0)
+
+# 2. Código UC18 nos arquivos rastreados de todas as branches conhecidas (saída 1 = nada encontrado)
+branches pesquisadas: 78
+$ git grep -niE "uc[-_]?18([^0-9]|$)" <branches> -- . ":!*pnpm-lock.yaml"
+(saída 1)
+
+# 3. Arquivos e branches com o código (saída 1 = nada encontrado)
+$ git ls-files | grep -iE "uc[-_]?18"
+(saída 1)
+$ git ls-remote --heads origin | grep -iE "uc[-_]?18"
+(saída 1)
+
+# 4. GitHub: issues, PRs, rótulos e Projects
+$ gh issue list -R evertonfoz/dsc-tests --state all --search UC18 in:title,body --json number,title,state
+[]
+(saída 0)
+
+$ gh pr list -R evertonfoz/dsc-tests --state all --search UC18 in:title,body --json number,title,state
+[]
+(saída 0)
+
+$ gh issue list -R evertonfoz/dsc-tests --state all --search login in:title --json number,title,state
+[{"number":173,"state":"CLOSED","title":"[UC17][F02] Formulário de login sem autenticação"}]
+(saída 0)
+
+$ gh issue list -R evertonfoz/dsc-tests --state all --search autenticar in:title --json number,title,state
+[{"number":171,"state":"OPEN","title":"[UC17] Autenticar usuário"}]
+(saída 0)
+
+$ gh label list | grep -i uc18
+(saída 1)
+$ gh project list | grep -i uc18
+(saída 1)
+```
+
+**Leitura do resultado:** a `main` local é a mesma do GitHub. O código UC18 não aparece nos arquivos rastreados das 78 branches pesquisadas, em nomes de arquivos ou branches, em issues, PRs (*Pull Requests*, propostas de mudança), rótulos ou Projects. As buscas por "login" e "autenticar" nos títulos encontram só as issues #173 e #171, do UC17 (caso de uso 17). A busca é textual e não cobre outros repositórios.

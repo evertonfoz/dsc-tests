@@ -1,0 +1,20 @@
+**O que foi executado:** conferência do Argon2id do Node instalado e das versões publicadas das bibliotecas alternativas<br>
+**Data e hora UTC:** 2026-11-29T15:03:38Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ node -v
+v24.21.0
+$ node -e "<gera um resumo Argon2id em memória, com um texto de exemplo>"
+crypto.argon2: function
+argon2id (m=19456, t=2, p=1) gerou 32 bytes
+(saída 0)
+$ pnpm view argon2 version
+0.45.2
+$ pnpm view bcrypt version
+6.0.0
+```
+
+**Leitura do resultado:** o Node desta máquina calcula Argon2id com os parâmetros propostos. Não mede o tempo de cálculo, não testa dentro do contêiner nem na integração contínua.

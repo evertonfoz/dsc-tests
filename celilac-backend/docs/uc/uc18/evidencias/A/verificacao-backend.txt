@@ -1,0 +1,20 @@
+**O que foi executado:** `bash scripts/verify.sh` (modo rápido, sem banco), em `celilac-backend/`, com os documentos do planejamento ainda não enviados<br>
+**Data e hora UTC:** 2026-11-29T15:52:00Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+----------------------------------------------------------------------
+RESULTADO: 6 passo(s), todos OK.
+```
+
+**Leitura do resultado:** Resultado da verificação local do backend antes do envio. Integração e testes de ponta a ponta não foram executados.

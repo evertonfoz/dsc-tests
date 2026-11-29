@@ -1,0 +1,12 @@
+**O que foi executado:** `method/scripts/check-state.sh docs/uc/uc18/state.yaml --remote`, em `celilac-backend/`<br>
+**Data e hora UTC:** 2026-11-29T15:47:52Z<br>
+**Commit de base:** 4a20d921fa62ae19b4a8d499c83143416a6c7213<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+
+OK: docs/uc/uc18/state.yaml válido (local + GitHub).
+```
+
+**Leitura do resultado:** O estado confere com as issues do GitHub. Os números dos adaptadores estão em comentário e não são conferidos pelo validador.
