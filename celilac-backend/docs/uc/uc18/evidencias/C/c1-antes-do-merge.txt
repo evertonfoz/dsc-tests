@@ -1,0 +1,25 @@
+**O que foi executado:** Conferência do PR #211 antes da integração.<br>
+**Data e hora UTC:** 2026-11-29T23:33:47Z<br>
+**Commit de base:** fb457b34382d443234e0b6b65ca6e068fbf33384<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 211
+PR #211: OPEN, rascunho=false, feature/uc18-c1-adaptador-web -> main, ponta fb457b3, MERGEABLE/CLEAN, 30 arquivos +1309 -7, revisões registradas no GitHub: 0, comentários: 0, issues que o merge fecharia: 0
+
+$ gh pr checks 211
+GitGuardian Security Checks: pass (12s)
+Integração e E2E (PostgreSQL de testes): pass (41s)
+Qualidade (lint, build, testes rápidos, método): pass (24s)
+Smoke do Docker Compose (API + banco + run-checks): pass (1m8s)
+
+$ main, branch e configuração
+origin/main: 476a0d0
+base comum com a branch: 476a0d0
+ponta remota da branch: fb457b3
+apagar a branch automaticamente depois do merge: false
+#196: OPEN
+```
+
+**Leitura do resultado:** PR aberto, pronto, integrável, com as quatro verificações aprovadas na ponta `fb457b3`. A `main` não mudou desde a partida da branch, o merge não fecha issue nem apaga a branch, e não há revisão registrada no GitHub: a revisão é a declarada por `evertonfoz` ao autorizar a integração.
