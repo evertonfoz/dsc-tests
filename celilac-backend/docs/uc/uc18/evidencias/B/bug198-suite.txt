@@ -1,0 +1,29 @@
+**O que foi executado:** regressão da correção da issue #198: verificação local completa, com integração e ponta a ponta no banco temporário nº 4<br>
+**Data e hora UTC:** 2026-11-29T21:57:17Z<br>
+**Commit de base:** b3bf586ae4b89bbe2d0a7ca4ebba27fd4f7f7bdd<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git status --short celilac-backend/src celilac-backend/test
+(nenhuma linha acima: código igual ao do commit b3bf586)
+
+(conexão: banco de testes na porta local 5448; senha pelo ambiente, não exibida)
+$ (cd celilac-backend && scripts/verify.sh --completo)
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (2s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[07] Banco de testes acessível                                 OK    (0s)
+[08] Integração (banco real de testes)                        OK    (1s)
+[09] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (1s)
+----------------------------------------------------------------------
+RESULTADO: 9 passo(s), todos OK.
+código de saída do verify.sh: 0
+```
+
+**Leitura do resultado:** verificação local completa com os 9 passos aprovados no commit da correção, incluindo integração e ponta a ponta no banco temporário. A ponta a ponta e os testes rápidos excluem as falhas conhecidas (ADR-001).

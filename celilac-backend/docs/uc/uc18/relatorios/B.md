@@ -197,6 +197,20 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 - *Executado nesta fase:* PR #208 integrado no commit `fa273df`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 113 testes. Branch mantida.
 - *Executado nesta fase:* #186 encerrada como concluída, com comentário que liga o PR, a ADR e as evidências, e movida para `Done`. **F05 concluída.** Com ela, as sete fatias do serviço de login (F01 a F05, F13 e F14) estão integradas.
 
+### 2.9. Bug anterior ao UC18 — teste de integração dependente da ordem (#198)
+Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem correção e, depois dela, a correção proposta, com o reinício do contêiner temporário.
+
+- *Executado nesta fase:* contêiner temporário novo de PostgreSQL, em memória e sem volume, exclusivo deste trabalho.
+- *Executado nesta fase:* **bug reproduzido.** Em banco novo, a integração passou (24 testes). Depois do teste de ponta a ponta, ela falhou duas vezes seguidas no teste do CA11 do UC13 (23 aprovados, 1 falha).
+- *Executado nesta fase:* causa confirmada pela tabela de *migrations*: o teste desfaz a última registrada, que passa a ser a de pedidos, e a fonte de dados da integração não a conhece.
+- O passo de ponta a ponta rodou sem a exclusão das falhas conhecidas; a única falha dele é a prevista na ADR-001.
+- *Aguardando evidência:* que a *migration* de usuários provoque a mesma falha em banco novo é dedução, não testada.
+- **Correção, somente no teste** (commit `b3bf586`): o teste do CA11 do UC13 executa o desfazer e o refazer da própria *migration*, dentro de uma transação, em vez de desfazer a última registrada.
+- *Executado nesta fase:* no banco em que a falha ocorria, a integração passou duas vezes. Em banco novo, depois do reinício do contêiner temporário nº 4, passaram cinco execuções alternadas de integração e ponta a ponta.
+- *Executado nesta fase:* **prova por mutação**, com duas mudanças temporárias na *migration* (sem remover e sem recriar a coluna), ambas acusadas pelo teste e desfeitas; a coluna continuou no banco depois de cada falha.
+- *Executado nesta fase:* verificação local completa com 9 passos aprovados.
+- **Limite:** o teste deixa de exercitar o mecanismo que desfaz a última *migration* registrada; continua conferindo que a do UC13 pode ser desfeita e refeita sem perder produtos.
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -282,6 +296,12 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 80 | F05: conferência do PR #208 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-antes-do-merge.txt` |
 | 81 | F05: integração do PR #208, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-integracao.txt` |
 | 82 | F05: encerramento da #186 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f05-encerramento.txt` |
+| 83 | #198: contêiner temporário para a reprodução | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-conteiner.txt` |
+| 84 | #198: reprodução e causa | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-reproducao.txt` |
+| 85 | #198: correção conferida no banco em que a falha ocorria | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-correcao.txt` |
+| 86 | #198: correção conferida em banco novo, com repetições | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-banco-novo.txt` |
+| 87 | #198: prova por mutação do teste corrigido | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-mutacao.txt` |
+| 88 | #198: verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug198-suite.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

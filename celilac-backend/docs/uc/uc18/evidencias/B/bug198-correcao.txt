@@ -1,0 +1,92 @@
+**O que foi executado:** correção da issue #198, ainda sem commit: integração executada duas vezes no banco em que a falha ocorria<br>
+**Data e hora UTC:** 2026-11-29T21:54:47Z<br>
+**Commit de base:** c2b1c9c0020d25ab67cae0d374b097e4cf0277cf<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+(conexão: banco de testes na porta local 5448; senha pelo ambiente, não exibida)
+$ git diff -- (teste)
+diff --git a/celilac-backend/src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts b/celilac-backend/src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts
+index 6903e4b..6f7e1d7 100644
+--- a/celilac-backend/src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts
++++ b/celilac-backend/src/infrastructure/persistence/products/typeorm-products.repository.postgres.spec.ts
+@@ -1,6 +1,7 @@
+ import { randomUUID } from 'node:crypto';
+ import { DataSource, type Repository } from 'typeorm';
+ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
++import { AddDeletedAtToProducts1794342000000 } from '../../../database/migrations/1794342000000-AddDeletedAtToProducts.js';
+ import { createTestDataSource } from '../../../database/test-data-source.js';
+ import { Product } from '../../../modules/products/entities/product.entity.js';
+ import { InMemoryProductsRepository } from '../../../modules/products/repositories/in-memory-products.repository.js';
+@@ -199,24 +200,35 @@ describe('TypeOrmProductsRepository — persistência real no PostgreSQL', () =>
+     const productId = randomUUID();
+     await repository.save(new Product(productId, 'Produto anterior'));
+
++    // A migration do UC13 é executada diretamente: a última registrada no banco
++    // pode ser outra, conforme a ordem das execuções (#198).
++    const migration = new AddDeletedAtToProducts1794342000000();
++    const queryRunner = dataSource.createQueryRunner();
+     const columnExists = async (): Promise<boolean> => {
+-      const rows = await dataSource.query<unknown[]>(
++      const rows = (await queryRunner.query(
+         `SELECT 1 FROM information_schema.columns
+          WHERE table_schema = 'products' AND table_name = 'products' AND column_name = 'deletedAt'`,
+-      );
++      )) as unknown[];
+       return rows.length === 1;
+     };
+
+-    expect(await columnExists()).toBe(true);
+     try {
++      expect(await columnExists()).toBe(true);
+       // Banco de testes validado em beforeAll (TEST_DB_ALLOW_DESTRUCTIVE=true).
+-      await dataSource.undoLastMigration();
++      // Em transação: se algo falhar, o banco volta ao estado anterior.
++      await queryRunner.startTransaction();
++      await migration.down(queryRunner);
+       expect(await columnExists()).toBe(false);
++      await migration.up(queryRunner);
++      expect(await columnExists()).toBe(true);
++      await queryRunner.commitTransaction();
+     } finally {
+-      await dataSource.runMigrations();
++      if (queryRunner.isTransactionActive) {
++        await queryRunner.rollbackTransaction();
++      }
++      await queryRunner.release();
+     }
+
+-    expect(await columnExists()).toBe(true);
+     const rows = await dataSource.query<Array<{ deletedAt: Date | null }>>(
+       'SELECT "deletedAt" FROM "products"."products" WHERE "productId" = $1',
+       [productId],
+
+===== Banco que já recebeu as migrations de pedidos (onde a falha ocorria)
+$ tabela de migrations
+migrations
+1|CreateProductsTable1794255600000
+3|AddDeletedAtToProducts1794342000000
+4|EnableUuidOssp1792519198707
+5|CreateOrders1792519198708
+
+$ pnpm test:integration
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+código de saída: 0
+
+$ pnpm test:integration
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+código de saída: 0
+
+$ tabela de migrations (esperado: igual à de antes)
+migrations
+1|CreateProductsTable1794255600000
+3|AddDeletedAtToProducts1794342000000
+4|EnableUuidOssp1792519198707
+5|CreateOrders1792519198708
+resumo dos códigos: 0 0
+```
+
+**Leitura do resultado:** no banco que já tinha as migrations de pedidos, onde o teste falhava, a integração passou nas duas execuções, com 24 testes, e a tabela de migrations ficou igual. O código ainda não estava commitado.
