@@ -7,6 +7,7 @@ import {
   type MockInstance,
   vi,
 } from 'vitest';
+import { InvalidCredentialsException } from '../../../common/exceptions/invalid-credentials.exception.js';
 import { InvalidLoginDataException } from '../../../common/exceptions/invalid-login-data.exception.js';
 import { User } from '../entities/user.entity.js';
 import { InMemoryUsersRepository } from '../repositories/in-memory-users.repository.js';
@@ -123,4 +124,17 @@ describe('UC18 — AuthService.login', () => {
       expect(findByEmail).toHaveBeenCalledOnce();
     },
   );
+
+  it('should reject the login when the password is wrong (CA03)', async () => {
+    verify.mockResolvedValue(false);
+
+    const result = service.login({
+      email: 'pessoa@exemplo.com',
+      password: PASSWORD,
+    });
+
+    await expect(result).rejects.toBeInstanceOf(InvalidCredentialsException);
+    await expect(result).rejects.toThrow('Invalid email or password.');
+    expect(issue).not.toHaveBeenCalled();
+  });
 });

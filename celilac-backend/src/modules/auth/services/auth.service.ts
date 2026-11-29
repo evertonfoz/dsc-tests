@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { InvalidCredentialsException } from '../../../common/exceptions/invalid-credentials.exception.js';
 import { InvalidLoginDataException } from '../../../common/exceptions/invalid-login-data.exception.js';
 import { UserRole } from '../entities/user.entity.js';
 import {
@@ -45,9 +46,16 @@ export class AuthService {
   async login(command: LoginCommand): Promise<LoginResult> {
     this.assertValidCommand(command);
 
-    // E-mail inexistente (F04) e senha errada (F03) ainda não são tratados.
+    // E-mail inexistente (F04) ainda não é tratado.
     const user = (await this.usersRepository.findByEmail(command.email))!;
-    await this.passwordVerifier.verify(command.password, user.passwordHash);
+    const passwordMatches = await this.passwordVerifier.verify(
+      command.password,
+      user.passwordHash,
+    );
+
+    if (!passwordMatches) {
+      throw new InvalidCredentialsException();
+    }
 
     const accessToken = await this.tokenIssuer.issue({
       sub: user.id,

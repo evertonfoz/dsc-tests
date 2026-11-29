@@ -1,0 +1,31 @@
+**O que foi executado:** conferência, somente em leitura, depois do envio do GREEN, da atualização da descrição, da marcação do PR #205 como pronto e da mudança da #183, autorizados por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:34:07Z<br>
+**Commit de base:** c3550d12e04c75a0c7a30d5376162c8aee794f4e<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --format=... origin/main..origin/feature/uc18-f03-senha-errada
+48f5092 docs(uc18): registra o merge e o encerramento da F14 (refs #182)
+004b8d7 test(auth): login com senha errada é recusado (refs #183)
+c3550d1 feat(auth): recusa o login quando a senha não confere (refs #183)
+
+$ gh run view 46307075536  (CI no commit do GREEN)
+c3550d1: completed, success
+  Integração e E2E (PostgreSQL de testes): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Qualidade (lint, build, testes rápidos, método): success
+
+$ gh api .../check-runs  (GitGuardian no commit do GREEN)
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ gh pr view 205
+PR #205: OPEN, rascunho=false, ponta c3550d1, MERGEABLE/CLEAN, revisões registradas: 0, issues que o merge fecharia: 0
+linha de situação na descrição (atualizada): **Situação: pronto para revisão**, com o RED (teste falhando) e o GREEN (código mínimo para passar) em commits separados.
+
+$ gh api graphql  (estado da #183 no Project)
+#183: OPEN
+Project #8: In Review
+```
+
+**Leitura do resultado:** GREEN enviado, CI com os três jobs aprovados e GitGuardian sem segredos. Descrição atualizada, PR #205 pronto para revisão e sem conflito; #183 em `In Review`. Não houve merge.

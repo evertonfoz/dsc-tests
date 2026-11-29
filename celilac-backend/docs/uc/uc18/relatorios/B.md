@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (em revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (em revisão) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -96,6 +96,29 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | CA19, RN05 e FA03, na API | `should reject the login without querying users when a field is too long (CA19)`, 2 casos | passa; teve RED; a conferência de consulta foi provada por mutação |
 | CA19, valores no limite | `should accept a field when its length is at the limit (CA19)`, 3 casos | passa; **não teve RED** (caracterização); provado por mutação |
 
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #204 e autorizou a integração e o encerramento da #182 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* PR #204 integrado no commit `00c952e`; CI da `main` com os três jobs aprovados e verificação local rápida com 6 passos aprovados e 109 testes. Branch mantida.
+- *Executado nesta fase:* #182 encerrada como concluída, com comentário que liga o PR e as evidências, e movida para `Done`. **F14 concluída.**
+
+### 2.5. F03 — senha errada (#183)
+Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o teste e o erro apresentados antes. A continuação, do GREEN até a revisão, foi autorizada depois do RED.
+
+- *Executado nesta fase:* **RED** com o teste `should reject the login when the password is wrong (CA03)`. Rodaram 110 testes: 109 passaram e 1 falhou pelo comportamento ausente: o serviço aceitava o login mesmo quando a conferência de senha o recusava. Análise estática e compilação passaram.
+- A mensagem do erro e a conferência de que nenhum token é emitido vêm depois da primeira no teste e **não foram alcançadas no RED**; precisam ser conferidas no GREEN.
+- Antes do teste entrou somente a classe `InvalidCredentialsException` (nome e mensagem da ADR-016), sem uso no serviço (commit `004b8d7`, junto do teste).
+- O teste usa a mesma senha fictícia dos demais, com a conferência simulada respondendo que ela não confere; não entrou valor fictício novo.
+- *Executado nesta fase:* PR #205 em rascunho, com a CI vermelha no job de qualidade pelo mesmo teste, GitGuardian sem segredos e #183 em `In Progress`.
+- *Executado nesta fase:* **GREEN** com a recusa quando a senha não confere, antes da emissão do token, sem mudança no teste: 110 testes aprovados (commit `c3550d1`).
+- *Executado nesta fase:* **prova por mutação** das conferências não alcançadas no RED, com duas mudanças temporárias, desfeitas e não commitadas: emitir o token antes de recusar derrubou a conferência de que nenhum token é emitido; trocar a mensagem derrubou a conferência da mensagem.
+- **Sem REFACTOR:** a condição nova é curta, e a F04 ainda vai alterar este trecho.
+- *Executado nesta fase:* regressão pela verificação local rápida (6 de 6) e CI do backend verde no commit `c3550d1`; GitGuardian sem segredos.
+- *Executado nesta fase:* descrição do PR #205 atualizada, PR marcado como pronto e #183 em `In Review`. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Estado intermediário:** o e-mail inexistente (F04) ainda termina em erro não tratado; até a F04, a RN02 (mesma resposta para senha errada e e-mail inexistente) **não está cumprida**. Nenhuma rota chega a esse serviço.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA03, RF05 e FA02, na API, para a senha errada; RN02 em parte | `should reject the login when the password is wrong (CA03)` | passa; teve RED; mensagem e ausência de token provadas por mutação |
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -136,6 +159,15 @@ Início autorizado por `evertonfoz` em 2026-11-29, até o RED, com a frase, o te
 | 35 | F14: prova por mutação dos limites e da ordem | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-mutacao.txt` |
 | 36 | F14: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-suite.txt` |
 | 37 | F14: CI verde, descrição atualizada, PR pronto e #182 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-green-publicacao.txt` |
+| 38 | F14: conferência do PR #204 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-antes-do-merge.txt` |
+| 39 | F14: integração do PR #204, CI da `main` e verificação local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-integracao.txt` |
+| 40 | F14: encerramento da #182 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f14-encerramento.txt` |
+| 41 | F03: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-red.txt` |
+| 42 | F03: PR #205 em rascunho, CI vermelha pelo RED e #183 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-red-publicacao.txt` |
+| 43 | F03: GREEN | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-green.txt` |
+| 44 | F03: prova por mutação da mensagem e da ausência de token | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-mutacao.txt` |
+| 45 | F03: regressão pela verificação local rápida | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-suite.txt` |
+| 46 | F03: CI verde, descrição atualizada, PR pronto e #183 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f03-green-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

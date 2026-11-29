@@ -1,0 +1,30 @@
+**O que foi executado:** conferência, somente em leitura, do PR #204 antes da integração autorizada por evertonfoz<br>
+**Data e hora UTC:** 2026-11-29T20:22:39Z<br>
+**Commit de base:** 9e9d62cc69dc83914c64c9a074413e3e41ac6648<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 204
+PR #204: OPEN, rascunho=false, feature/uc18-f14-campo-longo -> main, ponta 9e9d62c, MERGEABLE/CLEAN, 14 arquivos +613 -13, revisões registradas no GitHub: 0, issues que o merge fecharia: 0
+linha de situação da descrição: **Situação: pronto para revisão**, com o RED (teste falhando), o GREEN (código mínimo para passar) e o REFACTOR (melhoria sem mudar o comportamento) em commits separados.
+
+$ gh pr checks 204
+GitGuardian Security Checks: pass (1s)
+Integração e E2E (PostgreSQL de testes): pass (41s)
+Qualidade (lint, build, testes rápidos, método): pass (26s)
+Smoke do Docker Compose (API + banco + run-checks): pass (1m2s)
+
+$ gh run view 46305959568  (CI na ponta do PR)
+9e9d62c: completed, success
+GitGuardian Security Checks: success, título: No secrets detected ✅
+
+$ main, branch e configuração
+origin/main: 0a3508d
+base comum com a branch: 0a3508d
+ponta remota da branch: 9e9d62c
+apagar a branch automaticamente depois do merge: false
+#182: OPEN
+```
+
+**Leitura do resultado:** PR verde e sem conflito, com a branch em dia com a `main`; o merge não fecha issue nem apaga a branch. A revisão foi declarada por `evertonfoz` na autorização; não há revisão registrada no GitHub, e em modo solo ela não é independente.
