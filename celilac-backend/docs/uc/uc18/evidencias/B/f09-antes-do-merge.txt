@@ -1,0 +1,44 @@
+**O que foi executado:** F09: conferência do PR #218 antes do merge.<br>
+**Data e hora UTC:** 2026-11-30T15:41:06Z<br>
+**Commit de base:** f56156e40b47e2135e70f54f330cec3b79cfd33f<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 218
+PR #218: OPEN, rascunho=false, feature/uc18-f09-botao-bloqueado -> main, ponta f56156e, MERGEABLE/CLEAN, 13 arquivos +721 -32, revisões registradas no GitHub: 0, comentários: 0, issues que o merge fecharia: 0
+
+$ gh pr checks 218
+GitGuardian Security Checks: pass (1s)
+Integração e E2E (PostgreSQL de testes): pass (43s)
+Qualidade (lint, build, testes rápidos, método): pass (26s)
+Smoke do Docker Compose (API + banco + run-checks): pass (58s)
+
+$ main, branch e configuração
+origin/main: 43838c1
+base comum com a branch: 43838c1
+ponta remota da branch: f56156e | ponta local: f56156e
+apagar a branch automaticamente depois do merge: false
+#191: OPEN
+
+pasta de trabalho separada em f56156e, sem arquivo .env: não existe
+$ scripts/verify.sh  (celilac-frontend, na ponta da branch, antes da integração; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  24 passed (24)
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** o PR #218 está aberto, fora de rascunho, integrável, com as quatro verificações do GitHub aprovadas, sem revisão registrada e sem issue que o merge fecharia. A `main` continua em 43838c1, a mesma base da branch. A verificação local do frontend passou nos 7 passos, com 24 testes, na ponta da branch, em uma cópia limpa sem arquivo `.env`. A CI não executa o frontend (ADR-007).

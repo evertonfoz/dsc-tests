@@ -276,3 +276,57 @@ describe('UC18 — botão durante o envio (F09)', () => {
     expect(button).toHaveTextContent(/^Entrar$/);
   });
 });
+
+describe('UC18 — limpeza do erro no novo envio (F11)', () => {
+  const transport = fakeTransport();
+
+  // Gerada na execução, para não haver senha escrita no código.
+  const filled = crypto.randomUUID();
+
+  // Cada função leva a tela a uma mensagem de erro, com os dois campos prontos para um novo envio.
+  async function reachRefusal() {
+    transport.mockImplementationOnce(failWith(401));
+    const user = await fillAndSubmit('pessoa@exemplo.com', filled);
+    await screen.findByText('E-mail ou senha inválidos');
+    return user;
+  }
+
+  async function reachBlankFields() {
+    const user = await fillAndSubmit('', '');
+    await user.type(screen.getByLabelText('E-mail'), 'pessoa@exemplo.com');
+    await user.type(screen.getByLabelText('Senha'), filled);
+    return user;
+  }
+
+  it.each([
+    ['depois da recusa', reachRefusal, 'E-mail ou senha inválidos'],
+    ['depois do aviso de campos obrigatórios', reachBlankFields, 'Preencha todos os campos'],
+  ])(
+    'should clear the previous error when the form is submitted again (CA11): %s',
+    async (_case, reachError, message) => {
+      const user = await reachError();
+      expect(screen.getByText(message)).toBeInTheDocument();
+      const held = holdUntilReleased(succeedWith());
+      transport.mockImplementationOnce(held.adapter);
+
+      await user.click(screen.getByRole('button', { name: 'Entrar' }));
+
+      // Some já no envio, antes de qualquer resposta.
+      expect.soft(screen.queryByText(message)).not.toBeInTheDocument();
+
+      held.release();
+
+      await waitFor(() => expect(screen.getByRole('button')).toBeEnabled());
+      expect.soft(screen.queryByText(message)).not.toBeInTheDocument();
+    },
+  );
+
+  it('should keep the error while the form is not submitted again (CA11)', async () => {
+    const user = await reachRefusal();
+
+    await user.type(screen.getByLabelText('E-mail'), 'x');
+    await user.type(screen.getByLabelText('Senha'), 'x');
+
+    expect(screen.getByText('E-mail ou senha inválidos')).toBeInTheDocument();
+  });
+});

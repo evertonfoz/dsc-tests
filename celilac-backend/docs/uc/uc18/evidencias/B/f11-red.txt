@@ -1,0 +1,44 @@
+**O que foi executado:** F11: RED local.<br>
+**Data e hora UTC:** 2026-11-30T15:47:09Z<br>
+**Commit de base:** 2f6c2bbccfd99eba4b85cd974884fb2dc3bf9324<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short .
+2f6c2bb test(login): novo envio limpa o erro anterior, ainda falhando (refs #192)
+
+$ pnpm exec vitest run --reporter=json   (resumo por teste e por conferência)
+testes: 27 | aprovados: 25 | falharam: 2
+
+× should clear the previous error when the form is submitted again (CA11): depois da recusa
+    Error: expect(element).not.toBeInTheDocument() expected document not to contain element, found <p class="error"
+    Error: expect(element).not.toBeInTheDocument() expected document not to contain element, found <p class="error"
+× should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    Error: expect(element).not.toBeInTheDocument() expected document not to contain element, found <p class="error"
+    Error: expect(element).not.toBeInTheDocument() expected document not to contain element, found <p class="error"
+
+testes do CA11:
+FALHOU  should clear the previous error when the form is submitted again (CA11): depois da recusa
+FALHOU  should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+passou  should keep the error while the form is not submitted again (CA11)
+código de saída: 1
+
+$ pnpm test   (somente totais e erros não tratados)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Test Files  1 failed | 3 passed (4)
+Tests  2 failed | 25 passed (27)
+linhas sobre erros não tratados: 0
+
+$ pnpm lint
+$ oxlint
+código de saída: 0
+
+$ pnpm build
+
+✓ built in 70ms
+código de saída: 0
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** RED válido: rodaram 27 testes, 25 passaram e os 2 casos da limpeza do erro falharam por asserção, sem erros não tratados: depois da recusa e depois do aviso de campos obrigatórios, a mensagem continua na tela no novo envio e depois da resposta. O teste que exige a mensagem enquanto não há novo envio passa de primeira: é caracterização, a validar por mutação. Análise estática e compilação passaram.

@@ -13,6 +13,8 @@ export function LoginPage() {
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     // Sem isto, o navegador recarregaria a página (CA06).
     event.preventDefault();
+    // Um novo envio apaga o erro anterior (CA11).
+    setErrorMessage('');
     // Vazio ou só com espaços: nada é enviado (CA07). A senha não é alterada (RN01).
     if (!email.trim() || !password.trim()) {
       setErrorMessage('Preencha todos os campos');
