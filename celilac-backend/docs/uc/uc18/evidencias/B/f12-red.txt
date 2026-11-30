@@ -1,0 +1,50 @@
+**O que foi executado:** F12: RED local e conferência do teste que passa de primeira.<br>
+**Data e hora UTC:** 2026-11-30T12:02:53Z<br>
+**Commit de base:** dd0fd0e373375c7d0286f4b3a669e8759a86ecdc<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short .
+dd0fd0e test(login): a resposta do login vai ao console só em desenvolvimento (refs #188)
+
+$ pnpm test  (linhas de código-fonte e valores gerados omitidos)
+ ❯ src/pages/LoginPage.test.tsx (4 tests | 1 failed) 362ms
+   ❯ UC18 — resposta do login no console (F12) (2)
+     × should write the login response to the console when running in development (CA17) 110ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/LoginPage.test.tsx > UC18 — resposta do login no console (F12) > should write the login response to the console when running in development (CA17)
+AssertionError: expected [] to deep equally contain { …(2) }
+ ❯ src/pages/LoginPage.test.tsx:127:23
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 9 passed (10)
+código de saída: 1
+
+$ pnpm lint
+$ oxlint
+código de saída: 0
+
+$ pnpm build
+
+✓ built in 72ms
+código de saída: 0
+
+== o segundo teste passa de primeira: quebras temporárias na tela, desfeitas e não commitadas
+
+quebra A: a tela escreve a resposta inteira, em qualquer ambiente
+  × should not write the login response when running outside development (CA17) 111ms
+  Tests  1 failed | 9 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  segundo teste acusou: sim
+
+quebra B: a tela escreve só o token, em qualquer ambiente, por outro método
+  × should write the login response to the console when running in development (CA17) 115ms
+  × should not write the login response when running outside development (CA17) 106ms
+  Tests  2 failed | 8 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+  segundo teste acusou: sim
+
+restaurado; arquivos alterados em src: 0
+```
+
+**Leitura do resultado:** RED válido: rodaram 10 testes, 9 passaram e 1 falhou por asserção, porque a tela não escreve nada no console. Análise estática e compilação passaram. O teste de fora do desenvolvimento passa de primeira: é caracterização, não RED. Duas quebras temporárias, desfeitas e não commitadas, mostraram que ele acusa a escrita indevida.

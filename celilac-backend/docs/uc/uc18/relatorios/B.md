@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (pronto para revisão) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -253,7 +253,35 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - **Não houve RED** nem REFACTOR. A correção foi validada por **mutação**: em cópia sem `.env`, o cliente sem endereço base, a variável lida com outro nome e a retirada do endereço da configuração são acusados.
 - *Executado nesta fase:* com um `.env` temporário de outro valor, só na cópia separada, os testes usaram o endereço fictício; o build não incluiu esse endereço.
 - *Executado nesta fase:* verificação local do frontend com 7 passos aprovados e 8 testes.
-- *Executado nesta fase:* PR #214 aberto, com a CI do backend (que não executa o frontend) e o GitGuardian aprovados. Aguarda revisão de `evertonfoz`; não foi integrado.
+- *Executado nesta fase:* PR #214 aberto, com a CI do backend (que não executa o frontend) e o GitGuardian aprovados.
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #214 e autorizou a integração e o encerramento da #213 em 2026-11-30. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* antes da integração, verificações do PR aprovadas e verificação local do frontend na branch com os 7 passos aprovados.
+- *Executado nesta fase:* PR #214 integrado no commit `8c47dcd`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 8 testes; a quebra do bug, repetida e desfeita, foi acusada. A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
+- *Executado nesta fase:* #213 encerrada como concluída, com comentário. **Bug corrigido antes da F12.**
+
+### 2.12. F12 — resposta do login no console (#188)
+`evertonfoz` autorizou o início, até o RED, em 2026-11-30.
+
+> Dado um login aceito, quando a tela recebe a resposta, então ela aparece no console somente em desenvolvimento.
+
+- *Executado nesta fase:* branch criada a partir da `main` (`8c47dcd`), #188 em `In Progress` e verificação local do frontend na `main` com 7 passos aprovados e 8 testes.
+- *Executado nesta fase:* **RED** com o teste `should write the login response to the console when running in development (CA17)`. Rodaram 10 testes: 9 passaram e 1 falhou por asserção, porque a tela não escreve no console. Análise estática e compilação passaram (commit `dd0fd0e`).
+- O teste `should not write the login response when running outside development (CA17)` **passa de primeira**: é caracterização, não RED. *Executado nesta fase:* duas quebras temporárias na tela (escrever a resposta inteira e escrever só o token, em qualquer ambiente) foram acusadas por ele e desfeitas.
+- Os testes trocam o transporte do cliente HTTP e os métodos do console; nenhuma requisição sai da máquina. O token é gerado na execução e as evidências omitem os valores gerados.
+- *Executado nesta fase:* PR #215 em rascunho, com o GitGuardian sem segredos. A CI do backend passou, mas não executa o frontend (ADR-007).
+- `evertonfoz` autorizou a continuação, do GREEN até a revisão, em 2026-11-30.
+- *Executado nesta fase:* **GREEN** — a tela escreve a resposta no console somente em desenvolvimento. Testes sem mudança: 10 aprovados; análise estática e compilação sem erro (commit `e4be03e`).
+- **REFACTOR:** não houve. A troca do transporte se repete nos testes da F06 e da F12; extrair a parte comum fica para quando um terceiro teste precisar.
+- *Executado nesta fase:* **prova por mutação**, com 7 mudanças temporárias, desfeitas e não commitadas, todas acusadas pelo teste esperado do CA17.
+- *Executado nesta fase:* conferência em um navegador sem janela, com API falsa e dados fictícios: no servidor de desenvolvimento a resposta apareceu no console; na versão de produção nada foi escrito. Um controle, com a condição retirada temporariamente, mostrou que a conferência enxerga a escrita na versão de produção.
+- *Executado nesta fase:* verificação local do frontend na branch, com 7 passos aprovados e 10 testes.
+- *Executado nesta fase:* PR #215 marcado como pronto e #188 em `In Review`, com o GitGuardian sem segredos. Aguarda revisão de `evertonfoz`; não foi integrado.
+- *Aguardando evidência:* a conferência contra a API real.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA17, em desenvolvimento | `should write the login response to the console when running in development (CA17)` | passa; teve RED |
+| CA17, fora do desenvolvimento | `should not write the login response when running outside development (CA17)` | passa; caracterização, validada por mutação |
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -364,6 +392,16 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 104 | Bug #213: prova da correção por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-mutacao.txt` |
 | 105 | Bug #213: verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-suite.txt` |
 | 106 | Bug #213: issue, envio e PR #214 pronto para revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-publicacao.txt` |
+| 107 | Bug #213: conferência do PR #214 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-antes-do-merge.txt` |
+| 108 | Bug #213: integração do PR #214, CI da `main` e verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-integracao.txt` |
+| 109 | Bug #213: encerramento da #213 | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-encerramento.txt` |
+| 110 | F12: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-inicio.txt` |
+| 111 | F12: RED local e conferência do teste que passa de primeira | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-red.txt` |
+| 112 | F12: PR #215 em rascunho e #188 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-red-publicacao.txt` |
+| 113 | F12: prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-mutacao.txt` |
+| 114 | F12: console em desenvolvimento e na versão de produção | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-producao.txt` |
+| 115 | F12: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-suite.txt` |
+| 116 | F12: PR #215 pronto para revisão e #188 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-green-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -384,7 +422,7 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados. Aplicado na evidência da conferência acrescentada na F13.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado.
-- Achado da F06, a decidir: o teste do CA06 só acusa o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` está definida (evidência 101). Correção proposta no bug #213, ainda não integrada (§2.11).
+- Achado da F06, resolvido: o teste do CA06 só acusava o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` estava definida (evidência 101). Corrigido no bug #213, integrado no commit `8c47dcd` (§2.11).
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.
 - Revisão em modo solo não é revisão independente.

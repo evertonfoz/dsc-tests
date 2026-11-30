@@ -1,0 +1,30 @@
+**O que foi executado:** F12: o que a tela escreve no console em desenvolvimento e na versão de produção.<br>
+**Data e hora UTC:** 2026-11-30T12:33:20Z<br>
+**Commit de base:** e4be03edb6cd8801eb3e7def8061bebbb60a1e8f<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+pasta de trabalho separada em e4be03e, sem arquivo .env: não existe
+navegador sem janela; API falsa, local, com dados fictícios; valores da resposta não são impressos
+
+1. servidor de desenvolvimento
+  pedidos de login recebidos pela API falsa: 1
+  mensagens no console durante o login: 1 | com dados da resposta: 1 (tipo: log; resposta completa: sim)
+  esperado: resposta presente | como esperado
+
+2. versão de produção
+  pedidos de login recebidos pela API falsa: 1
+  mensagens no console durante o login: 0 | com dados da resposta: 0
+  esperado: resposta ausente | como esperado
+
+3. controle: versão de produção com a condição retirada, temporariamente
+  pedidos de login recebidos pela API falsa: 1
+  mensagens no console durante o login: 1 | com dados da resposta: 1 (tipo: log; resposta completa: sim)
+  esperado: resposta presente | como esperado
+
+cenários como esperado: 3 de 3
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Em um navegador sem janela, com API falsa: no servidor de desenvolvimento a resposta apareceu no console; na versão de produção, o login foi pedido e nada foi escrito. O controle, com a condição retirada, mostrou que a conferência enxerga a escrita na versão de produção. A API real não foi usada.

@@ -1,0 +1,41 @@
+**O que foi executado:** F12: verificação local do frontend na branch.<br>
+**Data e hora UTC:** 2026-11-30T12:33:43Z<br>
+**Commit de base:** e4be03edb6cd8801eb3e7def8061bebbb60a1e8f<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1
+e4be03e feat(login): a resposta do login vai ao console só em desenvolvimento (refs #188)
+pasta de trabalho separada, sem arquivo .env: não existe
+origin/main: 8c47dcd | base comum com a branch: 8c47dcd
+
+$ git diff --stat dd0fd0e..HEAD -- src  (o GREEN não muda testes)
+ celilac-frontend/src/pages/LoginPage.tsx | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+$ scripts/verify.sh  (celilac-frontend, na branch atualizada com a main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  10 passed (10)
+
+$ git diff --numstat origin/main...HEAD -- . (somente o frontend)
+70	1	celilac-frontend/src/pages/LoginPage.test.tsx
+6	1	celilac-frontend/src/pages/LoginPage.tsx
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Verificação local do frontend aprovada nos 7 passos, com 10 testes, em cópia sem `.env`, na branch atualizada com a `main`. Desde o RED, somente a tela mudou.

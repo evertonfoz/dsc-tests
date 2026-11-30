@@ -1,0 +1,34 @@
+**O que foi executado:** F12: início da fatia e verificação local do frontend na main.<br>
+**Data e hora UTC:** 2026-11-30T12:02:09Z<br>
+**Commit de base:** 574c8d1d75c2c31c0415468674c490622554aabe<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ branch da fatia, criada a partir da main
+branch: feature/uc18-f12-resposta-no-console | origin/main: 8c47dcd | base comum: 8c47dcd
+574c8d1 docs(uc18): registra o merge e o encerramento do bug #213 (refs #188)
+
+#188: OPEN CeliLac — UC18 Entrar com e-mail e senha: In Progress
+
+pasta de trabalho separada em 8c47dcd, sem arquivo .env: não existe
+$ scripts/verify.sh  (celilac-frontend, na main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Branch criada a partir da `main` (`8c47dcd`), com somente o commit dos registros, e #188 em `In Progress`. A verificação local do frontend na `main` passou nos 7 passos, com 8 testes, em cópia sem `.env`.
