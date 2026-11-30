@@ -10,7 +10,7 @@
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
 | Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (pronto para revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f` |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -306,8 +306,11 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* **prova por mutação, segunda rodada**: 29 detectadas e a equivalente. A rodada repete as quebras das fatias F06 e F12, e mostra que o REFACTOR não enfraqueceu os testes delas.
 - *Executado nesta fase:* verificação local do frontend na branch, com 7 passos aprovados e 16 testes.
 - *Executado nesta fase:* PR #216 marcado como pronto e #189 em `In Review`, com o GitGuardian sem segredos. Aguarda revisão de `evertonfoz`; não foi integrado.
+- **Estilo do aviso:** `evertonfoz` autorizou, em 2026-11-30, incluir na F07 o estilo que o material de origem pede para a mensagem de erro.
+- *Executado nesta fase:* classe `error` e regra no arquivo de estilos (commit `a38bf60`). Em um navegador sem janela, na versão de produção, a conferência falhou antes do estilo e passou com ele: cor `#dc2626`, negrito 600, sem margem e logo acima do botão ([captura](../evidencias/B/f07-estilo.png)). Não há teste automatizado da aparência.
+- *Executado nesta fase:* verificação local do frontend repetida, com 7 passos aprovados e 16 testes.
 - **Limite até a F11:** depois do aviso, um novo envio com os campos preenchidos não o retira da tela.
-- *Aguardando evidência:* a conferência em navegador e contra a API real.
+- *Aguardando evidência:* a conferência contra a API real.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -443,6 +446,9 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 124 | F07: prova por mutação, depois do teste acrescentado | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-mutacao.txt` |
 | 125 | F07: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-suite.txt` |
 | 126 | F07: PR #216 pronto para revisão e #189 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-green-publicacao.txt` |
+| 127 | F07: aparência do aviso no navegador, antes e depois do estilo | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-estilo.txt` |
+| 128 | F07: captura da tela com o aviso | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-estilo.png` |
+| 129 | F07: verificação local do frontend com o estilo | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-estilo-suite.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -464,7 +470,7 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - O frontend não tem CI: o item dele no gate fica pendente.
 - Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado.
 - Achado da F06, resolvido: o teste do CA06 só acusava o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` estava definida (evidência 101). Corrigido no bug #213, integrado no commit `8c47dcd` (§2.11).
-- Achado da F07, a decidir: o material de origem pede estilo próprio para a mensagem de erro (classe `error` no parágrafo e regra no arquivo de estilos), e a seção 11 da especificação o cita, mas nenhuma fatia o cobre. Não foi implementado.
+- Achado da F07, resolvido na própria fatia: o material de origem pede estilo próprio para a mensagem de erro, citado na seção 11 da especificação e sem fatia que o cobrisse. Incluído com autorização (commit `a38bf60`, §2.13).
 - Achado da F07, para a conferência com o material: ele nomeia o serviço `authApi.ts` e põe os tipos em um arquivo próprio, em uma pasta de tipos; o frontend usa `authService.ts` com os tipos no mesmo arquivo, sem decisão registrada. Nada foi alterado.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.

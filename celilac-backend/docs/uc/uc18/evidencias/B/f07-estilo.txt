@@ -1,0 +1,37 @@
+**O que foi executado:** F07: aparência do aviso no navegador, antes e depois do estilo.<br>
+**Data e hora UTC:** 2026-11-30T13:23:20Z<br>
+**Commit de base:** a38bf60e31d27878f243b14edf01afdfca602c8c<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+navegador sem janela, 1280x800; versão de produção; formulário enviado em branco
+
+== antes do estilo (deve falhar)
+pasta de trabalho separada em 5b1bf2e, sem arquivo .env: não existe
+  OK     antes do envio, não há aviso | obtido: "tela inicial"
+  OK     o aviso aparece no formulário | obtido: true
+  FALHOU classe "error" | obtido: ""
+  FALHOU cor #dc2626 | obtido: "rgb(17, 24, 39)"
+  FALHOU negrito 600 | obtido: "400"
+  FALHOU sem margem | obtido: "16px 0px"
+  OK     logo acima do botão | obtido: true
+  OK     o envio em branco não faz requisição nem recarrega a página | obtido: 0
+  conferências que falharam: 4
+  código de saída: 1 | arquivos alterados depois: 0
+
+== com o estilo
+pasta de trabalho separada em a38bf60, sem arquivo .env: não existe
+  OK     antes do envio, não há aviso | obtido: "tela inicial"
+  OK     o aviso aparece no formulário | obtido: true
+  OK     classe "error" | obtido: "error"
+  OK     cor #dc2626 | obtido: "rgb(220, 38, 38)"
+  OK     negrito 600 | obtido: "600"
+  OK     sem margem | obtido: "0px"
+  OK     logo acima do botão | obtido: true
+  OK     o envio em branco não faz requisição nem recarrega a página | obtido: 0
+  conferências que falharam: 0
+  código de saída: 0 | arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** No navegador, na versão de produção, o aviso tinha antes a aparência de um parágrafo comum e passou a ter a classe `error`, cor `#dc2626`, negrito 600 e sem margem, logo acima do botão. A conferência falha sem o estilo e passa com ele. O envio em branco não fez requisição.

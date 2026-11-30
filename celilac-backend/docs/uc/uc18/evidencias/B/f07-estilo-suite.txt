@@ -1,0 +1,64 @@
+**O que foi executado:** F07: verificação local do frontend com o estilo do aviso.<br>
+**Data e hora UTC:** 2026-11-30T13:23:39Z<br>
+**Commit de base:** a38bf60e31d27878f243b14edf01afdfca602c8c<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1
+a38bf60 style(login): a mensagem de erro segue o estilo do material (refs #189)
+pasta de trabalho separada, sem arquivo .env: não existe
+origin/main: 536c2ec | base comum com a branch: 536c2ec
+
+$ git diff 5b1bf2e..HEAD -- celilac-frontend  (o que o estilo mudou)
+diff --git a/celilac-frontend/src/pages/LoginPage.tsx b/celilac-frontend/src/pages/LoginPage.tsx
+index bc4cd36..cb86c1d 100644
+--- a/celilac-frontend/src/pages/LoginPage.tsx
++++ b/celilac-frontend/src/pages/LoginPage.tsx
+@@ -54,7 +54,7 @@ export function LoginPage() {
+             />
+           </label>
+
+-          {errorMessage && <p>{errorMessage}</p>}
++          {errorMessage && <p className="error">{errorMessage}</p>}
+
+           <button type="submit">
+             Entrar
+diff --git a/celilac-frontend/src/styles/global.css b/celilac-frontend/src/styles/global.css
+index 96ae656..cff3bf4 100644
+--- a/celilac-frontend/src/styles/global.css
++++ b/celilac-frontend/src/styles/global.css
+@@ -36,6 +36,13 @@ body {
+   cursor: pointer;
+ }
+
++/* Mensagem de erro do formulário (UC18). */
++.error {
++  color: #dc2626;
++  font-weight: 600;
++  margin: 0;
++}
++
+ /* Acréscimo deste projeto: alinhamento mínimo do formulário, que o material não traz. */
+ .form,
+ .form label {
+$ scripts/verify.sh  (celilac-frontend, na branch atualizada com a main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Verificação local do frontend aprovada nos 7 passos, com 16 testes, em cópia sem `.env`. O estilo mudou somente a classe do parágrafo e a regra no arquivo de estilos.
