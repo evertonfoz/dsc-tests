@@ -253,6 +253,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - **Não houve RED** nem REFACTOR. A correção foi validada por **mutação**: em cópia sem `.env`, o cliente sem endereço base, a variável lida com outro nome e a retirada do endereço da configuração são acusados.
 - *Executado nesta fase:* com um `.env` temporário de outro valor, só na cópia separada, os testes usaram o endereço fictício; o build não incluiu esse endereço.
 - *Executado nesta fase:* verificação local do frontend com 7 passos aprovados e 8 testes.
+- *Executado nesta fase:* PR #214 aberto, com a CI do backend (que não executa o frontend) e o GitGuardian aprovados. Aguarda revisão de `evertonfoz`; não foi integrado.
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -362,6 +363,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 103 | Bug #213: reprodução antes da correção | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-reproducao.txt` |
 | 104 | Bug #213: prova da correção por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-mutacao.txt` |
 | 105 | Bug #213: verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-suite.txt` |
+| 106 | Bug #213: issue, envio e PR #214 pronto para revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
