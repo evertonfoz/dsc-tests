@@ -36,6 +36,13 @@ body {
   cursor: pointer;
 }
 
+/* Mensagem de erro do formulário (UC18). */
+.error {
+  color: #dc2626;
+  font-weight: 600;
+  margin: 0;
+}
+
 /* Acréscimo deste projeto: alinhamento mínimo do formulário, que o material não traz. */
 .form,
 .form label {

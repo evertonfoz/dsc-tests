@@ -54,7 +54,7 @@ export function LoginPage() {
             />
           </label>
 
-          {errorMessage && <p>{errorMessage}</p>}
+          {errorMessage && <p className="error">{errorMessage}</p>}
 
           <button type="submit">
             Entrar
