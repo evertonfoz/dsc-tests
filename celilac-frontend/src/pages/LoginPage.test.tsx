@@ -6,15 +6,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { API_BASE_URL, apiClient } from '../api/apiClient';
 import { LoginPage } from './LoginPage';
 
+// Resposta de sucesso, como o axios a entrega.
+function succeedWith(data: unknown = {}): AxiosAdapter {
+  return async (config) => ({ data, status: 200, statusText: 'OK', headers: {}, config });
+}
+
 // Troca somente o transporte nos testes do bloco que a chama: nenhuma requisição sai da máquina.
 function fakeTransport(data: unknown = {}) {
-  const transport = vi.fn<AxiosAdapter>(async (config) => ({
-    data,
-    status: 200,
-    statusText: 'OK',
-    headers: {},
-    config,
-  }));
+  const transport = vi.fn<AxiosAdapter>(succeedWith(data));
   const originalAdapter = apiClient.defaults.adapter;
 
   beforeEach(() => {
@@ -38,6 +37,19 @@ function failWith(status?: number): AxiosAdapter {
   };
 }
 
+// Segura o resultado do pedido até o teste liberá-lo.
+function holdUntilReleased(outcome: AxiosAdapter) {
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const adapter: AxiosAdapter = async (config) => {
+    await gate;
+    return outcome(config);
+  };
+  return { adapter, release: () => release() };
+}
+
 // Abre a tela, preenche e clica em "Entrar". Texto vazio deixa o campo sem preencher.
 async function fillAndSubmit(email: string, password: string) {
   const user = userEvent.setup();
@@ -46,6 +58,8 @@ async function fillAndSubmit(email: string, password: string) {
   if (email) await user.type(screen.getByLabelText('E-mail'), email);
   if (password) await user.type(screen.getByLabelText('Senha'), password);
   await user.click(screen.getByRole('button', { name: 'Entrar' }));
+
+  return user;
 }
 
 // Uma volta do laço de eventos, para o pedido e a resposta serem tratados.
@@ -220,4 +234,45 @@ describe('UC18 — recusa do login na tela (F08)', () => {
       expect(screen.queryByText('E-mail ou senha inválidos')).not.toBeInTheDocument();
     },
   );
+});
+
+describe('UC18 — botão durante o envio (F09)', () => {
+  const transport = fakeTransport();
+
+  // Gerada na execução, para não haver senha escrita no código.
+  const filled = crypto.randomUUID();
+
+  it.each([
+    ['até a resposta', succeedWith()],
+    ['até a recusa', failWith(401)],
+    ['até a falha sem resposta', failWith()],
+  ])('should disable the button when a login request is pending (CA09): %s', async (_case, outcome) => {
+    const held = holdUntilReleased(outcome);
+    transport.mockImplementationOnce(held.adapter);
+
+    const user = await fillAndSubmit('pessoa@exemplo.com', filled);
+    const button = screen.getByRole('button');
+
+    // Enquanto o pedido não termina.
+    expect.soft(button).toBeDisabled();
+    expect.soft(button).toHaveTextContent(/^Entrando\.\.\.$/);
+    // Nova tentativa pelo teclado: nada é enviado de novo.
+    await user.type(screen.getByLabelText('Senha'), '{Enter}');
+    await nextTurn();
+    expect.soft(transport).toHaveBeenCalledOnce();
+
+    held.release();
+
+    // Depois que ele termina.
+    await waitFor(() => expect(button).toBeEnabled());
+    await waitFor(() => expect(button).toHaveTextContent(/^Entrar$/));
+  });
+
+  it('should keep the button enabled when the form is not sent (CA09)', async () => {
+    await fillAndSubmit('', '');
+
+    const button = screen.getByRole('button');
+    expect(button).toBeEnabled();
+    expect(button).toHaveTextContent(/^Entrar$/);
+  });
 });
