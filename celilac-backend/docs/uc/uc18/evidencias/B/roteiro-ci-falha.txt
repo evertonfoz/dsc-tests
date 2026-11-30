@@ -1,0 +1,35 @@
+**O que foi executado:** README, perfil e roteiro (#226): falha da CI no PR #227. O código de saída 0 indica que a falha foi consultada e confirmada.<br>
+**Data e hora UTC:** 2026-11-30T20:04:09Z<br>
+**Commit de base:** 00f73d0e32deb41ac60448dd1710fc872556df01<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 227
+PR #227: OPEN, rascunho=true, ponta 00f73d0
+  Qualidade (lint, build, testes rápidos, método): FAILURE
+  Integração e E2E (PostgreSQL de testes): SUCCESS
+  Smoke do Docker Compose (API + banco + run-checks): SUCCESS
+  GitGuardian Security Checks: SUCCESS
+
+$ gh run view 46498185954 --log-failed   (somente o resultado da verificação)
+[01] Lint                                                       OK    (1s)
+[02] Build                                                      OK    (3s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (6s)
+[04] Testes dos validadores do método (estado e links)         FALHOU (0s)
+     |   PASSOU  check-links rejeita quebrado-caminho.md: "caminho inexistente: prompts/uc-12.md"
+     |   PASSOU  check-links rejeita quebrado-caminho.md: "caminho inexistente: src/nao/existe.ts"
+     |   FALHOU  escopo padrão com referências quebradas
+     |       docs/uc/uc18/relatorios/B.md:549: caminho inexistente: docs/uc18-frontend-com-login
+     |       FALHOU: 1 referência(s) quebrada(s) em 170 documento(s).
+[05] Documentos: links e caminhos citados existem               FALHOU (1s)
+     | docs/uc/uc18/relatorios/B.md:549: caminho inexistente: docs/uc18-frontend-com-login
+     | FALHOU: 1 referência(s) quebrada(s) em 170 documento(s).
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+RESULTADO: 2 de 6 passo(s) falharam:
+  FALHOU Testes dos validadores do método (estado e links)
+  FALHOU Documentos: links e caminhos citados existem
+https://github.com/evertonfoz/dsc-tests/actions/runs/46498185954
+```
+
+**Leitura do resultado:** A CI do backend reprovou o commit 00f73d0 em dois passos, pela mesma causa: no relatório da fase B, o nome da branch entre crases começa com docs/ e foi lido como caminho inexistente. O erro entrou no primeiro commit da branch: depois de escrever essa linha, conferi o state.yaml, mas não os links.

@@ -1,0 +1,31 @@
+**O que foi executado:** README, perfil e roteiro (#226): correção do caminho recusado, conferida em cópia temporária antes de qualquer commit.<br>
+**Data e hora UTC:** 2026-11-30T20:04:12Z<br>
+**Commit de base:** 00f73d0e32deb41ac60448dd1710fc872556df01<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+cópia em 00f73d0, com a correção aplicada e ainda sem commit:
+ celilac-backend/docs/uc/uc18/relatorios/B.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+--- a/celilac-backend/docs/uc/uc18/relatorios/B.md
+-- *Executado nesta fase:* issue #226 criada, branch `docs/uc18-frontend-com-login` aberta a partir da `main` e verificação local do frontend na `main` com 7 passos aprovados e 35 testes.
++- *Executado nesta fase:* issue #226 criada, branch docs/uc18-frontend-com-login aberta a partir da `main` e verificação local do frontend na `main` com 7 passos aprovados e 35 testes.
+
+$ scripts/verify.sh  (celilac-backend, modo rápido, o mesmo trabalho que falhou)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (2s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (0s)
+----------------------------------------------------------------------
+RESULTADO: 6 passo(s), todos OK.
+código de saída: 0
+
+alterações na cópia depois de desfazer: 0
+```
+
+**Leitura do resultado:** Sem as crases no nome da branch, a verificação do backend passou nos 6 passos em cópia temporária. A correção está somente na máquina, sem commit e sem envio.
