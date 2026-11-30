@@ -144,12 +144,12 @@ fatias:
     comportamento: "Tela: campo vazio mostra o aviso de campos obrigatórios e nada é enviado"
     criterios: [CA07, RN01, RF04, FA01]
     issue: 189
-    branch: null
+    branch: feature/uc18-f07-campos-obrigatorios
     pr: null
-    status: planejada
+    status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: []
+    evidencias: [evidencias/B/f07-inicio.txt, evidencias/B/f07-red.txt]
   - id: F08
     comportamento: "Tela: a recusa da API mostra a mensagem de e-mail ou senha inválidos"
     criterios: [CA08, RN02, RF05, FA02]

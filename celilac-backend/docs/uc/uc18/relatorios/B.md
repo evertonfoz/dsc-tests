@@ -287,6 +287,17 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | CA17, em desenvolvimento | `should write the login response to the console when running in development (CA17)` | passa; teve RED |
 | CA17, fora do desenvolvimento | `should not write the login response when running outside development (CA17)` | passa; caracterização, validada por mutação |
 
+### 2.13. F07 — campos obrigatórios na tela (#189)
+`evertonfoz` autorizou o início, até o RED, em 2026-11-30.
+
+> Dado um campo vazio ou só com espaços, quando o formulário é enviado, então aparece "Preencha todos os campos" e nada é enviado.
+
+- *Executado nesta fase:* branch criada a partir da `main` (`536c2ec`), #189 em `In Progress` e verificação local do frontend na `main` com 7 passos aprovados e 10 testes.
+- *Executado nesta fase:* **RED** com o teste `should show a required fields message when a field is blank (CA07)`, em 5 casos: e-mail vazio, e-mail só com espaços, senha vazia, senha só com espaços e os dois vazios. Rodaram 15 testes: 10 passaram e os 5 casos falharam por asserção. Análise estática e compilação passaram (commit `aa83469`).
+- Em cada caso, as duas conferências falharam: o aviso não aparece e um pedido é enviado.
+- Antes do envio, o commit do teste foi refeito para a senha fictícia ser gerada na execução, e o RED foi repetido sobre o commit final.
+- A conferência de que a senha segue sem alteração (RN01) já é feita pelo teste do CA06.
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -409,6 +420,8 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 117 | F12: conferência do PR #215 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-antes-do-merge.txt` |
 | 118 | F12: integração do PR #215, CI da `main` e verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-integracao.txt` |
 | 119 | F12: encerramento da #188 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-encerramento.txt` |
+| 120 | F07: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-inicio.txt` |
+| 121 | F07: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-red.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

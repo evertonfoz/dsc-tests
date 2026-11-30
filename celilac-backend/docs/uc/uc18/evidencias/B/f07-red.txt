@@ -1,0 +1,42 @@
+**O que foi executado:** F07: RED local.<br>
+**Data e hora UTC:** 2026-11-30T13:02:45Z<br>
+**Commit de base:** aa834693e32de42bef0f78da96a9904d5869ab01<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short .
+aa83469 test(login): campo em branco mostra aviso e não envia, ainda falhando (refs #189)
+
+$ pnpm exec vitest run --reporter=json   (resumo por teste)
+testes: 15 | aprovados: 10 | falharam: 5
+
+× should show a required fields message when a field is blank (CA07): e-mail vazio
+    Error: expect(received).toBeInTheDocument() | received value must be an HTMLElement or an SVGElement. | Received has type:  Null
+    AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times | Received: | 1st vi.fn() call:
+× should show a required fields message when a field is blank (CA07): e-mail só com espaços
+    Error: expect(received).toBeInTheDocument() | received value must be an HTMLElement or an SVGElement. | Received has type:  Null
+    AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times | Received: | 1st vi.fn() call:
+× should show a required fields message when a field is blank (CA07): senha vazia
+    Error: expect(received).toBeInTheDocument() | received value must be an HTMLElement or an SVGElement. | Received has type:  Null
+    AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times | Received: | 1st vi.fn() call:
+× should show a required fields message when a field is blank (CA07): senha só com espaços
+    Error: expect(received).toBeInTheDocument() | received value must be an HTMLElement or an SVGElement. | Received has type:  Null
+    AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times | Received: | 1st vi.fn() call:
+× should show a required fields message when a field is blank (CA07): os dois vazios
+    Error: expect(received).toBeInTheDocument() | received value must be an HTMLElement or an SVGElement. | Received has type:  Null
+    AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times | Received: | 1st vi.fn() call:
+código de saída: 1
+
+$ pnpm lint
+$ oxlint
+código de saída: 0
+
+$ pnpm build
+
+✓ built in 71ms
+código de saída: 0
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** RED válido: rodaram 15 testes, 10 passaram e os 5 casos da F07 falharam por asserção. Em todos, o aviso não aparece e um pedido é enviado: as duas conferências do teste acusam o comportamento ausente. Análise estática e compilação passaram.
