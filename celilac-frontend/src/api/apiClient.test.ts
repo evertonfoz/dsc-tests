@@ -17,3 +17,11 @@ describe('Endereço base da API (base do projeto)', () => {
     expect(API_BASE_URL).toBe('http://api.exemplo.test:4000');
   });
 });
+
+describe('Cabeçalho padrão do cliente HTTP (material de origem)', () => {
+  it('should declare JSON as the content type when the client is created (material, passo 2)', async () => {
+    const { apiClient } = await import('./apiClient');
+
+    expect(apiClient.defaults.headers['Content-Type']).toBe('application/json');
+  });
+});
