@@ -1,0 +1,125 @@
+**O que foi executado:** Conferência (etapa 5): leitura do código para cada item do material de origem.<br>
+**Data e hora UTC:** 2026-11-30T18:22:18Z<br>
+**Commit de base:** f887d5f12f2f8ccf2ec79909b43f894566caa6a1<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+arquivos de aplicação iguais entre b049e8c e f887d5f: sim
+
+## 1. Axios instalado
+14:    "axios": "^1.21.1",
+566:  axios@1.21.1:
+1415:  axios@1.21.1(debug@4.4.3):
+
+## 2. instância HTTP: src/api/apiClient.ts
+1:import axios from 'axios';
+2:
+3:export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+4:
+5:// Instância única para as chamadas à API.
+6:// Sem resposta em 10 segundos, o pedido falha (CA20, ADR-006).
+7:export const apiClient = axios.create({ baseURL: API_BASE_URL, timeout: 10_000 });
+ocorrências de Content-Type no arquivo: 0
+
+## 3 e 4. tipos e serviço: src/api/authService.ts
+1:import { apiClient } from './apiClient';
+2:
+3:// Contrato do login (especificação do UC18, seção 11).
+4:export interface LoginRequest {
+5:  email: string;
+6:  password: string;
+7:}
+8:
+9:export interface LoginResponse {
+10:  access_token: string;
+11:  user: {
+12:    id: string;
+13:    name: string;
+14:    email: string;
+15:    role: string;
+16:  };
+17:}
+18:
+19:export async function login(credentials: LoginRequest): Promise<LoginResponse> {
+20:  const { data } = await apiClient.post<LoginResponse>('/auth/login', credentials);
+21:  return data;
+22:}
+src/api/authApi.ts existe: não
+src/types/auth.ts existe: não
+
+## estados
+2:import { type SubmitEvent, useState } from 'react';
+8:  const [email, setEmail] = useState('');
+9:  const [password, setPassword] = useState('');
+10:  const [errorMessage, setErrorMessage] = useState('');
+11:  const [loading, setLoading] = useState(false);
+
+## 5. campos ligados ao estado
+56:              type="email"
+58:              value={email}
+59:              onChange={(event) => setEmail(event.target.value)}
+66:              type="password"
+68:              value={password}
+69:              onChange={(event) => setPassword(event.target.value)}
+
+## 6. envio
+2:import { type SubmitEvent, useState } from 'react';
+13:  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+15:    event.preventDefault();
+17:    setErrorMessage('');
+26:      const response = await login({ email, password });
+52:        <form className="form" onSubmit={handleSubmit}>
+tipo FormEvent nos tipos instalados do React:
+2173:     * @deprecated FormEvent doesn't actually exist.
+2174-     *             You probably meant to use {@link ChangeEvent}, {@link InputEvent}, {@link SubmitEvent}, or just {@link SyntheticEvent} instead
+--
+2325:     * @deprecated FormEventHandler doesn't actually exist.
+2326-     *             You probably meant to use {@link ChangeEventHandler}, {@link InputEventHandler}, {@link SubmitEventHandler}, or just {@link EventHandler} instead
+
+## 7. erro na tela
+17:    setErrorMessage('');
+20:      setErrorMessage('Preencha todos os campos');
+33:      if (isAxiosError(error) && error.response?.status === 401) {
+34:        setErrorMessage('E-mail ou senha inválidos');
+36:        setErrorMessage('Não foi possível entrar. Tente novamente.');
+73:          {errorMessage && <p className="error">{errorMessage}</p>}
+75:          <button type="submit" disabled={loading}>
+40:.error {
+41-  color: #dc2626;
+42-  font-weight: 600;
+43-  margin: 0;
+44-}
+
+## 8. carregamento no botão
+11:  const [loading, setLoading] = useState(false);
+24:    setLoading(true);
+39:      setLoading(false);
+75:          <button type="submit" disabled={loading}>
+76:            {loading ? 'Entrando...' : 'Entrar'}
+regra de estilo para botão bloqueado (:disabled): 0
+
+## 9. campos vazios
+19:    if (!email.trim() || !password.trim()) {
+20-      setErrorMessage('Preencha todos os campos');
+21-      return;
+22-    }
+
+## 10. resposta no console
+28-      if (import.meta.env.DEV) {
+29:        console.log(response);
+30-      }
+
+## identificador do usuário
+1:import { randomUUID } from 'node:crypto';
+52:    const id = randomUUID();
+
+## comandos de subida do material
+14:    "start:dev": "nest start --watch",
+7:    "dev": "vite",
+
+## armazenamento no navegador (fora deste material)
+usos de localStorage, sessionStorage ou cookie no código da tela: 0
+```
+
+**Leitura do resultado:** Os itens do material existem no código da main. Diferem do material: o serviço e os tipos estão em authService.ts, sem authApi.ts nem arquivo próprio de tipos; a instância HTTP não define Content-Type e define um prazo de 10 segundos; o envio usa o tipo SubmitEvent, e os tipos instalados do React marcam FormEvent como obsoleto; só o 401 mostra a mensagem de credenciais; o console só recebe a resposta em desenvolvimento; não há estilo para o botão bloqueado. Esta evidência é leitura de código; o comportamento está nas evidências do navegador.

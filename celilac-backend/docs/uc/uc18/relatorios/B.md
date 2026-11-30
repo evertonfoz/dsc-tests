@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (integrado); F15: `feature/uc18-f15-prazo-de-espera` / #221 (pronto para revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f`, merge `b3f4876`; F15: RED `9b09fff`, GREEN `888c5b3` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (integrado); F15: `feature/uc18-f15-prazo-de-espera` / #221 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f`, merge `b3f4876`; F15: RED `9b09fff`, GREEN `888c5b3`, merge `f887d5f` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -236,7 +236,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 - *Executado nesta fase:* antes da integração, verificações do PR aprovadas e verificação local do frontend na branch com os 7 passos aprovados.
 - *Executado nesta fase:* PR #212 integrado no commit `fabcc4c`, com a branch mantida. Na `main` atualizada, em pasta nova e sem `.env`, a verificação local do frontend passou nos 7 passos, com 8 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
 - *Executado nesta fase:* #187 encerrada com comentário e movida para `Done`.
-- *Aguardando evidência:* o envio feito por um navegador à API real.
+- *Aguardando evidência:* o envio feito por um navegador à API real. Conferida depois, na §2.19.
 - **Achado depois da integração:** sem `VITE_API_BASE_URL`, o teste do CA06 continua passando mesmo que o cliente deixe de usar o endereço base, porque compara um valor ausente com outro ausente. Com a variável definida, a quebra é detectada; a mutação correspondente foi executada com ela definida. A verificação local em pasta sem `.env` não pega essa quebra. O comportamento integrado envia ao endereço configurado, conforme o código; a limitação é do teste. Correção a decidir.
 - **Limite até a F08 e a F10:** a tela não trata a recusa nem a falha da API. Pelo código, o erro fica sem tratamento e o navegador o escreve no console, com os dados do pedido, entre eles a senha digitada. Não foi conferido em navegador.
 
@@ -280,7 +280,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* antes da integração, verificações do PR aprovadas e verificação local do frontend na branch com os 7 passos aprovados.
 - *Executado nesta fase:* PR #215 integrado no commit `536c2ec`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 10 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
 - *Executado nesta fase:* #188 encerrada com comentário e movida para `Done`.
-- *Aguardando evidência:* a conferência contra a API real.
+- *Aguardando evidência:* a conferência contra a API real. Conferida depois, na §2.19.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -315,7 +315,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* PR #216 integrado no commit `579c14f`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 16 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
 - *Executado nesta fase:* #189 encerrada com comentário e movida para `Done`.
 - **Limite até a F11:** depois do aviso, um novo envio com os campos preenchidos não o retira da tela.
-- *Aguardando evidência:* a conferência contra a API real.
+- *Aguardando evidência:* a conferência contra a API real. Conferida depois, na §2.19.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -344,7 +344,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* PR #217 integrado no commit `43838c1`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 20 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
 - *Executado nesta fase:* #190 encerrada com comentário e movida para `Done`.
 - **Limites:** até a F11, o aviso permanece na tela depois de um novo envio; até a F10, as demais falhas ficam sem mensagem. Os testes cobrem como não recusa os códigos `400` e `500` e a falta de resposta, não os outros códigos.
-- *Aguardando evidência:* a conferência contra a API real, inclusive se o navegador entrega o código `401` à tela entre os dois endereços.
+- *Aguardando evidência:* a conferência contra a API real, inclusive se o navegador entrega o código `401` à tela entre os dois endereços. Conferida depois, na §2.19.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -373,7 +373,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* PR #218 integrado no commit `4feb927`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 24 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
 - *Executado nesta fase:* #191 encerrada com comentário e movida para `Done`.
 - **Limites:** sem resposta da API, o botão fica bloqueado até o navegador desistir, porque o prazo é da F15; o botão bloqueado muda o texto, mas não a aparência, e o material de origem não pede estilo para ele.
-- *Aguardando evidência:* a conferência no navegador, contra a API real.
+- *Aguardando evidência:* a conferência no navegador, contra a API real. Conferida depois, na §2.19.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -401,7 +401,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* PR #219 integrado no commit `8626be6`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 27 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
 - *Executado nesta fase:* #192 encerrada com comentário e movida para `Done`.
 - O limite registrado desde a F07, de o aviso permanecer depois de um novo envio, deixa de existir quando esta fatia for integrada.
-- *Aguardando evidência:* a conferência no navegador, contra a API real.
+- *Aguardando evidência:* a conferência no navegador, contra a API real. Conferida depois, na §2.19.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -429,7 +429,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* PR #220 integrado no commit `b3f4876`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 33 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
 - *Executado nesta fase:* #193 encerrada com comentário e movida para `Done`.
 - **Limite até a F15:** não há prazo de espera próprio; sem resposta, o aviso só aparece quando o navegador desiste do pedido.
-- *Aguardando evidência:* a conferência no navegador, contra a API real.
+- *Aguardando evidência:* a conferência no navegador, contra a API real. Conferida depois, na §2.19.
 
 | Critério | Teste | Situação |
 |---|---|---|
@@ -463,13 +463,57 @@ Decisão tomada antes de a fatia começar, como pede a [ADR-006 do frontend](../
 - *Executado nesta fase:* uma medição com **relógio real**, por um teste temporário fora do repositório: aos 9501 ms a tela ainda esperava, e o aviso apareceu depois de 10038 ms, com o botão liberado.
 - *Executado nesta fase:* **prova por mutação**, com 83 mudanças temporárias: 80 detectadas e três que não mudam o comportamento observado (E8 e G6, já conhecidas, e T13). Das 13 da F15, 12 foram detectadas, e cada uma das quatro conferências do teste reprovou pelo menos uma. As demais repetem as fatias F10, F11, F09, F08, F07, F06 e F12.
 - *Executado nesta fase:* verificação local do frontend na branch, em cópia sem `.env`, com 7 passos aprovados e 34 testes.
-- *Executado nesta fase:* PR #221 marcado como pronto e #194 em `In Review`, com o GitGuardian sem segredos. Aguarda revisão de `evertonfoz`; não foi integrado.
+- *Executado nesta fase:* PR #221 marcado como pronto e #194 em `In Review`, com o GitGuardian sem segredos.
+- `evertonfoz` declarou ter revisado o PR #221 e autorizou a integração e o encerramento da #194 em 2026-11-30. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* antes da integração, verificações do PR aprovadas e verificação local do frontend na branch com os 7 passos aprovados e 34 testes.
+- *Executado nesta fase:* PR #221 integrado no commit `f887d5f`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 34 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
+- *Executado nesta fase:* #194 encerrada com comentário e movida para `Done`. Com ela, as 15 fatias do UC18 estão integradas.
 - **Limite apontado pela T13:** o prazo vale para o cliente HTTP inteiro, como prevê a ADR-006, mas nenhum teste prova que outra chamada o herdaria. Hoje há uma só chamada.
-- *Aguardando evidência:* a conferência no navegador, contra a API real.
+- *Aguardando evidência:* a conferência no navegador, contra a API real. Conferida depois, na §2.19.
 
 | Critério | Teste | Situação |
 |---|---|---|
 | CA20, RF07 e FE02, na tela | `should show an unavailability message when the API does not answer in 10 seconds (CA20)` | passa; teve RED |
+
+### 2.19. Conferência (etapa 5)
+`evertonfoz` autorizou a conferência em 2026-11-30: contêiner temporário novo, usuário fictício, API e tela em portas livres, navegador sem janela e quebra proposital em uma cópia, sem corrigir achados, sem commit e sem alterar o GitHub.
+
+O código executado foi o da `main` (`f887d5f`), em cópia sem `.env`. Algumas evidências mostram `b049e8c` no cabeçalho, o commit da pasta de onde foram gravadas; os arquivos dos dois commits são iguais (evidência 188). CORS (*Cross-Origin Resource Sharing*) é a regra com que o navegador decide se uma página pode chamar um endereço de outra origem. HTTP (*HyperText Transfer Protocol*) é o protocolo desses pedidos. JWT (*JSON Web Token*) é o token que o login devolve.
+
+- *Executado nesta fase:* banco temporário novo com as 5 *migrations* e um usuário fictício; API com `pnpm run start:dev` e tela com `pnpm run dev`.
+- *Executado nesta fase:* a tela ligada à API real, em origens diferentes, com 30 conferências aprovadas; falhas de CORS, API encerrada e API sem resposta, com 6; compilação de produção e banco parado, com 4. Foram 40 de 40.
+- *Executado nesta fase:* na primeira checagem do encerramento, a execução terminou com **código 1**: ainda foi contado 1 processo nos grupos iniciados. A checagem repetida, somente leitura, não encontrou processo ativo nem porta ocupada. A explicação provável, não comprovada, é a contagem feita antes de o grupo terminar.
+- *Executado nesta fase:* verificação local dos dois projetos em cópia: aprovada na cópia íntegra; reprovada com a quebra proposital (backend: build e 2 de 157 testes; frontend: 3 de 34 testes); aprovada de novo depois da restauração.
+- *Confirmado no código:* a leitura de cada item do material.
+- **Não executado:** integração e testes de ponta a ponta com banco nesta verificação (modo rápido); outros navegadores; conferência independente.
+- O roteiro de navegador usado ficou fora do repositório, em pasta temporária.
+- O contêiner `celilac-uc18-postgres-test-5` está parado e não foi removido.
+
+#### Itens do material de origem
+| Item do material | Resultado | Prova (evidências) |
+|---|---|---|
+| Axios instalado | atendido, com `pnpm` (o passo 1 usa `pnpm`; a lista final cita `npm`) | 188 |
+| Instância HTTP em `apiClient.ts`, na pasta indicada, com endereço do ambiente | atendido; **difere:** não define `Content-Type` (o pedido saiu com ele) e define prazo de 10 segundos (ADR-006 do frontend) | 182, 188 |
+| Interfaces `LoginRequest` e `LoginResponse` | atendido nos campos; **difere:** estão no arquivo do serviço, sem arquivo próprio de tipos | 188 |
+| Serviço `authApi.ts` com a função `login` | função atendida; **difere:** o arquivo é `authService.ts` | 182, 188 |
+| Estados e campos ligados com `value` e `onChange` | atendido | 182, 188 |
+| `handleSubmit` chama a API sem recarregar | atendido; **difere:** tipo `SubmitEvent`, e não `React.FormEvent`, marcado como obsoleto nos tipos instalados | 182, 188 |
+| Mensagem de erro na tela, acima do botão, com o estilo `.error` | atendido; **difere:** só o `401` mostra a mensagem de credenciais (ADR-004 do frontend) | 182, 183, 184, 188 |
+| Carregamento no botão | atendido no texto e no bloqueio; o botão bloqueado não muda de aparência (limite aceito, §6) | 182, 188 |
+| Validação de campos vazios | atendido | 182, 188 |
+| Token no console | atendido em desenvolvimento; **difere:** a compilação de produção não escreve (ADR-009 do frontend) | 182, 184, 188 |
+| Subir API e tela com os comandos do material | atendido | 181 |
+| Observar status, mensagens, console e botão | conferido: status `200`, `400`, `401` e `500` | 182, 183, 184 |
+| Formato da resposta esperada | atendido; o `id` é um UUID (*Universally Unique Identifier*, identificador único universal), e o exemplo do material usa `"1"` | 182, 188 |
+| Sessão, rotas protegidas e autorização por perfil | fora deste material; nada é guardado no navegador | 182, 188 |
+
+### 2.20. Nomes do serviço de login e dos tipos
+`evertonfoz` decidiu em 2026-11-30 alinhar o frontend aos nomes do material de origem e pediu a proposta antes de qualquer criação.
+
+- *Executado nesta fase:* ensaio em cópia temporária (`f887d5f`). O serviço passa a `authApi.ts` e os tipos a `auth.ts`, na pasta de tipos. Lint, 34 testes e build aprovados, sem mudar teste; uma troca proposital do endereço no arquivo renomeado reprovou 1 teste. O ensaio foi desfeito.
+- *Executado nesta fase:* a importação dos tipos escrita como no material não compila neste projeto (erro TS1484); é preciso `import type`.
+- `evertonfoz` autorizou a proposta em 2026-11-30: issue, branch e PR próprios, sem mudar comportamento e sem ser fatia, com parada antes da integração.
+- *Executado nesta fase:* issue #222 criada, branch `refactor/uc18-nomes-do-material` aberta a partir da `main` e verificação local do frontend na `main` com 7 passos aprovados e 34 testes.
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -651,6 +695,24 @@ Decisão tomada antes de a fatia começar, como pede a [ADR-006 do frontend](../
 | 175 | F15: prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-mutacao.txt` |
 | 176 | F15: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-suite.txt` |
 | 177 | F15: PR #221 pronto para revisão e #194 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-green-publicacao.txt` |
+| 178 | F15: conferência do PR #221 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-antes-do-merge.txt` |
+| 179 | F15: integração do PR #221 e verificação da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-integracao.txt` |
+| 180 | F15: encerramento da #194 | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-encerramento.txt` |
+| 181 | Conferência: banco temporário, usuário fictício, API e tela no ar | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-preparo.txt` |
+| 182 | Conferência: tela ligada à API real no navegador | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-navegador.txt` |
+| 183 | Conferência: bloqueio de origem, API encerrada e API sem resposta | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-navegador-falhas.txt` |
+| 184 | Conferência: compilação de produção e banco parado | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-navegador-producao-e-banco.txt` |
+| 185 | Conferência: primeira checagem do encerramento, com código 1 | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-encerramento.txt` |
+| 186 | Conferência: segunda checagem do encerramento, somente leitura | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-encerramento-2.txt` |
+| 187 | Conferência: verificação local íntegra, quebrada de propósito e restaurada | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-verificacao.txt` |
+| 188 | Conferência: leitura do código para cada item do material | Confirmado no código | `docs/uc/uc18/evidencias/B/conf-material.txt` |
+| 189 | Conferência: captura da tela inicial | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-navegador-inicial.png` |
+| 190 | Conferência: captura de campos vazios | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-navegador-campos-vazios.png` |
+| 191 | Conferência: captura de recusa do login | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-navegador-recusa.png` |
+| 192 | Conferência: captura de envio em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-navegador-enviando.png` |
+| 193 | Conferência: captura de API indisponível | Executado nesta fase | `docs/uc/uc18/evidencias/B/conf-navegador-indisponivel.png` |
+| 194 | Nomes do material: ensaio em cópia temporária | Executado nesta fase | `docs/uc/uc18/evidencias/B/nomes-ensaio.txt` |
+| 195 | Nomes do material: #222, branch e verificação da `main` antes | Executado nesta fase | `docs/uc/uc18/evidencias/B/nomes-inicio.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -673,8 +735,10 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado.
 - Achado da F06, resolvido: o teste do CA06 só acusava o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` estava definida (evidência 101). Corrigido no bug #213, integrado no commit `8c47dcd` (§2.11).
 - Achado da F07, resolvido na própria fatia: o material de origem pede estilo próprio para a mensagem de erro, citado na seção 11 da especificação e sem fatia que o cobrisse. Incluído com autorização (commit `a38bf60`, §2.13).
-- Achado da F07, para a conferência com o material: ele nomeia o serviço `authApi.ts` e põe os tipos em um arquivo próprio, em uma pasta de tipos; o frontend usa `authService.ts` com os tipos no mesmo arquivo, sem decisão registrada. Nada foi alterado.
-- Achado na F09, para a conferência com o material: ele define o cabeçalho `Content-Type: application/json` na instância do cliente HTTP; o frontend não o define, sem decisão registrada. Em uma execução local dos testes da F08, o pedido montado pela biblioteca já levava esse cabeçalho, sem evidência gravada; contra a API real ainda não foi conferido. Nada foi alterado.
+- Achado da F07, para a conferência com o material: ele nomeia o serviço `authApi.ts` e põe os tipos em um arquivo próprio, em uma pasta de tipos; o frontend usa `authService.ts` com os tipos no mesmo arquivo, sem decisão registrada. Nada foi alterado. Decidido em 2026-11-30: alinhar aos nomes do material (§2.20); o código ainda não mudou.
+- Achado na F09, para a conferência com o material: ele define o cabeçalho `Content-Type: application/json` na instância do cliente HTTP; o frontend não o define, sem decisão registrada. Em uma execução local dos testes da F08, o pedido montado pela biblioteca já levava esse cabeçalho, sem evidência gravada; contra a API real ainda não foi conferido. Nada foi alterado. Conferido na §2.19: o pedido à API real saiu com esse cabeçalho.
 - A forma de provar o prazo de 10 segundos (F15) foi definida em 2026-11-30 (seção 2.18). A #194 foi movida para `Ready` no mesmo dia.
+- Achado da conferência, **limite aceito** por `evertonfoz` em 2026-11-30: durante o envio, o botão muda o texto para "Entrando..." e fica bloqueado, mas mantém a cor e o cursor de quando está liberado (§2.19). O material de origem não pede estilo para esse estado. O código não muda.
+- Achado da conferência, a decidir: o envio usa o tipo `SubmitEvent`, e o material usa `React.FormEvent`, sem decisão registrada (§2.19).
 - P14 (variável da API ausente) continua pendente.
 - Revisão em modo solo não é revisão independente.

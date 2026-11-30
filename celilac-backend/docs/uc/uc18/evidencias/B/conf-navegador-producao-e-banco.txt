@@ -1,0 +1,39 @@
+**O que foi executado:** Conferência (etapa 5): tela compilada para produção e falha do banco, no navegador sem janela.<br>
+**Data e hora UTC:** 2026-11-30T18:16:54Z<br>
+**Commit de base:** b049e8c1dc2a72e499724026f3927dcdde5f77c3<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+===== A. API de volta, com CORS_ORIGIN; servidor de desenvolvimento da tela encerrado
+API respondendo: sim
+porta 5291 livre: sim
+
+$ VITE_API_BASE_URL=http://localhost:3291 pnpm build
+✓ built in 80ms
+$ pnpm preview --port 5291 --strictPort
+
+compilação de produção, servida por "pnpm preview", com credenciais corretas
+  OK     status 200, sem mensagem de erro
+  OK     nenhuma escrita no console (qualquer tipo) e nenhuma exceção
+
+conferências: 2 | falharam: 0
+
+===== B. banco temporário parado (o contêiner criado nesta conferência)
+celilac-uc18-postgres-test-5 | exited
+
+API no ar com o banco parado, com credenciais corretas
+         observado: status 500 | falha de rede: nenhuma
+  OK     status 500
+         observado: corpo da resposta: {"statusCode":500,"message":"Login could not be completed.","error":"UserLookupFailedException"}
+  OK     mostra "Não foi possível entrar. Tente novamente." sem a causa
+
+conferências: 2 | falharam: 0
+
+registro da API (linhas do erro, sem cores):
+ERROR [DomainHttpExceptionFilter] Login could not be completed.
+Error: connect ECONNREFUSED 127.0.0.1:5449
+ocorrências dos três segredos no registro da API: 0
+```
+
+**Leitura do resultado:** Na compilação de produção, o login foi aceito e nada foi escrito no console. Com o banco temporário parado, a API respondeu `500` com a mensagem genérica, registrou a causa somente no servidor, e a tela mostrou o aviso de indisponibilidade.
