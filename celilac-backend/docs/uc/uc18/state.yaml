@@ -136,10 +136,10 @@ fatias:
     issue: 188
     branch: feature/uc18-f12-resposta-no-console
     pr: 215
-    status: em_andamento
+    status: em_revisao
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f12-inicio.txt, evidencias/B/f12-red.txt, evidencias/B/f12-red-publicacao.txt, evidencias/B/f12-mutacao.txt, evidencias/B/f12-producao.txt, evidencias/B/f12-suite.txt]
+    evidencias: [evidencias/B/f12-inicio.txt, evidencias/B/f12-red.txt, evidencias/B/f12-red-publicacao.txt, evidencias/B/f12-mutacao.txt, evidencias/B/f12-producao.txt, evidencias/B/f12-suite.txt, evidencias/B/f12-green-publicacao.txt]
   - id: F07
     comportamento: "Tela: campo vazio mostra o aviso de campos obrigatórios e nada é enviado"
     criterios: [CA07, RN01, RF04, FA01]
