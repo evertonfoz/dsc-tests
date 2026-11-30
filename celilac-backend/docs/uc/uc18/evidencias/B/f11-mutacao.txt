@@ -1,0 +1,336 @@
+**O que foi executado:** F11: prova por mutação.<br>
+**Data e hora UTC:** 2026-11-30T15:52:51Z<br>
+**Commit de base:** 8af13ad0ba8e63aca622d3036308994ed015d765<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1
+8af13ad feat(login): um novo envio apaga o erro anterior (refs #192)
+
+cada mutação é aplicada, "pnpm test" roda e o arquivo é restaurado
+E = F11; B, R, G, M e C = repetição das fatias F09, F08, F07, F06 e F12, no mesmo envio
+
+E1 [F11] não apaga o erro
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    Tests  2 failed | 25 passed (27) -> detectada
+
+E2 [F11] apaga só depois de uma resposta de sucesso
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    Tests  2 failed | 25 passed (27) -> detectada
+
+E3 [F11] apaga só ao terminar o pedido
+    × should show an invalid credentials message when the login is refused (CA08)
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    (mais 1)
+    Tests  4 failed | 23 passed (27) -> detectada
+
+E4 [F11] apaga só o aviso de recusa
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    Tests  1 failed | 26 passed (27) -> detectada
+
+E5 [F11] apaga só o aviso de campos obrigatórios
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    Tests  1 failed | 26 passed (27) -> detectada
+
+E6 [F11] apaga ao digitar o e-mail
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    × should keep the error while the form is not submitted again (CA11)
+    Tests  2 failed | 25 passed (27) -> detectada
+
+E7 [F11] apaga ao digitar a senha
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    × should keep the error while the form is not submitted again (CA11)
+    Tests  2 failed | 25 passed (27) -> detectada
+
+E8 [F11] apaga depois da conferência dos campos (o aviso novo substitui o antigo)
+    Tests  27 passed (27) -> NÃO detectada (equivalente, esperado)
+
+B1 [F09] nunca bloqueia
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should disable the button when a login request is pending (CA09): até a recusa
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    Tests  3 failed | 24 passed (27) -> detectada
+
+B2 [F09] nunca libera
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should disable the button when a login request is pending (CA09): até a recusa
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    (mais 3)
+    Tests  6 failed | 21 passed (27) -> detectada
+
+B3 [F09] libera só no sucesso
+    × should disable the button when a login request is pending (CA09): até a recusa
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    (mais 2)
+    Tests  5 failed | 22 passed (27) -> detectada
+
+B4 [F09] libera só na falha
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    Tests  3 failed | 24 passed (27) -> detectada
+
+B5 [F09] libera só na recusa
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    (mais 1)
+    Tests  4 failed | 23 passed (27) -> detectada
+
+B6 [F09] libera antes de o pedido terminar
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should disable the button when a login request is pending (CA09): até a recusa
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    Tests  3 failed | 24 passed (27) -> detectada
+
+B7 [F09] bloqueia mesmo sem enviar
+    × should keep the button enabled when the form is not sent (CA09)
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    × should keep the error while the form is not submitted again (CA11)
+    Tests  3 failed | 24 passed (27) -> detectada
+
+B8 [F09] botão não é desabilitado
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should disable the button when a login request is pending (CA09): até a recusa
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    Tests  3 failed | 24 passed (27) -> detectada
+
+B9 [F09] botão só aparenta estar desabilitado
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should disable the button when a login request is pending (CA09): até a recusa
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    Tests  3 failed | 24 passed (27) -> detectada
+
+B10 [F09] texto não muda durante o envio
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should disable the button when a login request is pending (CA09): até a recusa
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    Tests  3 failed | 24 passed (27) -> detectada
+
+B11 [F09] outro texto durante o envio
+    × should disable the button when a login request is pending (CA09): até a resposta
+    × should disable the button when a login request is pending (CA09): até a recusa
+    × should disable the button when a login request is pending (CA09): até a falha sem resposta
+    Tests  3 failed | 24 passed (27) -> detectada
+
+R1 [F08] recusa sem aviso
+    × should show an invalid credentials message when the login is refused (CA08)
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    × should keep the error while the form is not submitted again (CA11)
+    Tests  3 failed | 24 passed (27) -> detectada
+
+R2 [F08] qualquer falha mostra o aviso
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): pedido inválido
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): erro interno
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): sem resposta
+    Tests  3 failed | 24 passed (27) -> detectada
+
+R3 [F08] qualquer erro do cliente HTTP mostra o aviso
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): pedido inválido
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): erro interno
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): sem resposta
+    Tests  3 failed | 24 passed (27) -> detectada
+
+R4 [F08] outro código no lugar do 401
+    × should show an invalid credentials message when the login is refused (CA08)
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): pedido inválido
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    (mais 1)
+    Tests  4 failed | 23 passed (27) -> detectada
+
+R5 [F08] condição invertida
+    × should show an invalid credentials message when the login is refused (CA08)
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): pedido inválido
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): erro interno
+    (mais 3)
+    Tests  6 failed | 21 passed (27) -> detectada
+
+R6 [F08] qualquer código de 400 em diante
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): pedido inválido
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): erro interno
+    Tests  2 failed | 25 passed (27) -> detectada
+
+R7 [F08] sem resposta também conta como recusa
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): sem resposta
+    Tests  1 failed | 26 passed (27) -> detectada
+
+R8 [F08] outro texto
+    × should show an invalid credentials message when the login is refused (CA08)
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    × should keep the error while the form is not submitted again (CA11)
+    Tests  3 failed | 24 passed (27) -> detectada
+
+R9 [F08] aviso mostrado já no envio
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): pedido inválido
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): erro interno
+    × should not show the invalid credentials message when the failure is not a refusal (CA08): sem resposta
+    (mais 1)
+    Tests  4 failed | 23 passed (27) -> detectada
+
+R10 [F08] falha sem tratamento
+    × should show an invalid credentials message when the login is refused (CA08)
+    × should clear the previous error when the form is submitted again (CA11): depois da recusa
+    × should keep the error while the form is not submitted again (CA11)
+    Tests  3 failed | 24 passed (27) -> detectada
+
+G1 [F07] sem a conferência
+    × should show a required fields message when a field is blank (CA07): e-mail vazio
+    × should show a required fields message when a field is blank (CA07): e-mail só com espaços
+    × should show a required fields message when a field is blank (CA07): senha vazia
+    (mais 3)
+    Tests  6 failed | 21 passed (27) -> detectada
+
+G2 [F07] confere só o e-mail
+    × should show a required fields message when a field is blank (CA07): senha vazia
+    × should show a required fields message when a field is blank (CA07): senha só com espaços
+    Tests  2 failed | 25 passed (27) -> detectada
+
+G3 [F07] confere só a senha
+    × should show a required fields message when a field is blank (CA07): e-mail vazio
+    × should show a required fields message when a field is blank (CA07): e-mail só com espaços
+    Tests  2 failed | 25 passed (27) -> detectada
+
+G4 [F07] exige os dois em branco
+    × should show a required fields message when a field is blank (CA07): e-mail vazio
+    × should show a required fields message when a field is blank (CA07): e-mail só com espaços
+    × should show a required fields message when a field is blank (CA07): senha vazia
+    (mais 1)
+    Tests  4 failed | 23 passed (27) -> detectada
+
+G5 [F07] aceita senha só com espaços
+    × should show a required fields message when a field is blank (CA07): senha só com espaços
+    Tests  1 failed | 26 passed (27) -> detectada
+
+G6 [F07] e-mail sem trim (o campo de e-mail já descarta os espaços)
+    Tests  27 passed (27) -> NÃO detectada (equivalente, esperado)
+
+G7 [F07] mostra o aviso e envia assim mesmo
+    × should show a required fields message when a field is blank (CA07): e-mail vazio
+    × should show a required fields message when a field is blank (CA07): e-mail só com espaços
+    × should show a required fields message when a field is blank (CA07): senha vazia
+    (mais 2)
+    Tests  5 failed | 22 passed (27) -> detectada
+
+G8 [F07] não envia e não avisa
+    × should show a required fields message when a field is blank (CA07): e-mail vazio
+    × should show a required fields message when a field is blank (CA07): e-mail só com espaços
+    × should show a required fields message when a field is blank (CA07): senha vazia
+    (mais 3)
+    Tests  6 failed | 21 passed (27) -> detectada
+
+G9 [F07] outro texto
+    × should show a required fields message when a field is blank (CA07): e-mail vazio
+    × should show a required fields message when a field is blank (CA07): e-mail só com espaços
+    × should show a required fields message when a field is blank (CA07): senha vazia
+    (mais 3)
+    Tests  6 failed | 21 passed (27) -> detectada
+
+G10 [F07] aviso guardado e não exibido
+    × should show a required fields message when a field is blank (CA07): e-mail vazio
+    × should show a required fields message when a field is blank (CA07): e-mail só com espaços
+    × should show a required fields message when a field is blank (CA07): senha vazia
+    (mais 6)
+    Tests  9 failed | 18 passed (27) -> detectada
+
+G11 [F07] aviso sempre na tela
+    × should not show the required fields message when both fields are filled (CA07)
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    Tests  2 failed | 25 passed (27) -> detectada
+
+G12 [F07] aviso também no envio preenchido
+    × should not show the required fields message when both fields are filled (CA07)
+    × should clear the previous error when the form is submitted again (CA11): depois do aviso de campos obrigatórios
+    Tests  2 failed | 25 passed (27) -> detectada
+
+M1 [F06] envio não cancelado
+    × should send the credentials when the filled form is submitted (CA06)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+M2 [F06] senha enviada sem os espaços das pontas
+    × should send the credentials when the filled form is submitted (CA06)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+M3 [F06] e-mail não enviado
+    × should send the credentials when the filled form is submitted (CA06)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+M4 [F06] campos trocados
+    × should send the credentials when the filled form is submitted (CA06)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+M5 [F06] dois envios
+    × should send the credentials when the filled form is submitted (CA06)
+    × should write the login response to the console when running in development (CA17)
+    × should not write the login response when running outside development (CA17)
+    Tests  3 failed | 24 passed (27) -> detectada
+
+M6 [F06] formulário sem tratamento do envio
+    × should send the credentials when the filled form is submitted (CA06)
+    × should write the login response to the console when running in development (CA17)
+    × should not write the login response when running outside development (CA17)
+    (mais 15)
+    Tests  18 failed | 9 passed (27) -> detectada
+
+M7 [F06] campo da senha não ligado ao estado
+    × should send the credentials when the filled form is submitted (CA06)
+    × should write the login response to the console when running in development (CA17)
+    × should not write the login response when running outside development (CA17)
+    (mais 11)
+    Tests  14 failed | 13 passed (27) -> detectada
+
+M8 [F06] outro endereço
+    × should send the credentials when the filled form is submitted (CA06)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+M9 [F06] outro método
+    × should send the credentials when the filled form is submitted (CA06)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+M10 [F06] campo a mais no corpo
+    × should send the credentials when the filled form is submitted (CA06)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+M11 [F06] endereço base ignorado
+    × should send the credentials when the filled form is submitted (CA06)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+C1 [F12] escreve em qualquer ambiente
+    × should not write the login response when running outside development (CA17)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+C2 [F12] condição invertida
+    × should write the login response to the console when running in development (CA17)
+    × should not write the login response when running outside development (CA17)
+    Tests  2 failed | 25 passed (27) -> detectada
+
+C3 [F12] não escreve nada
+    × should write the login response to the console when running in development (CA17)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+C4 [F12] escreve só o token
+    × should write the login response to the console when running in development (CA17)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+C5 [F12] escreve só os dados da pessoa
+    × should write the login response to the console when running in development (CA17)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+C6 [F12] fora do desenvolvimento, escreve o e-mail
+    × should not write the login response when running outside development (CA17)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+C7 [F12] escreve outro valor
+    × should write the login response to the console when running in development (CA17)
+    Tests  1 failed | 26 passed (27) -> detectada
+
+depois de restaurar: Tests  27 passed (27)
+mutações: 59 | detectadas: 57 | equivalentes: ['E8', 'G6'] | não detectadas: nenhuma
+arquivos alterados em src depois: 0
+```
+
+**Leitura do resultado:** das 59 mudanças temporárias, 57 foram detectadas e duas são equivalentes: E8, apagar o erro depois da conferência dos campos, porque nesse caminho o aviso novo substitui o antigo; e G6, porque o campo de e-mail já descarta os espaços. As outras 7 da F11 foram detectadas, inclusive apagar ao digitar (E6 e E7), o que valida o teste de caracterização. As demais repetem as fatias F09, F08, F07, F06 e F12, no mesmo envio. Os arquivos foram restaurados, com os 27 testes passando.
