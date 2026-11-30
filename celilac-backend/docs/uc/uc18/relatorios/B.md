@@ -10,7 +10,7 @@
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
 | Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (rascunho) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469` |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -298,6 +298,20 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - Antes do envio, o commit do teste foi refeito para a senha fictícia ser gerada na execução, e o RED foi repetido sobre o commit final.
 - A conferência de que a senha segue sem alteração (RN01) já é feita pelo teste do CA06.
 - *Executado nesta fase:* PR #216 em rascunho, com o GitGuardian sem segredos. A CI do backend passou, mas não executa o frontend (ADR-007).
+- `evertonfoz` autorizou a continuação, do GREEN até a revisão, em 2026-11-30.
+- *Executado nesta fase:* **GREEN** — com e-mail ou senha vazios ou só com espaços, a tela mostra "Preencha todos os campos", acima do botão, e não envia; a senha enviada não é alterada. Testes sem mudança: 15 aprovados; análise estática e compilação sem erro (commit `80fec64`).
+- *Executado nesta fase:* **REFACTOR** — o transporte falso, o preenchimento com envio e a espera de uma volta do laço de eventos, repetidos nos testes da F06, da F12 e da F07, foram reunidos em um só lugar. Conferências e nomes dos testes não mudaram (commit `1c5fa0a`).
+- *Executado nesta fase:* **prova por mutação, primeira rodada**, com 30 mudanças temporárias: 27 detectadas, uma equivalente (conferir o e-mail sem `trim`, porque o campo de e-mail já descarta os espaços) e **duas não detectadas**: nenhum teste conferia que o aviso não aparece com os campos preenchidos.
+- **Teste acrescentado depois do código:** `should not show the required fields message when both fields are filled (CA07)`, que passa de primeira (commit `4e3305f`).
+- *Executado nesta fase:* **prova por mutação, segunda rodada**: 29 detectadas e a equivalente. A rodada repete as quebras das fatias F06 e F12, e mostra que o REFACTOR não enfraqueceu os testes delas.
+- *Executado nesta fase:* verificação local do frontend na branch, com 7 passos aprovados e 16 testes.
+- **Limite até a F11:** depois do aviso, um novo envio com os campos preenchidos não o retira da tela.
+- *Aguardando evidência:* a conferência em navegador e contra a API real.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA07 e RN01, na tela | `should show a required fields message when a field is blank (CA07)`, 5 casos | passa; teve RED |
+| CA07, envio preenchido | `should not show the required fields message when both fields are filled (CA07)` | passa; acrescentado depois do código, validado por mutação |
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -424,6 +438,9 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 120 | F07: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-inicio.txt` |
 | 121 | F07: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-red.txt` |
 | 122 | F07: PR #216 em rascunho e #189 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-red-publicacao.txt` |
+| 123 | F07: prova por mutação, primeira rodada | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-mutacao-primeira.txt` |
+| 124 | F07: prova por mutação, depois do teste acrescentado | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-mutacao.txt` |
+| 125 | F07: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-suite.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -445,6 +462,8 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - O frontend não tem CI: o item dele no gate fica pendente.
 - Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado.
 - Achado da F06, resolvido: o teste do CA06 só acusava o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` estava definida (evidência 101). Corrigido no bug #213, integrado no commit `8c47dcd` (§2.11).
+- Achado da F07, a decidir: o material de origem pede estilo próprio para a mensagem de erro (classe `error` no parágrafo e regra no arquivo de estilos), e a seção 11 da especificação o cita, mas nenhuma fatia o cobre. Não foi implementado.
+- Achado da F07, para a conferência com o material: ele nomeia o serviço `authApi.ts` e põe os tipos em um arquivo próprio, em uma pasta de tipos; o frontend usa `authService.ts` com os tipos no mesmo arquivo, sem decisão registrada. Nada foi alterado.
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.
 - Revisão em modo solo não é revisão independente.
