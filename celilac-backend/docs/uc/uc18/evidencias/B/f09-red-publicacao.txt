@@ -1,0 +1,32 @@
+**O que foi executado:** F09: publicação do RED no PR #218 em rascunho.<br>
+**Data e hora UTC:** 2026-11-30T14:48:24Z<br>
+**Commit de base:** ab741781f6c5279df89dd2de4a925a2ce0a98c43<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 218
+#218 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: ab741781f6c5279df89dd2de4a925a2ce0a98c43
+https://github.com/evertonfoz/dsc-tests/pull/218
+
+$ git log --oneline origin/main..origin/feature/uc18-f09-botao-bloqueado
+ab74178 docs(uc18): registra o RED da F09 (refs #191)
+cb13ed3 test(login): botão bloqueado durante o envio, ainda falhando (refs #191)
+54a21b4 docs(uc18): registra o merge e o encerramento da F08 (refs #190)
+
+$ gh run view 46442845752 (CI do backend, acionada pelos registros)
+conclusão: success | commit: ab741781f6c5279df89dd2de4a925a2ce0a98c43
+Integração e E2E (PostgreSQL de testes): success
+Smoke do Docker Compose (API + banco + run-checks): success
+Qualidade (lint, build, testes rápidos, método): success
+(este fluxo não executa os testes nem o build do frontend: o RED não aparece nele)
+
+$ gh pr checks 218 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 191
+#191 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** o PR #218 está aberto em rascunho, com o RED, sem revisão registrada e sem issue que o merge fecharia. O GitGuardian não apontou segredos. A CI do backend passou, mas não executa o frontend (ADR-007), por isso o RED não aparece nela. A #191 está em `In Progress`.

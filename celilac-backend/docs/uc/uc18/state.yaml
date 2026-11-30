@@ -165,11 +165,11 @@ fatias:
     criterios: [CA09, RF06]
     issue: 191
     branch: feature/uc18-f09-botao-bloqueado
-    pr: null
+    pr: 218
     status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f09-inicio.txt, evidencias/B/f09-red.txt]
+    evidencias: [evidencias/B/f09-inicio.txt, evidencias/B/f09-red.txt, evidencias/B/f09-red-publicacao.txt]
   - id: F11
     comportamento: "Tela: a mensagem de erro anterior some em um novo envio"
     criterios: [CA11]
