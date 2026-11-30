@@ -195,8 +195,8 @@ fatias:
     criterios: [CA20, RF07, FE02]
     issue: 194
     branch: feature/uc18-f15-prazo-de-espera
-    pr: null
+    pr: 221
     status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f15-prova-do-prazo.txt, evidencias/B/f15-inicio.txt, evidencias/B/f15-red.txt]
+    evidencias: [evidencias/B/f15-prova-do-prazo.txt, evidencias/B/f15-inicio.txt, evidencias/B/f15-red.txt, evidencias/B/f15-red-publicacao.txt]

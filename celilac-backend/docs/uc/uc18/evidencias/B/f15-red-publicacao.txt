@@ -1,0 +1,32 @@
+**O que foi executado:** F15: PR #221 em rascunho e #194 em andamento.<br>
+**Data e hora UTC:** 2026-11-30T17:50:41Z<br>
+**Commit de base:** 519995797be48f9eccca400755598235ab08629b<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 221
+#221 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: 519995797be48f9eccca400755598235ab08629b
+https://github.com/evertonfoz/dsc-tests/pull/221
+
+$ git log --oneline origin/main..origin/feature/uc18-f15-prazo-de-espera
+5199957 docs(uc18): registra o RED da F15 (refs #194)
+9b09fff test(login): pedido sem resposta é encerrado após 10 segundos, ainda falhando (refs #194)
+24aacd1 docs(uc18): registra o encerramento da F10 e a prontidão da F15 (refs #194)
+
+$ gh run view 46477513825 (CI do backend, acionada pelos registros)
+conclusão: success | commit: 519995797be48f9eccca400755598235ab08629b
+Integração e E2E (PostgreSQL de testes): success
+Smoke do Docker Compose (API + banco + run-checks): success
+Qualidade (lint, build, testes rápidos, método): success
+(este fluxo não executa os testes nem o build do frontend: o RED não aparece nele)
+
+$ gh pr checks 221 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 194
+#194 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** PR #221 em rascunho, integrável, com a ponta `5199957`, sem revisão registrada no GitHub e sem issue que o merge fecharia. CI do backend e GitGuardian aprovados; esse fluxo não executa o frontend, e o RED está em `evidencias/B/f15-red.txt`. #194 em `In Progress`.

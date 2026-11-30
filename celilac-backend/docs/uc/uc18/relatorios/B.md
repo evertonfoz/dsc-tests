@@ -9,7 +9,7 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (integrado); F15: `feature/uc18-f15-prazo-de-espera` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (integrado); F15: `feature/uc18-f15-prazo-de-espera` / #221 (rascunho) |
 | Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f`, merge `b3f4876`; F15: RED `9b09fff` |
 
 ## 1. Objetivo da fase
@@ -456,6 +456,7 @@ Decisão tomada antes de a fatia começar, como pede a [ADR-006 do frontend](../
 - O commit do RED traz o que o teste precisa para rodar: o [servidor local que não responde](../../../../../celilac-frontend/src/test/node/silentServer.ts) e a [compilação separada](../../../../../celilac-frontend/tsconfig.nodetest.json) da pasta de testes que usam o Node. Não há código do prazo.
 - **Erro corrigido antes do commit:** a primeira versão da configuração não incluía o arquivo de preparação dos testes, e a compilação não reconhecia as conferências de tela. Os experimentos não usavam essas conferências, por isso não mostraram o problema. A saída com o erro não foi guardada.
 - As conferências aos 9999 ms passam no código atual, e a do botão liberado não chegou a rodar no RED: as duas serão provadas por mutação.
+- *Executado nesta fase:* PR #221 em rascunho, com o GitGuardian sem segredos. A CI do backend passou, mas não executa o frontend (ADR-007).
 - *Aguardando evidência:* a medição com relógio real, a fazer com o prazo no código.
 
 ## 3. Evidências
@@ -633,6 +634,7 @@ Decisão tomada antes de a fatia começar, como pede a [ADR-006 do frontend](../
 | 170 | F15: experimento sobre como provar o prazo de 10 segundos, em cópia isolada | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-prova-do-prazo.txt` |
 | 171 | F15: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-inicio.txt` |
 | 172 | F15: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-red.txt` |
+| 173 | F15: PR #221 em rascunho e #194 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-red-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
