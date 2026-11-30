@@ -1,7 +1,7 @@
 import { isAxiosError } from 'axios';
 import { type SubmitEvent, useState } from 'react';
 
-import { login } from '../api/authService';
+import { login } from '../api/authApi';
 
 // Envia as credenciais à API. O JWT recebido não é guardado (RN03 do UC18).
 export function LoginPage() {
