@@ -10,7 +10,7 @@ export function LoginPage() {
   const [errorMessage, setErrorMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     // Sem isto, o navegador recarregaria a página (CA06).
     event.preventDefault();
     // Vazio ou só com espaços: nada é enviado (CA07). A senha não é alterada (RN01).
@@ -20,22 +20,20 @@ export function LoginPage() {
     }
     // Bloqueia o botão até o pedido terminar (CA09).
     setLoading(true);
-    void login({ email, password })
-      .then((response) => {
-        // A resposta traz o token: só em desenvolvimento (CA17, ADR-009).
-        if (import.meta.env.DEV) {
-          console.log(response);
-        }
-      })
-      .catch((error: unknown) => {
-        // Só o 401 é recusa (CA08, ADR-004). As demais falhas ficam sem mensagem até a F10.
-        if (isAxiosError(error) && error.response?.status === 401) {
-          setErrorMessage('E-mail ou senha inválidos');
-        }
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    try {
+      const response = await login({ email, password });
+      // A resposta traz o token: só em desenvolvimento (CA17, ADR-009).
+      if (import.meta.env.DEV) {
+        console.log(response);
+      }
+    } catch (error) {
+      // Só o 401 é recusa (CA08, ADR-004). As demais falhas ficam sem mensagem até a F10.
+      if (isAxiosError(error) && error.response?.status === 401) {
+        setErrorMessage('E-mail ou senha inválidos');
+      }
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
