@@ -1,0 +1,28 @@
+**O que foi executado:** Cabeçalho do material (#224): login aceito e login recusado no navegador sem janela, contra a API real, na main.<br>
+**Data e hora UTC:** 2026-11-30T19:14:34Z<br>
+**Commit de base:** 4ed537fef0eb763e2c7ec8d715b9612626147920<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+tela em http://localhost:5292 (pnpm run dev), API em http://localhost:3292, navegador sem janela
+
+1. login aceito
+         observado: POST http://localhost:3292/auth/login | status 200 | Content-Type: application/json | chaves do corpo: email, password | senha igual à digitada: sim | e-mail enviado: "pessoa@exemplo.com"
+  OK     um pedido, com status 200
+  OK     sem mensagem de erro, botão liberado, sem exceção
+         observado: console.log: 1 chamada(s) | chaves: access_token, user | user: id, name, email, role | token: 3 partes (valor omitido) | role: admin
+  OK     o console mostra access_token e user com id, name, email e role
+
+2. senha errada
+         observado: POST http://localhost:3292/auth/login | status 401 | Content-Type: application/json | chaves do corpo: email, password | senha igual à digitada: sim | e-mail enviado: "pessoa@exemplo.com"
+  OK     um pedido, com status 401
+  OK     mostra "E-mail ou senha inválidos" e libera o botão
+  OK     nada é escrito com console.log e não há exceção
+
+conferências: 6 | falharam: 0
+
+ocorrências dos três segredos no registro da API: 0
+```
+
+**Leitura do resultado:** As 6 conferências passaram, contra a API real e em origens diferentes: o login aceito respondeu 200 e a senha errada, 401, ambos com Content-Type: application/json no pedido. Os demais cenários da conferência anterior não foram repetidos.

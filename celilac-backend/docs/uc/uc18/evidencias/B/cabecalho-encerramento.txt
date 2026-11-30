@@ -1,0 +1,20 @@
+**O que foi executado:** Cabeçalho do material (#224): encerramento da issue, com autorização.<br>
+**Data e hora UTC:** 2026-11-30T19:14:52Z<br>
+**Commit de base:** 4ed537fef0eb763e2c7ec8d715b9612626147920<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh issue view 224
+#224: CLOSED (COMPLETED) em 2026-11-30T19:14:51Z, comentários: 1
+comentário de encerramento: https://github.com/evertonfoz/dsc-tests/issues/224#issuecomment-7289078227
+
+$ outras issues (estado e última atualização, antes do merge e depois)
+179 OPEN 2026-11-29T15:44:50Z
+27 OPEN 2026-11-29T17:08:52Z
+sem alteração
+
+PRs abertos: 0
+```
+
+**Leitura do resultado:** A #224 foi encerrada como concluída, com um comentário. #179 e #27 não mudaram, e não há PR aberto.

@@ -1,0 +1,43 @@
+**O que foi executado:** Cabeçalho do material (#224): integração do PR #225, CI da main e verificação local do frontend.<br>
+**Data e hora UTC:** 2026-11-30T19:14:01Z<br>
+**Commit de base:** 4ed537fef0eb763e2c7ec8d715b9612626147920<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr merge 225 --merge --match-head-commit 4071e82...  (executado antes; resultado consultado abaixo)
+PR #225: MERGED em 2026-11-30T19:12:28Z, commit de merge 4ed537fef0eb763e2c7ec8d715b9612626147920
+commit de merge e pais: 4ed537f 351fb9b 4071e82 | Merge pull request #225 from evertonfoz/chore/uc18-cabecalho-do-material
+origin/main: 4ed537f
+arquivos da main iguais aos da ponta da branch: sim
+branch mantida no GitHub: 4071e82
+#224: OPEN
+
+$ gh run view (CI na main; executa somente o backend)
+celilac-backend CI: success em 4ed537f
+  Qualidade (lint, build, testes rápidos, método): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Integração e E2E (PostgreSQL de testes): success
+https://github.com/evertonfoz/dsc-tests/actions/runs/46492684978
+
+pasta de trabalho separada em 4ed537f, sem arquivo .env: não existe
+$ scripts/verify.sh  (celilac-frontend, na main depois da integração; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  5 passed (5)
+      Tests  35 passed (35)
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** O PR #225 foi integrado no commit 4ed537f, com os arquivos iguais aos da ponta da branch e a branch mantida. A CI da main, que é do backend, passou, e a verificação local do frontend na main passou nos 7 passos, com 35 testes. Neste momento a #224 ainda estava aberta.

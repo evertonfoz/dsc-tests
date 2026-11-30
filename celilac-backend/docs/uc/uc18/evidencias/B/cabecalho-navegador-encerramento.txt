@@ -1,0 +1,32 @@
+**O que foi executado:** Cabeçalho do material (#224): encerramento da API, da tela e do banco temporário desta conferência.<br>
+**Data e hora UTC:** 2026-11-30T19:14:36Z<br>
+**Commit de base:** 4ed537fef0eb763e2c7ec8d715b9612626147920<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## processos iniciados nesta conferência
+tela: porta 5292 livre: sim | processos no grupo: 0
+api: porta 3292 livre: sim | processos no grupo: 0
+navegadores sem janela ainda abertos, desta conferência: 0
+
+## contêiner temporário desta conferência: parar, sem remover
+
+## contêineres depois
+celilac-api | running
+celilac-postgres | running
+celilac-postgres-test | running
+celilac-uc18-postgres-test | exited
+celilac-uc18-postgres-test-2 | exited
+celilac-uc18-postgres-test-3 | exited
+celilac-uc18-postgres-test-4 | exited
+celilac-uc18-postgres-test-5 | exited
+celilac-uc18-postgres-test-6 | exited
+
+## diferença em relação ao início
+nenhuma
+
+arquivos alterados na cópia de trabalho: 0
+```
+
+**Leitura do resultado:** Os processos iniciados terminaram, as portas ficaram livres e o sexto contêiner temporário voltou a ficar parado, sem ter sido removido. Entre os contêineres consultados, não há diferença em relação ao início.

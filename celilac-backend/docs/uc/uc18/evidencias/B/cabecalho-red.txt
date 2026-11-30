@@ -1,0 +1,31 @@
+**O que foi executado:** Cabeçalho do material (#224): teste novo falhando antes da mudança, em cópia limpa. O código de saída 0 indica que a falha esperada foi confirmada.<br>
+**Data e hora UTC:** 2026-11-30T19:08:15Z<br>
+**Commit de base:** 4debf585f56268a95fd36d5637df266040fc1ed2<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+pasta de trabalho separada em 4debf58, sem arquivo .env: não existe | alterações: 0
+$ git diff --stat do commit do teste
+ celilac-frontend/src/api/apiClient.test.ts | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+$ pnpm test
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/api/apiClient.test.ts > Cabeçalho padrão do cliente HTTP (material de origem) > should declare JSON as the content type when the client is created (material, passo 2)
+AssertionError: expected undefined to be 'application/json' // Object.is equality
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 34 passed (35)
+código de saída: 1
+
+$ pnpm lint
+código de saída: 0
+
+$ pnpm build
+✓ built in 72ms
+código de saída: 0
+
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** No commit do teste (4debf58), rodaram 35 testes: 34 passaram e o novo falhou por asserção, porque o cabeçalho não estava definido. Lint e build passaram. É um teste de configuração, e não de comportamento visto na tela.

@@ -1,0 +1,107 @@
+**O que foi executado:** README, perfil e roteiro (#226): verificação local do frontend e roteiro de navegador na branch, em cópia limpa.<br>
+**Data e hora UTC:** 2026-11-30T19:39:50Z<br>
+**Commit de base:** 00f73d0e32deb41ac60448dd1710fc872556df01<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+pasta de trabalho separada em 00f73d0, sem arquivo .env: não existe | alterações: 0
+
+$ git diff --stat do commit da mudança
+ celilac-frontend/README.md                       |  8 +++---
+ celilac-frontend/project-profile.md              |  4 +--
+ celilac-frontend/scripts/verificar-navegador.mjs | 32 ++++++------------------
+ 3 files changed, 14 insertions(+), 30 deletions(-)
+
+$ scripts/verify.sh --remote  (celilac-frontend, na branch; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  5 passed (5)
+      Tests  35 passed (35)
+
+## tela em http://localhost:5293 (pnpm run dev), sem API no ar
+$ node scripts/verificar-navegador.mjs http://localhost:5293
+Navegador: <omitido>, sem janela, 1280x800
+
+Rota /
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "E-mail"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+  OK     a raiz não fica no histórico (replace)
+
+Rota /login
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "Senha"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+
+Rota /dashboard
+  OK     endereço final /dashboard
+  OK     título "Dashboard"
+  OK     texto contém "área autenticada"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Rota /unauthorized
+  OK     endereço final /unauthorized
+  OK     título "Acesso negado"
+  OK     texto contém "não possui permissão"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Envio com os campos vazios (CA07 do UC18)
+  OK     mostra "Preencha todos os campos"
+  OK     nenhum pedido é feito
+  OK     a página não é recarregada
+  OK     sem erros no console
+
+Observação da pendência P1 (endereço inexistente), sem critério de aceite
+    endereço: /endereco-inexistente; conteúdo exibido: nenhum (tela em branco)
+    aviso no console: No routes matched location "/endereco-inexistente"
+
+RESULTADO: todas as conferências passaram.
+código de saída: 0 (esperado: 0)
+
+## quebra proposital: sem o return da validação (somente o trecho do envio)
+Envio com os campos vazios (CA07 do UC18)
+  FALHOU mostra "Preencha todos os campos" — obtido: "Não foi possível entrar. Tente novamente."
+  FALHOU nenhum pedido é feito — obtido: [{"metodo":"OPTIONS","url":"http://localhost:3293/auth/login","tipo":"Other"},{"metodo":"POST","url":"http://localhost:3293/auth/login","tipo":"XHR"}]
+  OK     a página não é recarregada
+  FALHOU sem erros no console — obtido: ["Failed to load resource: net::ERR_CONNECTION_REFUSED"]
+
+RESULTADO: 3 conferência(s) falharam.
+código de saída: 1 (esperado: 1)
+
+## código restaurado (somente o resultado)
+RESULTADO: todas as conferências passaram.
+código de saída: 0 (esperado: 0)
+
+porta 5293 com processo escutando: 0 | processos no grupo: 0
+alterações na cópia depois: 0
+```
+
+**Leitura do resultado:** Na branch (00f73d0), em cópia sem .env, a verificação local passou nos 7 passos, com 35 testes. Com a tela no ar e sem API, o roteiro atualizado passou em todas as conferências; com a validação quebrada de propósito, reprovou em 3; restaurado o código, passou de novo. A tela foi encerrada e a cópia ficou sem alteração.

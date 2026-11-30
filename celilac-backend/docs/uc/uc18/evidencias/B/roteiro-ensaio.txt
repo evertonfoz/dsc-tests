@@ -1,0 +1,359 @@
+**O que foi executado:** Ensaio, em cópia temporária, de atualizar o README, o perfil e o roteiro de navegador do frontend para a versão com login.<br>
+**Data e hora UTC:** 2026-11-30T19:18:23Z<br>
+**Commit de base:** 4ed537fef0eb763e2c7ec8d715b9612626147920<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+alterações antes do ensaio: 0
+tela em http://localhost:5293 (pnpm run dev), com o endereço da API apontando para uma porta sem serviço
+
+## 1. roteiro atual, sem mudança
+Navegador: <omitido>, sem janela, 1280x800
+
+Rota /
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "E-mail"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+  OK     a raiz não fica no histórico (replace)
+
+Rota /login
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "Senha"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+
+Rota /dashboard
+  OK     endereço final /dashboard
+  OK     título "Dashboard"
+  OK     texto contém "área autenticada"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Rota /unauthorized
+  OK     endereço final /unauthorized
+  OK     título "Acesso negado"
+  OK     texto contém "não possui permissão"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Envio do formulário (RN02, CA07 e observação da pendência P3)
+  OK     campos preenchidos antes do envio
+  FALHOU nenhuma requisição fora do servidor da própria interface (a API não é chamada) — obtido: [{"metodo":"OPTIONS","url":"http://localhost:3293/auth/login","tipo":"Other"},{"metodo":"POST","url":"http://localhost:3293/auth/login","tipo":"XHR"}]
+  FALHOU nenhuma requisição por fetch ou XMLHttpRequest — obtido: [{"metodo":"POST","url":"http://localhost:3293/auth/login","tipo":"XHR"}]
+  OK     os dados digitados não aparecem em nenhum endereço pedido
+  Observado depois do clique em "Entrar":
+    total de pedidos ao servidor da interface: 2
+    endereço: /login
+    página recarregada: não
+    campos: preenchidos
+
+Observação da pendência P1 (endereço inexistente), sem critério de aceite
+    endereço: /endereco-inexistente; conteúdo exibido: nenhum (tela em branco)
+    aviso no console: No routes matched location "/endereco-inexistente"
+
+RESULTADO: 2 conferência(s) falharam.
+código de saída: 1 (esperado: 1)
+
+## 2. roteiro atualizado
+Navegador: <omitido>, sem janela, 1280x800
+
+Rota /
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "E-mail"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+  OK     a raiz não fica no histórico (replace)
+
+Rota /login
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "Senha"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+
+Rota /dashboard
+  OK     endereço final /dashboard
+  OK     título "Dashboard"
+  OK     texto contém "área autenticada"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Rota /unauthorized
+  OK     endereço final /unauthorized
+  OK     título "Acesso negado"
+  OK     texto contém "não possui permissão"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Envio com os campos vazios (CA07 do UC18)
+  OK     mostra "Preencha todos os campos"
+  OK     nenhum pedido é feito
+  OK     a página não é recarregada
+  OK     sem erros no console
+
+Observação da pendência P1 (endereço inexistente), sem critério de aceite
+    endereço: /endereco-inexistente; conteúdo exibido: nenhum (tela em branco)
+    aviso no console: No routes matched location "/endereco-inexistente"
+
+RESULTADO: todas as conferências passaram.
+código de saída: 0 (esperado: 0)
+
+## 3. quebra proposital: sem o return da validação, o envio vazio chama a API
+Navegador: <omitido>, sem janela, 1280x800
+
+Rota /
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "E-mail"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+  OK     a raiz não fica no histórico (replace)
+
+Rota /login
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "Senha"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+
+Rota /dashboard
+  OK     endereço final /dashboard
+  OK     título "Dashboard"
+  OK     texto contém "área autenticada"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Rota /unauthorized
+  OK     endereço final /unauthorized
+  OK     título "Acesso negado"
+  OK     texto contém "não possui permissão"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Envio com os campos vazios (CA07 do UC18)
+  FALHOU mostra "Preencha todos os campos" — obtido: "Não foi possível entrar. Tente novamente."
+  FALHOU nenhum pedido é feito — obtido: [{"metodo":"OPTIONS","url":"http://localhost:3293/auth/login","tipo":"Other"},{"metodo":"POST","url":"http://localhost:3293/auth/login","tipo":"XHR"}]
+  OK     a página não é recarregada
+  FALHOU sem erros no console — obtido: ["Failed to load resource: net::ERR_CONNECTION_REFUSED"]
+
+Observação da pendência P1 (endereço inexistente), sem critério de aceite
+    endereço: /endereco-inexistente; conteúdo exibido: nenhum (tela em branco)
+    aviso no console: No routes matched location "/endereco-inexistente"
+
+RESULTADO: 3 conferência(s) falharam.
+código de saída: 1 (esperado: 1)
+
+## 4. código restaurado
+Navegador: <omitido>, sem janela, 1280x800
+
+Rota /
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "E-mail"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+  OK     a raiz não fica no histórico (replace)
+
+Rota /login
+  OK     endereço final /login
+  OK     título "Login"
+  OK     texto contém "Senha"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     CSS: botão azul #2563eb
+  OK     sem erros no console
+
+Rota /dashboard
+  OK     endereço final /dashboard
+  OK     título "Dashboard"
+  OK     texto contém "área autenticada"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Rota /unauthorized
+  OK     endereço final /unauthorized
+  OK     título "Acesso negado"
+  OK     texto contém "não possui permissão"
+  OK     CSS: fundo da página #f3f4f6
+  OK     CSS: fonte Arial
+  OK     CSS: cartão branco com largura máxima de 420px
+  OK     sem erros no console
+
+Envio com os campos vazios (CA07 do UC18)
+  OK     mostra "Preencha todos os campos"
+  OK     nenhum pedido é feito
+  OK     a página não é recarregada
+  OK     sem erros no console
+
+Observação da pendência P1 (endereço inexistente), sem critério de aceite
+    endereço: /endereco-inexistente; conteúdo exibido: nenhum (tela em branco)
+    aviso no console: No routes matched location "/endereco-inexistente"
+
+RESULTADO: todas as conferências passaram.
+código de saída: 0 (esperado: 0)
+
+## 5. lint e documentos, com a mudança
+pnpm lint: código de saída 0
+OK: 57 documento(s), 322 referência(s) verificada(s), nenhuma quebrada.
+
+ celilac-frontend/README.md                       |  8 +++---
+ celilac-frontend/project-profile.md              |  4 +--
+ celilac-frontend/scripts/verificar-navegador.mjs | 32 ++++++------------------
+ 3 files changed, 14 insertions(+), 30 deletions(-)
+diff --git a/celilac-frontend/README.md b/celilac-frontend/README.md
+index a4eae5e..ed7f4b4 100644
+--- a/celilac-frontend/README.md
++++ b/celilac-frontend/README.md
+@@ -1,8 +1,8 @@
+ # CeliLac — frontend
+
+-Base da interface do caso de uso UC17, "Autenticar usuário". Ainda **não há login**: veja `docs/adr/ADR-001-autenticacao-adiada-uc17.md`.
++Interface do CeliLac: a base veio do caso de uso UC17, "Autenticar usuário", e o login, ligado à API, do UC18, "Entrar com e-mail e senha". A tela **não guarda o JWT** recebido: ainda não há sessão, rotas protegidas nem controle por perfil (`docs/adr/ADR-008-relacao-do-uc18-com-o-uc17.md`).
+
+-> Siglas: UC (caso de uso), API (*Application Programming Interface*, a interface pela qual outros programas usam o sistema), URL (*Uniform Resource Locator*, endereço de um recurso), ADR (*Architecture Decision Record*, registro de decisão arquitetural).
++> Siglas: UC (caso de uso), API (*Application Programming Interface*, a interface pela qual outros programas usam o sistema), URL (*Uniform Resource Locator*, endereço de um recurso), ADR (*Architecture Decision Record*, registro de decisão arquitetural), JWT (*JSON Web Token*, credencial assinada que identifica a pessoa), CORS (*Cross-Origin Resource Sharing*, regra do navegador para chamadas a outro endereço).
+
+ ## Como executar
+ Requer Node e pnpm (gerenciador de pacotes).
+@@ -15,6 +15,8 @@ pnpm dev
+
+ A aplicação abre em `http://localhost:5173`.
+
++Para entrar, a API do `celilac-backend` precisa estar no ar, no endereço de `VITE_API_BASE_URL`, com `CORS_ORIGIN` igual ao endereço da tela e um usuário já criado. Sem isso, a tela abre, mas o login não funciona.
++
+ ## Configuração
+ | Variável | Para que serve |
+ |---|---|
+@@ -31,7 +33,7 @@ scripts/verify.sh
+
+ Com `--remote`, o estado também é conferido no GitHub (exige o `gh` autenticado).
+
+-Rotas no navegador, com `pnpm dev` no ar em outro terminal (exige o <navegador>; use a porta que o `pnpm dev` mostrar):
++Rotas e envio com os campos vazios no navegador, com `pnpm dev` no ar em outro terminal (não precisa da API; exige o <navegador>; use a porta que o `pnpm dev` mostrar):
+
+ ```bash
+ node scripts/verificar-navegador.mjs http://localhost:5173
+diff --git a/celilac-frontend/project-profile.md b/celilac-frontend/project-profile.md
+index dddbd5d..be87102 100644
+--- a/celilac-frontend/project-profile.md
++++ b/celilac-frontend/project-profile.md
+@@ -38,7 +38,7 @@ Política de versões: `docs/adr/ADR-002-versoes-atuais-e-react-router.md` (inst
+ | Validar estado do UC | `method/scripts/check-state.sh docs/uc/uc17/state.yaml` |
+ | Validar links dos documentos | `node method/scripts/check-links.mjs method docs project-profile.md prompts README.md` |
+ | Verificação local | `scripts/verify.sh` (com `--remote`, confere o estado no GitHub) |
+-| Rotas no navegador | com `pnpm dev` no ar: `node scripts/verificar-navegador.mjs http://localhost:5173` (exige o <navegador>; caminho padrão do macOS ou variável `CHROME_PATH`; use a porta que o `pnpm dev` mostrar) |
++| Rotas e envio com campos vazios no navegador | com `pnpm dev` no ar, sem precisar da API: `node scripts/verificar-navegador.mjs http://localhost:5173` (exige o <navegador>; caminho padrão do macOS ou variável `CHROME_PATH`; use a porta que o `pnpm dev` mostrar) |
+
+ ## 4. Infraestrutura
+ | Serviço | Porta | Observação |
+@@ -69,6 +69,6 @@ Sem contêiner, banco ou volume nesta entrega.
+ ## 9. Limites conhecidos
+ | Limite | Registro |
+ |---|---|
+-| A API do CeliLac não tem autenticação | `docs/adr/ADR-001-autenticacao-adiada-uc17.md` |
++| A tela não guarda o JWT (*JSON Web Token*) do login: sem sessão, rotas protegidas ou controle por perfil | `docs/adr/ADR-008-relacao-do-uc18-com-o-uc17.md` |
+ | Sem CI e sem contêineres | `docs/adr/ADR-003-sem-ci-e-conteineres-uc17.md` |
+ | O planejamento (fase A) acontece antes da base do projeto existir | `docs/adr/ADR-003-sem-ci-e-conteineres-uc17.md` |
+diff --git a/celilac-frontend/scripts/verificar-navegador.mjs b/celilac-frontend/scripts/verificar-navegador.mjs
+index 94c7f2b..a0de414 100644
+--- a/celilac-frontend/scripts/verificar-navegador.mjs
++++ b/celilac-frontend/scripts/verificar-navegador.mjs
+@@ -169,17 +169,9 @@ try {
+     if (rota.captura) await capturar(rota.captura);
+   }
+
+-  console.log('\nEnvio do formulário (RN02, CA07 e observação da pendência P3)');
++  console.log('\nEnvio com os campos vazios (CA07 do UC18)');
+   await abrir('/login');
+   await avaliar('window.__marca = 1');
+-  const digitar = async (seletor, texto) => {
+-    await avaliar(`document.querySelector('${seletor}').focus()`);
+-    await enviar('Input.insertText', { text: texto });
+-  };
+-  await digitar('input[type=email]', 'pessoa@exemplo.com');
+-  await digitar('input[type=password]', 'senha-de-teste');
+-  const preenchido = await avaliar(`[...document.querySelectorAll('input')].map((i) => i.value)`);
+-  conferir('campos preenchidos antes do envio', preenchido.every(Boolean), preenchido);
+   const ponto = await avaliar(`(() => {
+     const r = document.querySelector('button[type=submit]').getBoundingClientRect();
+     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+@@ -192,25 +184,15 @@ try {
+   const pedidos = eventos
+     .filter((e) => e.method === 'Network.requestWillBeSent')
+     .map(({ params }) => ({ metodo: params.request.method, url: params.request.url, tipo: params.type }));
+-  const fora = pedidos.filter((p) => !p.url.startsWith(`${base}/`));
+-  const porCodigo = pedidos.filter((p) => p.tipo === 'XHR' || p.tipo === 'Fetch');
+-  conferir('nenhuma requisição fora do servidor da própria interface (a API não é chamada)', fora.length === 0, fora);
+-  conferir('nenhuma requisição por fetch ou XMLHttpRequest', porCodigo.length === 0, porCodigo);
+-  conferir('os dados digitados não aparecem em nenhum endereço pedido',
+-    !pedidos.some((p) => /pessoa|senha-de-teste/.test(p.url)), pedidos);
+   const depois = await avaliar(`({
+-    endereco: location.pathname + location.search + (location.href.endsWith('?') ? '?' : ''),
++    endereco: location.pathname + location.search,
+     marca: window.__marca ?? null,
+-    campos: [...document.querySelectorAll('input')].map((i) => i.value),
++    mensagem: document.querySelector('.error')?.textContent ?? null,
+   })`);
+-  console.log('  Observado depois do clique em "Entrar":');
+-  for (const p of pedidos.filter((q) => q.tipo === 'Document')) {
+-    console.log(`    pedido de página: ${p.metodo} ${p.url.replace(base, '')}`);
+-  }
+-  console.log(`    total de pedidos ao servidor da interface: ${pedidos.length}`);
+-  console.log(`    endereço: ${depois.endereco}`);
+-  console.log(`    página recarregada: ${depois.marca === null ? 'sim' : 'não'}`);
+-  console.log(`    campos: ${depois.campos.every((v) => v === '') ? 'vazios' : 'preenchidos'}`);
++  conferir('mostra "Preencha todos os campos"', depois.mensagem === 'Preencha todos os campos', depois.mensagem);
++  conferir('nenhum pedido é feito', pedidos.length === 0, pedidos);
++  conferir('a página não é recarregada', depois.marca === 1 && depois.endereco === '/login', depois);
++  conferir('sem erros no console', erros().length === 0, erros());
+
+   console.log('\nObservação da pendência P1 (endereço inexistente), sem critério de aceite');
+   await abrir('/endereco-inexistente');
+
+## 6. encerramento e desfazimento
+porta 5293 com processo escutando: 0 | processos no grupo: 0
+alterações na cópia: 0
+```
+
+**Leitura do resultado:** O roteiro atual falhou em 2 conferências, porque a tela agora chama a API. O atualizado passou em todas, sem API no ar; com a quebra proposital da validação de campos vazios, reprovou em 3 conferências; restaurado o código, voltou a passar. Lint e links aprovados, com 3 arquivos alterados. A tela foi encerrada e o ensaio, desfeito.

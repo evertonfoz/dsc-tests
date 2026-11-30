@@ -169,17 +169,9 @@ try {
     if (rota.captura) await capturar(rota.captura);
   }
 
-  console.log('\nEnvio do formulário (RN02, CA07 e observação da pendência P3)');
+  console.log('\nEnvio com os campos vazios (CA07 do UC18)');
   await abrir('/login');
   await avaliar('window.__marca = 1');
-  const digitar = async (seletor, texto) => {
-    await avaliar(`document.querySelector('${seletor}').focus()`);
-    await enviar('Input.insertText', { text: texto });
-  };
-  await digitar('input[type=email]', 'pessoa@exemplo.com');
-  await digitar('input[type=password]', 'senha-de-teste');
-  const preenchido = await avaliar(`[...document.querySelectorAll('input')].map((i) => i.value)`);
-  conferir('campos preenchidos antes do envio', preenchido.every(Boolean), preenchido);
   const ponto = await avaliar(`(() => {
     const r = document.querySelector('button[type=submit]').getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
@@ -192,25 +184,15 @@ try {
   const pedidos = eventos
     .filter((e) => e.method === 'Network.requestWillBeSent')
     .map(({ params }) => ({ metodo: params.request.method, url: params.request.url, tipo: params.type }));
-  const fora = pedidos.filter((p) => !p.url.startsWith(`${base}/`));
-  const porCodigo = pedidos.filter((p) => p.tipo === 'XHR' || p.tipo === 'Fetch');
-  conferir('nenhuma requisição fora do servidor da própria interface (a API não é chamada)', fora.length === 0, fora);
-  conferir('nenhuma requisição por fetch ou XMLHttpRequest', porCodigo.length === 0, porCodigo);
-  conferir('os dados digitados não aparecem em nenhum endereço pedido',
-    !pedidos.some((p) => /pessoa|senha-de-teste/.test(p.url)), pedidos);
   const depois = await avaliar(`({
-    endereco: location.pathname + location.search + (location.href.endsWith('?') ? '?' : ''),
+    endereco: location.pathname + location.search,
     marca: window.__marca ?? null,
-    campos: [...document.querySelectorAll('input')].map((i) => i.value),
+    mensagem: document.querySelector('.error')?.textContent ?? null,
   })`);
-  console.log('  Observado depois do clique em "Entrar":');
-  for (const p of pedidos.filter((q) => q.tipo === 'Document')) {
-    console.log(`    pedido de página: ${p.metodo} ${p.url.replace(base, '')}`);
-  }
-  console.log(`    total de pedidos ao servidor da interface: ${pedidos.length}`);
-  console.log(`    endereço: ${depois.endereco}`);
-  console.log(`    página recarregada: ${depois.marca === null ? 'sim' : 'não'}`);
-  console.log(`    campos: ${depois.campos.every((v) => v === '') ? 'vazios' : 'preenchidos'}`);
+  conferir('mostra "Preencha todos os campos"', depois.mensagem === 'Preencha todos os campos', depois.mensagem);
+  conferir('nenhum pedido é feito', pedidos.length === 0, pedidos);
+  conferir('a página não é recarregada', depois.marca === 1 && depois.endereco === '/login', depois);
+  conferir('sem erros no console', erros().length === 0, erros());
 
   console.log('\nObservação da pendência P1 (endereço inexistente), sem critério de aceite');
   await abrir('/endereco-inexistente');
