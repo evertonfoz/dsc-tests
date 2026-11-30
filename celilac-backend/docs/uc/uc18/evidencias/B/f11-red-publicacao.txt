@@ -1,0 +1,32 @@
+**O que foi executado:** F11: publicação do RED no PR #219 em rascunho.<br>
+**Data e hora UTC:** 2026-11-30T15:49:18Z<br>
+**Commit de base:** 63948516874711176fe4e6ae1990d3005768c559<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 219
+#219 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: 63948516874711176fe4e6ae1990d3005768c559
+https://github.com/evertonfoz/dsc-tests/pull/219
+
+$ git log --oneline origin/main..origin/feature/uc18-f11-limpar-erro
+6394851 docs(uc18): registra o RED da F11 (refs #192)
+2f6c2bb test(login): novo envio limpa o erro anterior, ainda falhando (refs #192)
+3a80d30 docs(uc18): registra o merge e o encerramento da F09 (refs #191)
+
+$ gh run view 46454510703 (CI do backend, acionada pelos registros)
+conclusão: success | commit: 63948516874711176fe4e6ae1990d3005768c559
+Qualidade (lint, build, testes rápidos, método): success
+Integração e E2E (PostgreSQL de testes): success
+Smoke do Docker Compose (API + banco + run-checks): success
+(este fluxo não executa os testes nem o build do frontend: o RED não aparece nele)
+
+$ gh pr checks 219 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 192
+#192 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** o PR #219 está aberto em rascunho, com o RED, sem revisão registrada e sem issue que o merge fecharia. O GitGuardian não apontou segredos. A CI do backend passou, mas não executa o frontend (ADR-007), por isso o RED não aparece nela. A #192 está em `In Progress`.
