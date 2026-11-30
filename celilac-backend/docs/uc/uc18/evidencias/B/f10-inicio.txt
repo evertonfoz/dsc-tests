@@ -1,0 +1,34 @@
+**O que foi executado:** F10: início e verificação local do frontend na main.<br>
+**Data e hora UTC:** 2026-11-30T16:09:50Z<br>
+**Commit de base:** 9302fba33d5dcca4042ce38f9b28d33a1c5192ff<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ branch da fatia, criada a partir da main
+branch: feature/uc18-f10-api-indisponivel | origin/main: 8626be6 | base comum: 8626be6
+9302fba docs(uc18): registra o merge e o encerramento da F11 (refs #192)
+
+#193: OPEN CeliLac — UC18 Entrar com e-mail e senha: In Progress
+
+pasta de trabalho separada em 8626be6, sem arquivo .env: não existe
+$ scripts/verify.sh  (celilac-frontend, na main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** a branch da F10 parte da `main` em 8626be6, com o commit dos registros da F11, e a #193 está em `In Progress`. Na `main`, em cópia sem arquivo `.env`, a verificação local do frontend passou nos 7 passos, com 27 testes.

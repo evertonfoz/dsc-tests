@@ -184,12 +184,12 @@ fatias:
     comportamento: "Tela: falha diferente da recusa mostra a mensagem de indisponibilidade"
     criterios: [CA10, RF07, FE02, FA03]
     issue: 193
-    branch: null
+    branch: feature/uc18-f10-api-indisponivel
     pr: null
-    status: planejada
+    status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: []
+    evidencias: [evidencias/B/f10-inicio.txt, evidencias/B/f10-red.txt]
   - id: F15
     comportamento: "Tela: um pedido sem resposta é encerrado após 10 segundos"
     criterios: [CA20, RF07, FE02]
