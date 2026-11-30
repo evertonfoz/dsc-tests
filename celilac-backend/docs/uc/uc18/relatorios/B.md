@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (pronto para revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -231,13 +231,29 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 - **REFACTOR:** não houve.
 - *Executado nesta fase:* **prova por mutação**, com 11 mudanças temporárias, desfeitas e não commitadas, todas acusadas pelo teste do CA06. Uma delas retira o cancelamento do envio e prova a parte que o RED não alcançou.
 - *Executado nesta fase:* verificação local do frontend na branch, com 7 passos aprovados e 8 testes.
-- *Executado nesta fase:* PR #212 marcado como pronto e #187 em `In Review`, com o GitGuardian sem segredos. Aguarda revisão de `evertonfoz`; não foi integrado.
+- *Executado nesta fase:* PR #212 marcado como pronto e #187 em `In Review`, com o GitGuardian sem segredos.
+- `evertonfoz` declarou ter revisado o PR #212 e autorizou a integração e o encerramento da #187 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* antes da integração, verificações do PR aprovadas e verificação local do frontend na branch com os 7 passos aprovados.
+- *Executado nesta fase:* PR #212 integrado no commit `fabcc4c`, com a branch mantida. Na `main` atualizada, em pasta nova e sem `.env`, a verificação local do frontend passou nos 7 passos, com 8 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
+- *Executado nesta fase:* #187 encerrada com comentário e movida para `Done`.
 - *Aguardando evidência:* o envio feito por um navegador à API real.
+- **Achado depois da integração:** sem `VITE_API_BASE_URL`, o teste do CA06 continua passando mesmo que o cliente deixe de usar o endereço base, porque compara um valor ausente com outro ausente. Com a variável definida, a quebra é detectada; a mutação correspondente foi executada com ela definida. A verificação local em pasta sem `.env` não pega essa quebra. O comportamento integrado envia ao endereço configurado, conforme o código; a limitação é do teste. Correção a decidir.
 - **Limite até a F08 e a F10:** a tela não trata a recusa nem a falha da API. Pelo código, o erro fica sem tratamento e o navegador o escreve no console, com os dados do pedido, entre eles a senha digitada. Não foi conferido em navegador.
 
 | Critério | Teste | Situação |
 |---|---|---|
 | CA06 e RF03, na tela | `should send the credentials when the filled form is submitted (CA06)` | passa; teve RED; envio sem recarregar provado por mutação |
+
+### 2.11. Bug do teste do envio do login (#213)
+Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, a correção e um PR próprio, até ele ficar pronto para revisão, antes da F12.
+
+- *Executado nesta fase:* **bug reproduzido** na `main` (`fabcc4c`), sem `.env`: com o cliente HTTP sem endereço base, os 8 testes passaram.
+- Causa: o teste do CA06 comparava o endereço do pedido com o valor lido de `VITE_API_BASE_URL`; sem a variável, os dois estavam ausentes.
+- **Correção, somente nos testes** (commit `1874dd8`): a configuração dos testes define um endereço fictício e o teste do CA06 exige que o endereço exista antes de comparar.
+- **Não houve RED** nem REFACTOR. A correção foi validada por **mutação**: em cópia sem `.env`, o cliente sem endereço base, a variável lida com outro nome e a retirada do endereço da configuração são acusados.
+- *Executado nesta fase:* com um `.env` temporário de outro valor, só na cópia separada, os testes usaram o endereço fictício; o build não incluiu esse endereço.
+- *Executado nesta fase:* verificação local do frontend com 7 passos aprovados e 8 testes.
+- *Executado nesta fase:* PR #214 aberto, com a CI do backend (que não executa o frontend) e o GitGuardian aprovados. Aguarda revisão de `evertonfoz`; não foi integrado.
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -340,6 +356,14 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 | 96 | F06: prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-mutacao.txt` |
 | 97 | F06: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-suite.txt` |
 | 98 | F06: PR #212 pronto para revisão e #187 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-green-publicacao.txt` |
+| 99 | F06: conferência do PR #212 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-antes-do-merge.txt` |
+| 100 | F06: integração do PR #212, CI da `main` e verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-integracao.txt` |
+| 101 | F06: sem a variável de endereço, o teste não acusa o cliente sem endereço base | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-endereco-base.txt` |
+| 102 | F06: encerramento da #187 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-encerramento.txt` |
+| 103 | Bug #213: reprodução antes da correção | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-reproducao.txt` |
+| 104 | Bug #213: prova da correção por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-mutacao.txt` |
+| 105 | Bug #213: verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-suite.txt` |
+| 106 | Bug #213: issue, envio e PR #214 pronto para revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -360,6 +384,7 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados. Aplicado na evidência da conferência acrescentada na F13.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado.
+- Achado da F06, a decidir: o teste do CA06 só acusa o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` está definida (evidência 101). Correção proposta no bug #213, ainda não integrada (§2.11).
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.
 - Revisão em modo solo não é revisão independente.

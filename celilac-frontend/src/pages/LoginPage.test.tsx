@@ -58,6 +58,8 @@ describe('UC18 — envio do login (F06)', () => {
     expect(transport).toHaveBeenCalledOnce();
     const [request] = transport.mock.calls[0];
     expect(request.method).toBe('post');
+    // Sem endereço definido, a comparação seguinte passaria com os dois valores ausentes.
+    expect(API_BASE_URL).toBeDefined();
     expect(request.baseURL).toBe(API_BASE_URL);
     expect(request.url).toBe('/auth/login');
     expect(JSON.parse(request.data as string)).toStrictEqual({

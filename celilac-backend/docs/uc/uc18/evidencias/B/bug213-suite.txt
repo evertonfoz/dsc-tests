@@ -1,0 +1,57 @@
+**O que foi executado:** Bug #213: verificação local do frontend com a correção.<br>
+**Data e hora UTC:** 2026-11-30T02:04:46Z<br>
+**Commit de base:** 1874dd82fc83c363f913feb48592bf902c9ce721<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+pasta de trabalho separada em 1874dd8, sem arquivo .env: não existe
+origin/main: fabcc4c | base comum com a branch: fabcc4c
+
+$ scripts/verify.sh  (celilac-frontend, na branch atualizada com a main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+
+$ git diff origin/main...HEAD -- . (somente o frontend)
+diff --git a/celilac-frontend/src/pages/LoginPage.test.tsx b/celilac-frontend/src/pages/LoginPage.test.tsx
+index de09124..69c9387 100644
+--- a/celilac-frontend/src/pages/LoginPage.test.tsx
++++ b/celilac-frontend/src/pages/LoginPage.test.tsx
+@@ -58,6 +58,8 @@ describe('UC18 — envio do login (F06)', () => {
+     expect(transport).toHaveBeenCalledOnce();
+     const [request] = transport.mock.calls[0];
+     expect(request.method).toBe('post');
++    // Sem endereço definido, a comparação seguinte passaria com os dois valores ausentes.
++    expect(API_BASE_URL).toBeDefined();
+     expect(request.baseURL).toBe(API_BASE_URL);
+     expect(request.url).toBe('/auth/login');
+     expect(JSON.parse(request.data as string)).toStrictEqual({
+diff --git a/celilac-frontend/vite.config.ts b/celilac-frontend/vite.config.ts
+index 9de2514..7657266 100644
+--- a/celilac-frontend/vite.config.ts
++++ b/celilac-frontend/vite.config.ts
+@@ -8,5 +8,7 @@ export default defineConfig({
+     // jsdom: um navegador simulado, que roda sem tela.
+     environment: 'jsdom',
+     setupFiles: ['./src/test/setup.ts'],
++    // Endereço fictício: os testes não dependem do .env de quem os executa.
++    env: { VITE_API_BASE_URL: 'http://api.teste.invalid' },
+   },
+ })
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Verificação local do frontend aprovada nos 7 passos, com 8 testes, em cópia sem `.env`, na branch atualizada com a `main`. No frontend mudam somente a configuração dos testes e uma conferência no teste do CA06.

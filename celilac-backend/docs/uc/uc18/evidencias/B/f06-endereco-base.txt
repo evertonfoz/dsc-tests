@@ -1,0 +1,26 @@
+**O que foi executado:** Achado depois da integração: o que o teste da F06 confere do endereço base, com e sem a variável do ambiente.<br>
+**Data e hora UTC:** 2026-11-30T01:54:50Z<br>
+**Commit de base:** f76d324d8070db092e1b9e5ddd9d33f98f7d5e3e<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+mutação temporária, só na pasta separada: o cliente deixa de usar o endereço base
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+6:export const apiClient = axios.create();
+
+$ pnpm test   (sem VITE_API_BASE_URL definida)
+      Tests  8 passed (8)
+código de saída: 0
+
+$ VITE_API_BASE_URL=http://localhost:3200 pnpm test
+     × should send the credentials when the filled form is submitted (CA06) 134ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected undefined to be 'http://localhost:3200' // Object.is equality
+      Tests  1 failed | 7 passed (8)
+código de saída: 1
+
+restaurado; arquivos alterados: 0
+```
+
+**Leitura do resultado:** Achado confirmado: sem `VITE_API_BASE_URL`, o teste da F06 continua passando mesmo que o cliente deixe de usar o endereço base, porque compara um valor ausente com outro ausente. Com a variável definida, a quebra é detectada. A mutação M11 foi executada com a variável definida. O código foi restaurado; nada foi alterado no repositório. Correção a decidir.
