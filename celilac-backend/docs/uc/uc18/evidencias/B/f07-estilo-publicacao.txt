@@ -1,0 +1,30 @@
+**O que foi executado:** F07: envio do estilo e atualização do PR.<br>
+**Data e hora UTC:** 2026-11-30T14:15:21Z<br>
+**Commit de base:** d7ff961ccc6d38890bc9318f9c7b3ebe30cf79dc<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 216
+#216 [OPEN] rascunho: false | integrável: MERGEABLE | revisões registradas: 0 | issues que o merge fecharia: 0 | descrição cita o estilo: true
+ponta: d7ff961ccc6d38890bc9318f9c7b3ebe30cf79dc
+https://github.com/evertonfoz/dsc-tests/pull/216
+
+$ git log --oneline 5b1bf2e..origin/feature/uc18-f07-campos-obrigatorios
+d7ff961 docs(uc18): registra o estilo do aviso e a conferência no navegador (refs #189)
+a38bf60 style(login): a mensagem de erro segue o estilo do material (refs #189)
+
+$ gh run view 46436681726 (CI do backend, acionada pelos registros)
+conclusão: success | commit: d7ff961ccc6d38890bc9318f9c7b3ebe30cf79dc
+Integração e E2E (PostgreSQL de testes): success
+Qualidade (lint, build, testes rápidos, método): success
+Smoke do Docker Compose (API + banco + run-checks): success
+(este fluxo não executa os testes nem o build do frontend)
+
+$ gh pr checks 216 (GitGuardian)
+GitGuardian Security Checks: pass
+
+#189 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Review
+```
+
+**Leitura do resultado:** O estilo foi enviado e a descrição do PR #216, atualizada. O PR segue pronto para revisão, sem revisão registrada e sem integrar. O GitGuardian não apontou segredos e a CI do backend passou, mas ela não executa o frontend. A #189 está em `In Review`.

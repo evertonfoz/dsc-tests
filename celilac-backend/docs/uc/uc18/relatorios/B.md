@@ -309,6 +309,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - **Estilo do aviso:** `evertonfoz` autorizou, em 2026-11-30, incluir na F07 o estilo que o material de origem pede para a mensagem de erro.
 - *Executado nesta fase:* classe `error` e regra no arquivo de estilos (commit `a38bf60`). Em um navegador sem janela, na versão de produção, a conferência falhou antes do estilo e passou com ele: cor `#dc2626`, negrito 600, sem margem e logo acima do botão ([captura](../evidencias/B/f07-estilo.png)). Não há teste automatizado da aparência.
 - *Executado nesta fase:* verificação local do frontend repetida, com 7 passos aprovados e 16 testes.
+- *Executado nesta fase:* estilo enviado e descrição do PR #216 atualizada; ele segue pronto para revisão.
 - **Limite até a F11:** depois do aviso, um novo envio com os campos preenchidos não o retira da tela.
 - *Aguardando evidência:* a conferência contra a API real.
 
@@ -449,6 +450,7 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 127 | F07: aparência do aviso no navegador, antes e depois do estilo | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-estilo.txt` |
 | 128 | F07: captura da tela com o aviso | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-estilo.png` |
 | 129 | F07: verificação local do frontend com o estilo | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-estilo-suite.txt` |
+| 130 | F07: envio do estilo e atualização do PR #216 | Executado nesta fase | `docs/uc/uc18/evidencias/B/f07-estilo-publicacao.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

@@ -149,7 +149,7 @@ fatias:
     status: em_revisao
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f07-inicio.txt, evidencias/B/f07-red.txt, evidencias/B/f07-red-publicacao.txt, evidencias/B/f07-mutacao-primeira.txt, evidencias/B/f07-mutacao.txt, evidencias/B/f07-suite.txt, evidencias/B/f07-green-publicacao.txt, evidencias/B/f07-estilo.txt, evidencias/B/f07-estilo.png, evidencias/B/f07-estilo-suite.txt]
+    evidencias: [evidencias/B/f07-inicio.txt, evidencias/B/f07-red.txt, evidencias/B/f07-red-publicacao.txt, evidencias/B/f07-mutacao-primeira.txt, evidencias/B/f07-mutacao.txt, evidencias/B/f07-suite.txt, evidencias/B/f07-green-publicacao.txt, evidencias/B/f07-estilo.txt, evidencias/B/f07-estilo.png, evidencias/B/f07-estilo-suite.txt, evidencias/B/f07-estilo-publicacao.txt]
   - id: F08
     comportamento: "Tela: a recusa da API mostra a mensagem de e-mail ou senha inválidos"
     criterios: [CA08, RN02, RF05, FA02]
