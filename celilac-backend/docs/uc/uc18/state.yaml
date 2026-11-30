@@ -159,7 +159,7 @@ fatias:
     status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f08-inicio.txt, evidencias/B/f08-red.txt, evidencias/B/f08-red-publicacao.txt]
+    evidencias: [evidencias/B/f08-inicio.txt, evidencias/B/f08-red.txt, evidencias/B/f08-red-publicacao.txt, evidencias/B/f08-mutacao.txt, evidencias/B/f08-suite.txt]
   - id: F09
     comportamento: "Tela: o botão fica bloqueado enquanto o envio está em andamento"
     criterios: [CA09, RF06]
