@@ -1,0 +1,53 @@
+**O que foi executado:** F08: RED local.<br>
+**Data e hora UTC:** 2026-11-30T14:28:17Z<br>
+**Commit de base:** 142dd83994a058fddb79316a60b1376d97104a77<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short .
+142dd83 test(login): recusa da API mostra aviso de credenciais, ainda falhando (refs #190)
+
+$ pnpm exec vitest run --reporter=json   (resumo por teste)
+testes: 20 | aprovados: 19 | falharam: 1
+
+× should show an invalid credentials message when the login is refused (CA08)
+    Error: Unable to find an element with the text: E-mail ou senha inválidos. This could be because the text is broken up by multiple elements. In this case, you can provide
+
+testes do CA08:
+passou  should declare the page language as Brazilian Portuguese (CA08)
+passou  should use CeliLac as the page title (CA08)
+FALHOU  should show an invalid credentials message when the login is refused (CA08)
+passou  should not show the invalid credentials message when the failure is not a refusal (CA08): pedido inválido
+passou  should not show the invalid credentials message when the failure is not a refusal (CA08): erro interno
+passou  should not show the invalid credentials message when the failure is not a refusal (CA08): sem resposta
+código de saída: 1
+
+$ pnpm test   (somente totais e erros não tratados; o detalhe repete o corpo enviado e foi omitido)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+Vitest caught 4 unhandled errors during the test run.
+AxiosError: falha simulada
+The last test to run before this error was "should show an invalid credentials message when the login is refused (CA08)"
+AxiosError: falha simulada
+The last test to run before this error was "should not show the invalid credentials message when the failure is not a refusal (CA08): pedido inválido"
+AxiosError: falha simulada
+The last test to run before this error was "should not show the invalid credentials message when the failure is not a refusal (CA08): erro interno"
+AxiosError: falha simulada
+The last test to run before this error was "should not show the invalid credentials message when the failure is not a refusal (CA08): sem resposta"
+Test Files  1 failed | 3 passed (4)
+Tests  1 failed | 19 passed (20)
+Errors  4 errors
+
+$ pnpm lint
+$ oxlint
+código de saída: 0
+
+$ pnpm build
+
+✓ built in 60ms
+código de saída: 0
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** RED válido: rodaram 20 testes, 19 passaram e o teste da recusa falhou porque o aviso "E-mail ou senha inválidos" não existe. A execução também acusa 4 erros não tratados, um para cada falha simulada: a tela ainda não trata a falha do pedido, que é o comportamento ausente. Os 3 casos que exigem que o aviso de credenciais não apareça passam de primeira: são caracterização, a validar por mutação. Os dois outros testes marcados com CA08 na lista são do UC17. Análise estática e compilação passaram.
