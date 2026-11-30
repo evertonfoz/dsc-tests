@@ -10,7 +10,12 @@ export function LoginPage() {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     // Sem isto, o navegador recarregaria a página (CA06).
     event.preventDefault();
-    void login({ email, password });
+    void login({ email, password }).then((response) => {
+      // A resposta traz o token: só em desenvolvimento (CA17, ADR-009).
+      if (import.meta.env.DEV) {
+        console.log(response);
+      }
+    });
   }
 
   return (
