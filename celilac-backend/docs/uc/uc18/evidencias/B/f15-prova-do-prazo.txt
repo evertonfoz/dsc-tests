@@ -1,0 +1,81 @@
+**O que foi executado:** F15: experimento, em cópia isolada, sobre como provar o prazo de 10 segundos.<br>
+**Data e hora UTC:** 2026-11-30T17:40:41Z<br>
+**Commit de base:** 4a3c671a20f24d3ac8f9ee60ff195f1f0ab73629<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+cópia isolada, fora do repositório, de celilac-frontend na main (b3f4876); dependências pelo arquivo de travamento; sem arquivo .env: não existe
+axios 1.21.1
+vitest 5.1.2
+jsdom 31.0.1
+arquivos do experimento: servidor local que recebe o pedido e não responde; um teste que preenche a tela, passa a controlar o relógio, clica em Entrar e confere a tela aos 9999 ms e aos 10000 ms
+
+== 1. código atual, sem prazo (esperado: falhar porque o comportamento não existe)
+6:export const apiClient = axios.create({ baseURL: API_BASE_URL });
+timeout configurado: 0 | pedidos: POST | temporizadores pendentes: 1
+aos 9999 ms: {"button":"Entrando...","disabled":true,"message":false}
+aos 10000 ms: {"button":"Entrando...","disabled":true,"message":false} | pedidos: POST
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { button: 'Entrando...', …(2) } to deeply equal { button: 'Entrar', …(2) }
+     46|     console.log('aos 10000 ms:', JSON.stringify(state()), '| pedidos:'…
+      Tests  1 failed (1)
+
+== 2. com o prazo de 10 segundos (esperado: passar)
+6:export const apiClient = axios.create({ baseURL: API_BASE_URL, timeout: 10_000 });
+timeout configurado: 10000 | pedidos: POST | temporizadores pendentes: 2
+aos 9999 ms: {"button":"Entrando...","disabled":true,"message":false}
+aos 10000 ms: {"button":"Entrar","disabled":false,"message":true} | pedidos: POST
+      Tests  1 passed (1)
+
+== 3. prazos errados (esperado: todos reprovados)
+prazo 10 ms: reprovado
+prazo 5000 ms: reprovado
+prazo 9000 ms: reprovado
+prazo 9999 ms: reprovado
+prazo 10001 ms: reprovado
+prazo 11000 ms: reprovado
+prazo 100000 ms: reprovado
+(o prazo 0, que é não ter prazo, é o item 1)
+
+== 4. repetição com o prazo de 10 segundos
+teste isolado: aprovado em 20 de 20
+suíte inteira: aprovada em 10 de 10
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+
+== 5. uma medição com relógio real, fora da suíte
+aviso depois de (relógio real): 10026 ms
+      Tests  1 passed (1)
+
+== 6. qual transporte o teste exercita
+página http://localhost:3000 | objeto do pedido: XMLHttpRequest | é o XMLHttpRequest do navegador simulado: true
+POST content-type=application/json
+estouro do prazo (200 ms): ECONNABORTED | timeout of 200ms exceeded | com resposta: false
+      Tests  1 passed (1)
+
+== 7. configuração de compilação separada (escolhida)
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.nodetest.tsbuildinfo",
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src/exp"],
+  "exclude": []
+}
+tsconfig.json: +    { "path": "./tsconfig.nodetest.json" },
+tsconfig.app.json: -  "include": ["src"]
+tsconfig.app.json: +  "include": ["src"],
+tsconfig.app.json: +  "exclude": ["src/exp"]
+compilação com o experimento: aprovada
+src/probe.ts(1,28): error TS2591: Cannot find name 'process'
+src/exp/wrong.ts(1,14): error TS2322
+análise estática: saída 0
+
+== 8. alternativa não escolhida: diretiva de tipos do Node no auxiliar do teste
+código da aplicação usando process, com a diretiva: compilação aprovada (o uso não é acusado)
+configuração escolhida restaurada: compilação aprovada
+```
+
+**Leitura do resultado:** Com o servidor silencioso e o relógio controlado, o código atual falha porque a espera não termina, o prazo de 10000 ms passa e os prazos errados são reprovados. O transporte exercitado é o `XMLHttpRequest` do navegador simulado; o servidor não recebeu a consulta prévia de compartilhamento entre origens, portanto a prova não substitui a conferência em navegador real. A configuração separada mantém o código da aplicação sem os tipos do Node. É um experimento: não é o RED nem o GREEN da fatia.

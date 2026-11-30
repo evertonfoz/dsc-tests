@@ -186,17 +186,17 @@ fatias:
     issue: 193
     branch: feature/uc18-f10-api-indisponivel
     pr: 220
-    status: em_revisao
+    status: integrada
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f10-inicio.txt, evidencias/B/f10-red.txt, evidencias/B/f10-red-publicacao.txt, evidencias/B/f10-mutacao.txt, evidencias/B/f10-suite.txt, evidencias/B/f10-green-publicacao.txt]
+    evidencias: [evidencias/B/f10-inicio.txt, evidencias/B/f10-red.txt, evidencias/B/f10-red-publicacao.txt, evidencias/B/f10-mutacao.txt, evidencias/B/f10-suite.txt, evidencias/B/f10-green-publicacao.txt, evidencias/B/f10-antes-do-merge.txt, evidencias/B/f10-integracao.txt, evidencias/B/f10-encerramento.txt]
   - id: F15
     comportamento: "Tela: um pedido sem resposta é encerrado após 10 segundos"
     criterios: [CA20, RF07, FE02]
     issue: 194
-    branch: null
-    pr: null
-    status: planejada
+    branch: feature/uc18-f15-prazo-de-espera
+    pr: 221
+    status: em_revisao
     responsavel: evertonfoz
-    revisor: null
-    evidencias: []
+    revisor: evertonfoz
+    evidencias: [evidencias/B/f15-prova-do-prazo.txt, evidencias/B/f15-inicio.txt, evidencias/B/f15-red.txt, evidencias/B/f15-red-publicacao.txt, evidencias/B/f15-relogio-real.txt, evidencias/B/f15-mutacao.txt, evidencias/B/f15-suite.txt, evidencias/B/f15-green-publicacao.txt]

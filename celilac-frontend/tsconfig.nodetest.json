@@ -1,0 +1,11 @@
+{
+  // Testes que precisam de recursos do Node. O código da aplicação continua sem eles.
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.nodetest.tsbuildinfo",
+    "types": ["vite/client", "node"]
+  },
+  // setup.ts traz os tipos das conferências de tela (jest-dom).
+  "include": ["src/test/node", "src/test/setup.ts"],
+  "exclude": []
+}

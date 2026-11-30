@@ -1,0 +1,48 @@
+**O que foi executado:** F15: verificação local do frontend na branch.<br>
+**Data e hora UTC:** 2026-11-30T18:01:45Z<br>
+**Commit de base:** 888c5b363d6e266fe312b3798e8ae2a303e4d3e3<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline 9b09fff..HEAD  (depois do RED)
+888c5b3 feat(login): pedido sem resposta é encerrado após 10 segundos (refs #194)
+00bb209 docs(uc18): registra a publicação do RED da F15 (refs #194)
+5199957 docs(uc18): registra o RED da F15 (refs #194)
+pasta de trabalho separada, sem arquivo .env: não existe
+origin/main: b3f4876 | base comum com a branch: b3f4876
+
+$ git diff --stat 9b09fff..HEAD -- src  (o GREEN não muda testes)
+ celilac-frontend/src/api/apiClient.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+$ scripts/verify.sh  (celilac-frontend, na branch atualizada com a main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+$ pnpm test (somente totais e erros não tratados)
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+linhas sobre erros não tratados: 0
+
+$ git diff --numstat origin/main...HEAD -- . (somente o frontend)
+2	1	celilac-frontend/src/api/apiClient.ts
+56	0	celilac-frontend/src/test/node/loginTimeout.test.tsx
+34	0	celilac-frontend/src/test/node/silentServer.ts
+2	1	celilac-frontend/tsconfig.app.json
+1	0	celilac-frontend/tsconfig.json
+11	0	celilac-frontend/tsconfig.nodetest.json
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Na ponta da branch, em cópia sem `.env`, a verificação local do frontend teve 7 passos aprovados e 34 testes, sem erros não tratados. Depois do RED, em `src`, só o `apiClient.ts` mudou: os testes são os mesmos. A branch tem a `main` atual como base.

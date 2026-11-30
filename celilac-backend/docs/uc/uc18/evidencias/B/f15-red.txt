@@ -1,0 +1,48 @@
+**O que foi executado:** F15: RED local.<br>
+**Data e hora UTC:** 2026-11-30T17:47:01Z<br>
+**Commit de base:** 9b09fffd588d5ff48e81ae08d032736927236f49<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short .
+9b09fff test(login): pedido sem resposta é encerrado após 10 segundos, ainda falhando (refs #194)
+
+$ pnpm test
+ ❯ src/test/node/loginTimeout.test.tsx (1 test | 1 failed) 191ms
+     × should show an unavailability message when the API does not answer in 10 seconds (CA20) 186ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: expect(received).toBeInTheDocument()
+received value must be an HTMLElement or an SVGElement.
+Received has type:  Null
+Received has value: null
+ ❯ src/test/node/loginTimeout.test.tsx:53:45
+     52|     await act(() => vi.advanceTimersByTimeAsync(1));
+     53|     expect(screen.queryByText(UNAVAILABLE)).toBeInTheDocument();
+       |                                             ^
+     54|     expect(screen.getByRole('button', { name: 'Entrar' })).toBeEnabled…
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 33 passed (34)
+linhas sobre erros não tratados: 0
+código de saída: 1
+
+$ pnpm test, mais 10 vezes (o RED se repete?)
+1 falhou e 33 passaram em 10 de 10
+
+$ pnpm lint
+$ oxlint
+código de saída: 0
+
+$ pnpm build (do zero)
+
+✓ built in 77ms
+código de saída: 0
+
+$ controles da compilação separada (arquivos temporários, apagados em seguida)
+recurso do Node no código da aplicação: src/probe.ts(1,28): error TS2591: Cannot find name 'process'
+erro de tipo na pasta de testes com Node: src/test/node/wrong.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'
+compilação depois dos controles: código de saída 0
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** RED válido: rodaram 34 testes, 33 passaram e o novo falhou porque, aos 10000 ms, o aviso não aparece; as conferências aos 9999 ms passaram antes. Não é falha de importação, compilação ou configuração: lint e compilação passam. A conferência do botão liberado vem depois da que falhou e não rodou. A compilação separada acusa o uso do Node no código da aplicação e erro de tipo nos testes com Node.
