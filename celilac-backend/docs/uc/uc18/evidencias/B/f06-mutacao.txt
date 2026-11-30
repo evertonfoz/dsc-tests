@@ -1,0 +1,100 @@
+**O que foi executado:** Mutações no código da F06: cada uma é aplicada, os testes do frontend rodam e o arquivo é restaurado.<br>
+**Data e hora UTC:** 2026-11-29T23:50:44Z<br>
+**Commit de base:** e4ea237671111dc9bda061fd0f2ad7f04e5e2d8e<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1
+e4ea237 feat(login): a tela envia as credenciais ao login (refs #187)
+
+cada mutação é aplicada, "pnpm test" roda e o arquivo é restaurado
+
+===== M1: envio não cancelado: a página recarregaria
+arquivo: src/pages/LoginPage.tsx
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected false to be true // Object.is equality
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M2: senha enviada sem os espaços das pontas
+arquivo: src/pages/LoginPage.tsx
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected { email: 'pessoa@exemplo.com', …(1) } to strictly equal { email: 'pessoa@exemplo.com', …(1) }
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M3: e-mail não enviado
+arquivo: src/pages/LoginPage.tsx
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected { email: '', …(1) } to strictly equal { email: 'pessoa@exemplo.com', …(1) }
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M4: campos trocados
+arquivo: src/pages/LoginPage.tsx
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected { …(2) } to strictly equal { email: 'pessoa@exemplo.com', …(1) }
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M5: dois envios
+arquivo: src/pages/LoginPage.tsx
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected "vi.fn()" to be called once, but got 2 times
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M6: formulário sem tratamento do envio
+arquivo: src/pages/LoginPage.tsx
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected "vi.fn()" to be called once, but got 0 times
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M7: campo da senha não ligado ao estado
+arquivo: src/pages/LoginPage.tsx
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected { email: 'pessoa@exemplo.com', …(1) } to strictly equal { email: 'pessoa@exemplo.com', …(1) }
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M8: outro endereço
+arquivo: src/api/authService.ts
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected '/login' to be '/auth/login' // Object.is equality
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M9: outro método
+arquivo: src/api/authService.ts
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected 'put' to be 'post' // Object.is equality
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M10: campo a mais no corpo
+arquivo: src/api/authService.ts
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected { email: 'pessoa@exemplo.com', …(2) } to strictly equal { email: 'pessoa@exemplo.com', …(1) }
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== M11: endereço base ignorado
+arquivo: src/api/authService.ts
+  × should send the credentials when the filled form is submitted (CA06)
+  AssertionError: expected 'http://outro.invalid' to be 'http://localhost:3200' // Object.is equality
+  Tests  1 failed | 7 passed (8)
+código de saída: 1 -> mutação detectada
+
+===== depois de restaurar
+$ git status --short src
+(sem mudanças)
+$ pnpm test
+  Tests  8 passed (8)
+código de saída: 0
+
+mutações: 11 | não detectadas: nenhuma
+```
+
+**Leitura do resultado:** As 11 mutações foram detectadas, cada uma por asserção do teste da F06. A M1 prova a parte que o RED não alcançou: sem o cancelamento do envio, o teste falha. Os arquivos foram restaurados e os 8 testes voltaram a passar.

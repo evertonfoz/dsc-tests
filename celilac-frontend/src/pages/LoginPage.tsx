@@ -1,5 +1,18 @@
-// O formulário ainda não autentica nem envia dados (RN02; ADR-001).
+import { type SubmitEvent, useState } from 'react';
+
+import { login } from '../api/authService';
+
+// Envia as credenciais à API. O JWT recebido não é guardado (RN03 do UC18).
 export function LoginPage() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    // Sem isto, o navegador recarregaria a página (CA06).
+    event.preventDefault();
+    void login({ email, password });
+  }
+
   return (
     <main className="page">
       <section className="card">
@@ -9,12 +22,14 @@ export function LoginPage() {
           Informe suas credenciais para acessar o dashboard.
         </p>
 
-        <form className="form">
+        <form className="form" onSubmit={handleSubmit}>
           <label>
             E-mail
             <input
               type="email"
               placeholder="seu@email.com"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
             />
           </label>
 
@@ -23,6 +38,8 @@ export function LoginPage() {
             <input
               type="password"
               placeholder="Sua senha"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
             />
           </label>
 

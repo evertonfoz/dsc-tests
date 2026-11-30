@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #195 (C2), #196 (C1) |
-| Branch / PR | C2: `feature/uc18-c2-persistencia-e-seguranca` / #210 (integrado); C1: `feature/uc18-c1-adaptador-web` / #211 (pronto para revisão) |
-| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5`; merge `476a0d0`. C1: partida `476a0d0`; RED `203d588`, `969b72b` e `162d6d3`; complemento da ADR-018 `c3e4700`; GREEN `0a22987`, `ef44704` e `17750e2`; reforço de testes `529231a` |
+| Branch / PR | C2: `feature/uc18-c2-persistencia-e-seguranca` / #210 (integrado); C1: `feature/uc18-c1-adaptador-web` / #211 (integrado) |
+| Commits de referência | partida `2663a00d`; RED `5df1c74`, `4fce4cc` e `f876ac6`; GREEN `ddfbd61`, `1915698`, `5c6fe97` e `52101c0`; REFACTOR `e873ce5`; merge `476a0d0`. C1: partida `476a0d0`; RED `203d588`, `969b72b` e `162d6d3`; complemento da ADR-018 `c3e4700`; GREEN `0a22987`, `ef44704` e `17750e2`; reforço de testes `529231a`; merge `cfcec2a` |
 
 ## 1. Objetivo da fase
 Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do JWT (C2) e à web (C1), somente no necessário para a tela chamar a API. A [ADR-023](../../../adr/ADR-023-adaptadores-alem-do-modulo-3-uc18.md) declara esta fase como trabalho além do módulo 3 e permite iniciá-la com a fase B aberta.
@@ -62,7 +62,9 @@ Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do
 - **Executado nesta fase:** verificação local completa com 9 passos aprovados (157 testes rápidos, 31 de integração e 26 de ponta a ponta).
 - **Executado nesta fase:** CI do commit `ad71778` aprovada, GitGuardian sem apontamento, PR #211 pronto para revisão e #196 em `In Review`.
 - **Aguardando evidência:** chamada feita por um navegador a partir da tela (conferência prevista para depois das fatias da tela) e o login com a API em contêiner. A CI sobe a API em contêiner, sem chamar o login; no ambiente local foi conferida somente a configuração do Docker Compose.
-- **Revisão:** pendente.
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #211 e autorizou a integração e o encerramento da #196 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- **Executado nesta fase:** PR #211 integrado no commit `cfcec2a`; CI da `main` com os três jobs aprovados e verificação local completa com 10 passos aprovados (157 testes rápidos, 31 de integração e 26 de ponta a ponta). Branch mantida.
+- **Executado nesta fase:** #196 encerrada como concluída e movida para `Done`. **Adaptador C1 integrado.** Com ele, os dois adaptadores estão na `main`; o gate da fase (seção 5) aguarda validação.
 
 ## 3. Plano do C2 (aprovado)
 
@@ -151,6 +153,9 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 | 23 | C1: API em execução, permissão de origem e Docker Compose | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-api.txt` |
 | 24 | C1: verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-suite.txt` |
 | 25 | C1: CI aprovada e PR pronto para revisão | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-green-publicacao.txt` |
+| 26 | C1: conferência do PR #211 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-antes-do-merge.txt` |
+| 27 | C1: integração, CI da `main` e verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-integracao.txt` |
+| 28 | C1: encerramento | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-encerramento.txt` |
 
 ## 5. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

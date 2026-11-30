@@ -1,0 +1,36 @@
+**O que foi executado:** Publicação do GREEN da F06: verificações automáticas, PR pronto para revisão e issue em revisão.<br>
+**Data e hora UTC:** 2026-11-29T23:54:27Z<br>
+**Commit de base:** 5688d34cb8e1267dea2af4509b3809d2e18a045a<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 212
+#212 [OPEN] rascunho: false | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0
+ponta: 5688d34cb8e1267dea2af4509b3809d2e18a045a
+https://github.com/evertonfoz/dsc-tests/pull/212
+
+$ git log --oneline origin/main..origin/feature/uc18-f06-envio-das-credenciais
+5688d34 docs(uc18): registra o GREEN e as provas da F06 (refs #187)
+e4ea237 feat(login): a tela envia as credenciais ao login (refs #187)
+d67e4fe docs(uc18): registra a publicação do RED da F06 (refs #187)
+86cc3e8 docs(uc18): registra o RED da F06 (refs #187)
+46aa376 docs(uc17): nota sobre a regra substituída pelo UC18 (refs #187)
+8bbc3cf test(login): envio das credenciais pela tela, ainda falhando (refs #187)
+fa3de93 docs(uc18): registra o merge e o encerramento do adaptador C1 (refs #196)
+
+$ gh run view 46325695436 (CI do backend, acionada pelos registros)
+conclusão: success | commit: 5688d34cb8e1267dea2af4509b3809d2e18a045a
+Qualidade (lint, build, testes rápidos, método): success
+Integração e E2E (PostgreSQL de testes): success
+Smoke do Docker Compose (API + banco + run-checks): success
+(este fluxo não executa os testes nem o build do frontend)
+
+$ gh pr checks 212 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 187
+#187 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Review
+```
+
+**Leitura do resultado:** PR #212 pronto para revisão no commit `5688d34`, sem revisão registrada no GitHub, e #187 em `In Review`. GitGuardian sem apontamento. A CI do backend passou, mas não executa o frontend: a prova do frontend é a verificação local (`f06-suite.txt`). Nada foi integrado.

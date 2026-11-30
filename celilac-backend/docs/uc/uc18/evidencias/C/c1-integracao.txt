@@ -1,0 +1,63 @@
+**O que foi executado:** Integração do PR #211, CI da main e verificação local completa no commit de merge, em pasta separada.<br>
+**Data e hora UTC:** 2026-11-29T23:35:47Z<br>
+**Commit de base:** fb457b34382d443234e0b6b65ca6e068fbf33384<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr merge 211 --merge --match-head-commit fb457b3...  (executado antes; resultado consultado abaixo)
+PR #211: MERGED em 2026-11-29T23:34:09Z, commit de merge cfcec2a
+pais do commit de merge: 476a0d0 fb457b3
+
+$ gh run view 46324026123  (CI da main)
+main em cfcec2a: completed, success
+  Smoke do Docker Compose (API + banco + run-checks): success
+  Qualidade (lint, build, testes rápidos, método): success
+  Integração e E2E (PostgreSQL de testes): success
+
+$ branch e issue
+branch remota do adaptador: fb457b3
+#196: OPEN
+
+$ git rev-parse HEAD  (pasta de trabalho separada)
+cfcec2a1fc7d826c9627e39cc6fd351c890cb762
+origin/main: cfcec2a1fc7d826c9627e39cc6fd351c890cb762
+arquivos alterados antes: 0
+
+(conexão: banco de testes na porta local 5448; senha pelo ambiente, não exibida)
+$ scripts/verify.sh --completo --instalar
+Verificação de celilac-backend — modo: completo
+----------------------------------------------------------------------
+[01] Instalar dependências (lockfile congelado)                OK    (0s)
+[02] Lint                                                       OK    (0s)
+[03] Build                                                      OK    (2s)
+[04] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[05] Testes dos validadores do método (estado e links)         OK    (1s)
+[06] Documentos: links e caminhos citados existem               OK    (0s)
+[07] Estado dos casos de uso (state.yaml)                       OK    (0s)
+[08] Banco de testes acessível                                 OK    (0s)
+[09] Integração (banco real de testes)                        OK    (1s)
+[10] E2E (banco de testes, sem as falhas conhecidas, ADR-001)   OK    (2s)
+----------------------------------------------------------------------
+RESULTADO: 10 passo(s), todos OK.
+código de saída do verify.sh: 0
+
+===== contagem de testes
+$ pnpm test (sem as falhas conhecidas)
+ Test Files  22 passed (22)
+      Tests  157 passed (157)
+$ pnpm test:integration
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+código de saída: 0
+
+$ pnpm test:e2e --exclude **/confirm-order.e2e-spec.ts
+ Test Files  8 passed (8)
+      Tests  26 passed (26)
+código de saída: 0
+
+linhas em auth.users depois: 0
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** PR #211 integrado no commit `cfcec2a`, com a branch mantida. CI da `main` aprovada nos três jobs e verificação local completa aprovada com 10 passos, em pasta separada e sem alterações: 157 testes rápidos, 31 de integração e 26 de ponta a ponta, sem as falhas conhecidas (ADR-001). Banco de desenvolvimento não usado.

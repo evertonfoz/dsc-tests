@@ -1,0 +1,44 @@
+**O que foi executado:** Verificação local do frontend no GREEN da F06, na branch atualizada com a main.<br>
+**Data e hora UTC:** 2026-11-29T23:51:58Z<br>
+**Commit de base:** e4ea237671111dc9bda061fd0f2ad7f04e5e2d8e<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short celilac-frontend
+e4ea237 feat(login): a tela envia as credenciais ao login (refs #187)
+origin/main: cfcec2a | base comum com a branch: cfcec2a
+
+$ git diff --stat <RED>..HEAD -- src  (o GREEN não muda testes)
+ celilac-frontend/src/api/authService.ts  | 22 ++++++++++++++++++++++
+ celilac-frontend/src/pages/LoginPage.tsx | 21 +++++++++++++++++++--
+ 2 files changed, 41 insertions(+), 2 deletions(-)
+
+$ scripts/verify.sh  (celilac-frontend, na branch atualizada com a main)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+
+$ git diff --shortstat origin/main...HEAD -- . (somente o frontend)
+ 5 files changed, 98 insertions(+), 22 deletions(-)
+4	0	celilac-frontend/docs/planejamento/uc17-autenticar-usuario/uc-17.md
+5	0	celilac-frontend/src/api/apiClient.ts
+22	0	celilac-frontend/src/api/authService.ts
+48	20	celilac-frontend/src/pages/LoginPage.test.tsx
+19	2	celilac-frontend/src/pages/LoginPage.tsx
+```
+
+**Leitura do resultado:** Verificação local aprovada nos 7 passos, com 8 testes, na branch que parte da `main` atual (ADR-007). O GREEN não mudou nenhum teste. O frontend da fatia soma 120 linhas alteradas.
