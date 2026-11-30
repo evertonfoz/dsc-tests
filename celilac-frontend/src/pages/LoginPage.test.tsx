@@ -170,4 +170,11 @@ describe('UC18 — campos obrigatórios na tela (F07)', () => {
       expect.soft(transport).not.toHaveBeenCalled();
     },
   );
+
+  it('should not show the required fields message when both fields are filled (CA07)', async () => {
+    await fillAndSubmit('pessoa@exemplo.com', filled);
+    await nextTurn();
+
+    expect(screen.queryByText('Preencha todos os campos')).not.toBeInTheDocument();
+  });
 });
