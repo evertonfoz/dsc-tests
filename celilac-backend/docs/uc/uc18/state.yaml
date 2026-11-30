@@ -189,7 +189,7 @@ fatias:
     status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f10-inicio.txt, evidencias/B/f10-red.txt, evidencias/B/f10-red-publicacao.txt]
+    evidencias: [evidencias/B/f10-inicio.txt, evidencias/B/f10-red.txt, evidencias/B/f10-red-publicacao.txt, evidencias/B/f10-mutacao.txt, evidencias/B/f10-suite.txt]
   - id: F15
     comportamento: "Tela: um pedido sem resposta é encerrado após 10 segundos"
     criterios: [CA20, RF07, FE02]
