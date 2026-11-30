@@ -139,3 +139,51 @@ describe('UC18 — resposta do login no console (F12)', () => {
     expect(text).not.toContain(response.user.email);
   });
 });
+
+describe('UC18 — campos obrigatórios na tela (F07)', () => {
+  const transport = vi.fn<AxiosAdapter>(async (config) => ({
+    data: {},
+    status: 200,
+    statusText: 'OK',
+    headers: {},
+    config,
+  }));
+  const originalAdapter = apiClient.defaults.adapter;
+
+  beforeEach(() => {
+    transport.mockClear();
+    apiClient.defaults.adapter = transport;
+  });
+
+  afterEach(() => {
+    apiClient.defaults.adapter = originalAdapter;
+  });
+
+  // Gerada na execução, para não haver senha escrita no código.
+  const filled = crypto.randomUUID();
+
+  // Cada caso informa o que é digitado; texto vazio deixa o campo sem preencher.
+  it.each([
+    ['e-mail vazio', '', filled],
+    ['e-mail só com espaços', '   ', filled],
+    ['senha vazia', 'pessoa@exemplo.com', ''],
+    ['senha só com espaços', 'pessoa@exemplo.com', '   '],
+    ['os dois vazios', '', ''],
+  ])(
+    'should show a required fields message when a field is blank (CA07): %s',
+    async (_case, email, password) => {
+      const user = userEvent.setup();
+      render(<LoginPage />);
+
+      if (email) await user.type(screen.getByLabelText('E-mail'), email);
+      if (password) await user.type(screen.getByLabelText('Senha'), password);
+      await user.click(screen.getByRole('button', { name: 'Entrar' }));
+      // Uma volta do laço de eventos, para um pedido indevido chegar ao transporte.
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      // As duas conferências são avaliadas mesmo que a primeira falhe.
+      expect.soft(screen.queryByText('Preencha todos os campos')).toBeInTheDocument();
+      expect.soft(transport).not.toHaveBeenCalled();
+    },
+  );
+});
