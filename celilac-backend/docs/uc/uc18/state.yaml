@@ -166,10 +166,10 @@ fatias:
     issue: 191
     branch: feature/uc18-f09-botao-bloqueado
     pr: 218
-    status: em_revisao
+    status: integrada
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f09-inicio.txt, evidencias/B/f09-red.txt, evidencias/B/f09-red-publicacao.txt, evidencias/B/f09-mutacao.txt, evidencias/B/f09-suite.txt, evidencias/B/f09-green-publicacao.txt]
+    evidencias: [evidencias/B/f09-inicio.txt, evidencias/B/f09-red.txt, evidencias/B/f09-red-publicacao.txt, evidencias/B/f09-mutacao.txt, evidencias/B/f09-suite.txt, evidencias/B/f09-green-publicacao.txt, evidencias/B/f09-antes-do-merge.txt, evidencias/B/f09-integracao.txt, evidencias/B/f09-encerramento.txt]
   - id: F11
     comportamento: "Tela: a mensagem de erro anterior some em um novo envio"
     criterios: [CA11]

@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (pronto para revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -367,7 +367,11 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* **REFACTOR** — o envio encadeava três funções (sucesso, falha e término); passou a ser lido de cima para baixo, com `try`, `catch` e `finally`, a forma usada no material de origem. O comportamento não mudou, e os testes também não: 24 aprovados (commit `3adafb6`).
 - *Executado nesta fase:* **prova por mutação**, sobre o código final, com 51 mudanças temporárias: 50 detectadas e uma equivalente (G6, já conhecida da F07). As 11 da F09 foram detectadas, inclusive a volta a "Entrar" em cada desfecho e o botão habilitado quando nada é enviado, o que valida a caracterização. As demais repetem as fatias F08, F07, F06 e F12.
 - *Executado nesta fase:* verificação local do frontend na branch, em cópia sem `.env`, com 7 passos aprovados e 24 testes.
-- *Executado nesta fase:* PR #218 marcado como pronto e #191 em `In Review`, com o GitGuardian sem segredos. Aguarda revisão de `evertonfoz`; não foi integrado.
+- *Executado nesta fase:* PR #218 marcado como pronto e #191 em `In Review`, com o GitGuardian sem segredos.
+- `evertonfoz` declarou ter revisado o PR #218 e autorizou a integração e o encerramento da #191 em 2026-11-30. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* antes da integração, verificações do PR aprovadas e verificação local do frontend na branch com os 7 passos aprovados e 24 testes.
+- *Executado nesta fase:* PR #218 integrado no commit `4feb927`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 24 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
+- *Executado nesta fase:* #191 encerrada com comentário e movida para `Done`.
 - **Limites:** sem resposta da API, o botão fica bloqueado até o navegador desistir, porque o prazo é da F15; o botão bloqueado muda o texto, mas não a aparência, e o material de origem não pede estilo para ele.
 - *Aguardando evidência:* a conferência no navegador, contra a API real.
 
@@ -527,6 +531,9 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 146 | F09: prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-mutacao.txt` |
 | 147 | F09: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-suite.txt` |
 | 148 | F09: PR #218 pronto para revisão e #191 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-green-publicacao.txt` |
+| 149 | F09: conferência do PR #218 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-antes-do-merge.txt` |
+| 150 | F09: integração do PR #218 e verificação da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-integracao.txt` |
+| 151 | F09: encerramento da #191 | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-encerramento.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
