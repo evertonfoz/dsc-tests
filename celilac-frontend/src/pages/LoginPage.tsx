@@ -29,9 +29,11 @@ export function LoginPage() {
         console.log(response);
       }
     } catch (error) {
-      // Só o 401 é recusa (CA08, ADR-004). As demais falhas ficam sem mensagem até a F10.
+      // Só o 401 é recusa (CA08). Qualquer outra falha é indisponibilidade (CA10, ADR-004).
       if (isAxiosError(error) && error.response?.status === 401) {
         setErrorMessage('E-mail ou senha inválidos');
+      } else {
+        setErrorMessage('Não foi possível entrar. Tente novamente.');
       }
     } finally {
       setLoading(false);
