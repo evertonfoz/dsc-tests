@@ -1,0 +1,22 @@
+**O que foi executado:** Cabeçalho do material (#224): branch enviada, PR #225 aberto em rascunho e marcado como pronto, com autorização.<br>
+**Data e hora UTC:** 2026-11-30T19:10:12Z<br>
+**Commit de base:** 4071e8254796c0a3af039480e62b5bedf75c0553<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr ready 225   (depois da verificação local e da busca por segredos e caminhos)
+✓ Pull request evertonfoz/dsc-tests#225 is marked as "ready for review"
+
+PR #225: OPEN | rascunho: false | chore/uc18-cabecalho-do-material (4071e82) para main | mesclável: MERGEABLE | issues que o merge fecharia: 0
+  Qualidade (lint, build, testes rápidos, método): SUCCESS
+  Integração e E2E (PostgreSQL de testes): SUCCESS
+  Smoke do Docker Compose (API + banco + run-checks): SUCCESS
+  GitGuardian Security Checks: SUCCESS
+
+#224: OPEN
+#179: OPEN
+main no GitHub: 351fb9b (sem alteração: sim)
+```
+
+**Leitura do resultado:** O PR #225 está pronto para revisão, com as quatro verificações aprovadas, e o merge não fecharia issue. #224 e #179 seguem abertas e a main não mudou.
