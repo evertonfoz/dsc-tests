@@ -134,12 +134,12 @@ fatias:
     comportamento: "Tela: a resposta do login aparece no console somente em desenvolvimento"
     criterios: [CA17]
     issue: 188
-    branch: null
+    branch: feature/uc18-f12-resposta-no-console
     pr: null
-    status: planejada
+    status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: []
+    evidencias: [evidencias/B/f12-inicio.txt, evidencias/B/f12-red.txt]
   - id: F07
     comportamento: "Tela: campo vazio mostra o aviso de campos obrigatórios e nada é enviado"
     criterios: [CA07, RN01, RF04, FA01]

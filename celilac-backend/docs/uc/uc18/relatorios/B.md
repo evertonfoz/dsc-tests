@@ -259,6 +259,16 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - *Executado nesta fase:* PR #214 integrado no commit `8c47dcd`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 8 testes; a quebra do bug, repetida e desfeita, foi acusada. A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
 - *Executado nesta fase:* #213 encerrada como concluída, com comentário. **Bug corrigido antes da F12.**
 
+### 2.12. F12 — resposta do login no console (#188)
+`evertonfoz` autorizou o início, até o RED, em 2026-11-30.
+
+> Dado um login aceito, quando a tela recebe a resposta, então ela aparece no console somente em desenvolvimento.
+
+- *Executado nesta fase:* branch criada a partir da `main` (`8c47dcd`), #188 em `In Progress` e verificação local do frontend na `main` com 7 passos aprovados e 8 testes.
+- *Executado nesta fase:* **RED** com o teste `should write the login response to the console when running in development (CA17)`. Rodaram 10 testes: 9 passaram e 1 falhou por asserção, porque a tela não escreve no console. Análise estática e compilação passaram (commit `dd0fd0e`).
+- O teste `should not write the login response when running outside development (CA17)` **passa de primeira**: é caracterização, não RED. *Executado nesta fase:* duas quebras temporárias na tela (escrever a resposta inteira e escrever só o token, em qualquer ambiente) foram acusadas por ele e desfeitas.
+- Os testes trocam o transporte do cliente HTTP e os métodos do console; nenhuma requisição sai da máquina. O token é gerado na execução e as evidências omitem os valores gerados.
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -371,6 +381,8 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 107 | Bug #213: conferência do PR #214 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-antes-do-merge.txt` |
 | 108 | Bug #213: integração do PR #214, CI da `main` e verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-integracao.txt` |
 | 109 | Bug #213: encerramento da #213 | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-encerramento.txt` |
+| 110 | F12: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-inicio.txt` |
+| 111 | F12: RED local e conferência do teste que passa de primeira | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-red.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
