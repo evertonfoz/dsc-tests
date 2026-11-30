@@ -146,10 +146,10 @@ fatias:
     issue: 189
     branch: feature/uc18-f07-campos-obrigatorios
     pr: 216
-    status: em_revisao
+    status: integrada
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f07-inicio.txt, evidencias/B/f07-red.txt, evidencias/B/f07-red-publicacao.txt, evidencias/B/f07-mutacao-primeira.txt, evidencias/B/f07-mutacao.txt, evidencias/B/f07-suite.txt, evidencias/B/f07-green-publicacao.txt, evidencias/B/f07-estilo.txt, evidencias/B/f07-estilo.png, evidencias/B/f07-estilo-suite.txt, evidencias/B/f07-estilo-publicacao.txt]
+    evidencias: [evidencias/B/f07-inicio.txt, evidencias/B/f07-red.txt, evidencias/B/f07-red-publicacao.txt, evidencias/B/f07-mutacao-primeira.txt, evidencias/B/f07-mutacao.txt, evidencias/B/f07-suite.txt, evidencias/B/f07-green-publicacao.txt, evidencias/B/f07-estilo.txt, evidencias/B/f07-estilo.png, evidencias/B/f07-estilo-suite.txt, evidencias/B/f07-estilo-publicacao.txt, evidencias/B/f07-antes-do-merge.txt, evidencias/B/f07-integracao.txt, evidencias/B/f07-encerramento.txt]
   - id: F08
     comportamento: "Tela: a recusa da API mostra a mensagem de e-mail ou senha inválidos"
     criterios: [CA08, RN02, RF05, FA02]
