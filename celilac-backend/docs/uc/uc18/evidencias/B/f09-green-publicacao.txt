@@ -1,0 +1,36 @@
+**O que foi executado:** F09: PR #218 pronto para revisão e #191 em revisão.<br>
+**Data e hora UTC:** 2026-11-30T14:58:15Z<br>
+**Commit de base:** c2544f8e43bfdbfe36b27bc842dd18aadd8c08b5<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 218
+#218 [OPEN] rascunho: false | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: c2544f8e43bfdbfe36b27bc842dd18aadd8c08b5
+https://github.com/evertonfoz/dsc-tests/pull/218
+
+$ git log --oneline origin/main..origin/feature/uc18-f09-botao-bloqueado
+c2544f8 docs(uc18): registra o GREEN, o REFACTOR e as provas da F09 (refs #191)
+3adafb6 refactor(login): o envio é lido de cima para baixo, com try, catch e finally (refs #191)
+33c9e2a feat(login): o botão fica bloqueado com "Entrando..." durante o envio (refs #191)
+caa8cff docs(uc18): registra a publicação do RED da F09 (refs #191)
+ab74178 docs(uc18): registra o RED da F09 (refs #191)
+cb13ed3 test(login): botão bloqueado durante o envio, ainda falhando (refs #191)
+54a21b4 docs(uc18): registra o merge e o encerramento da F08 (refs #190)
+
+$ gh run view 46444489781 (CI do backend, acionada pelos registros)
+conclusão: success | commit: c2544f8e43bfdbfe36b27bc842dd18aadd8c08b5
+Smoke do Docker Compose (API + banco + run-checks): success
+Integração e E2E (PostgreSQL de testes): success
+Qualidade (lint, build, testes rápidos, método): success
+(este fluxo não executa os testes nem o build do frontend)
+
+$ gh pr checks 218 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 191
+#191 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Review
+```
+
+**Leitura do resultado:** o PR #218 está pronto para revisão, integrável, sem revisão registrada e sem issue que o merge fecharia. O GitGuardian não apontou segredos, e a CI do backend passou, sem executar o frontend (ADR-007). A #191 está em `In Review`. O PR não foi integrado.
