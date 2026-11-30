@@ -1,0 +1,35 @@
+**O que foi executado:** F15: PR #221 pronto para revisão e #194 em revisão.<br>
+**Data e hora UTC:** 2026-11-30T18:04:57Z<br>
+**Commit de base:** 7dd94e3b55b0c0874894d45e9165ab259329cfcb<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 221
+#221 [OPEN] rascunho: false | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: 7dd94e3b55b0c0874894d45e9165ab259329cfcb
+https://github.com/evertonfoz/dsc-tests/pull/221
+
+$ git log --oneline origin/main..origin/feature/uc18-f15-prazo-de-espera
+7dd94e3 docs(uc18): registra o GREEN e as provas da F15 (refs #194)
+888c5b3 feat(login): pedido sem resposta é encerrado após 10 segundos (refs #194)
+00bb209 docs(uc18): registra a publicação do RED da F15 (refs #194)
+5199957 docs(uc18): registra o RED da F15 (refs #194)
+9b09fff test(login): pedido sem resposta é encerrado após 10 segundos, ainda falhando (refs #194)
+24aacd1 docs(uc18): registra o encerramento da F10 e a prontidão da F15 (refs #194)
+
+$ gh run view 46480106579 (CI do backend, acionada pelos registros)
+conclusão: success | commit: 7dd94e3b55b0c0874894d45e9165ab259329cfcb
+Qualidade (lint, build, testes rápidos, método): success
+Integração e E2E (PostgreSQL de testes): success
+Smoke do Docker Compose (API + banco + run-checks): success
+(este fluxo não executa os testes nem o build do frontend)
+
+$ gh pr checks 221 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 194
+#194 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Review
+```
+
+**Leitura do resultado:** PR #221 pronto para revisão, integrável, sem revisão registrada no GitHub e sem issue que o merge fecharia; ponta `7dd94e3`. CI do backend e GitGuardian aprovados; esse fluxo não executa o frontend, verificado em `evidencias/B/f15-suite.txt`. #194 em `In Review`. Não houve merge.
