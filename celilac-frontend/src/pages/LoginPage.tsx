@@ -6,10 +6,16 @@ import { login } from '../api/authService';
 export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     // Sem isto, o navegador recarregaria a página (CA06).
     event.preventDefault();
+    // Vazio ou só com espaços: nada é enviado (CA07). A senha não é alterada (RN01).
+    if (!email.trim() || !password.trim()) {
+      setErrorMessage('Preencha todos os campos');
+      return;
+    }
     void login({ email, password }).then((response) => {
       // A resposta traz o token: só em desenvolvimento (CA17, ADR-009).
       if (import.meta.env.DEV) {
@@ -47,6 +53,8 @@ export function LoginPage() {
               onChange={(event) => setPassword(event.target.value)}
             />
           </label>
+
+          {errorMessage && <p className="error">{errorMessage}</p>}
 
           <button type="submit">
             Entrar

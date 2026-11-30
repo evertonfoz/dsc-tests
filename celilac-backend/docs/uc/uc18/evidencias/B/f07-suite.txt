@@ -1,0 +1,48 @@
+**O que foi executado:** F07: verificação local do frontend na branch.<br>
+**Data e hora UTC:** 2026-11-30T13:15:26Z<br>
+**Commit de base:** 4e3305fed2337a59495c628cf161a8f358c1ebbe<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline aa83469..HEAD  (depois do RED)
+4e3305f test(login): o aviso de campos obrigatórios não aparece em envio preenchido (refs #189)
+1c5fa0a refactor(login): reúne a preparação repetida dos testes da tela (refs #189)
+80fec64 feat(login): campo em branco mostra aviso e não envia (refs #189)
+23a5062 docs(uc18): registra a publicação do RED da F07 (refs #189)
+47b79e8 docs(uc18): registra o RED da F07 (refs #189)
+pasta de trabalho separada, sem arquivo .env: não existe
+origin/main: 536c2ec | base comum com a branch: 536c2ec
+
+$ git diff --stat aa83469..80fec64 -- src  (o GREEN não muda testes)
+ celilac-frontend/src/pages/LoginPage.tsx | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+$ git diff --stat 80fec64..HEAD -- src  (REFACTOR e teste acrescentado: só o arquivo de testes)
+ celilac-frontend/src/pages/LoginPage.test.tsx | 115 ++++++++++++--------------
+ 1 file changed, 53 insertions(+), 62 deletions(-)
+
+$ scripts/verify.sh  (celilac-frontend, na branch atualizada com a main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+
+$ git diff --numstat origin/main...HEAD -- . (somente o frontend)
+75	36	celilac-frontend/src/pages/LoginPage.test.tsx
+8	0	celilac-frontend/src/pages/LoginPage.tsx
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Verificação local do frontend aprovada nos 7 passos, com 16 testes, em cópia sem `.env`, na branch atualizada com a `main`. O GREEN mudou somente a tela; depois dele, mudou somente o arquivo de testes.

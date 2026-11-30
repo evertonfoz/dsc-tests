@@ -6,6 +6,42 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { API_BASE_URL, apiClient } from '../api/apiClient';
 import { LoginPage } from './LoginPage';
 
+// Troca somente o transporte nos testes do bloco que a chama: nenhuma requisição sai da máquina.
+function fakeTransport(data: unknown = {}) {
+  const transport = vi.fn<AxiosAdapter>(async (config) => ({
+    data,
+    status: 200,
+    statusText: 'OK',
+    headers: {},
+    config,
+  }));
+  const originalAdapter = apiClient.defaults.adapter;
+
+  beforeEach(() => {
+    transport.mockClear();
+    apiClient.defaults.adapter = transport;
+  });
+
+  afterEach(() => {
+    apiClient.defaults.adapter = originalAdapter;
+  });
+
+  return transport;
+}
+
+// Abre a tela, preenche e clica em "Entrar". Texto vazio deixa o campo sem preencher.
+async function fillAndSubmit(email: string, password: string) {
+  const user = userEvent.setup();
+  render(<LoginPage />);
+
+  if (email) await user.type(screen.getByLabelText('E-mail'), email);
+  if (password) await user.type(screen.getByLabelText('Senha'), password);
+  await user.click(screen.getByRole('button', { name: 'Entrar' }));
+}
+
+// Uma volta do laço de eventos, para o pedido e a resposta serem tratados.
+const nextTurn = () => new Promise((resolve) => setTimeout(resolve, 0));
+
 describe('Formulário de login (F02)', () => {
   it('should show the e-mail and password fields and the submit button (CA02)', () => {
     render(<LoginPage />);
@@ -18,42 +54,27 @@ describe('Formulário de login (F02)', () => {
 });
 
 describe('UC18 — envio do login (F06)', () => {
-  // Troca somente o transporte: nenhuma requisição sai da máquina.
-  const transport = vi.fn<AxiosAdapter>(async (config) => ({
-    data: {},
-    status: 200,
-    statusText: 'OK',
-    headers: {},
-    config,
-  }));
-  const originalAdapter = apiClient.defaults.adapter;
+  const transport = fakeTransport();
   let submitted: Event | undefined;
   const watchSubmit = (event: Event) => {
     submitted = event;
   };
 
   beforeEach(() => {
-    transport.mockClear();
     submitted = undefined;
-    apiClient.defaults.adapter = transport;
     // No documento, o evento chega depois do tratamento feito pela tela.
     document.addEventListener('submit', watchSubmit);
   });
 
   afterEach(() => {
-    apiClient.defaults.adapter = originalAdapter;
     document.removeEventListener('submit', watchSubmit);
   });
 
   it('should send the credentials when the filled form is submitted (CA06)', async () => {
     // Gerada na execução; os espaços das pontas devem seguir como digitados (RN01).
     const password = ` ${crypto.randomUUID()} `;
-    const user = userEvent.setup();
-    render(<LoginPage />);
 
-    await user.type(screen.getByLabelText('E-mail'), 'pessoa@exemplo.com');
-    await user.type(screen.getByLabelText('Senha'), password);
-    await user.click(screen.getByRole('button', { name: 'Entrar' }));
+    await fillAndSubmit('pessoa@exemplo.com', password);
 
     expect(transport).toHaveBeenCalledOnce();
     const [request] = transport.mock.calls[0];
@@ -82,41 +103,25 @@ describe('UC18 — resposta do login no console (F12)', () => {
       role: 'user',
     },
   };
-  const transport = vi.fn<AxiosAdapter>(async (config) => ({
-    data: response,
-    status: 200,
-    statusText: 'OK',
-    headers: {},
-    config,
-  }));
-  const originalAdapter = apiClient.defaults.adapter;
+  const transport = fakeTransport(response);
   const methods = ['log', 'info', 'debug', 'warn', 'error', 'trace', 'dir', 'table'] as const;
   let consoleSpies: { mock: { calls: unknown[][] }; mockRestore: () => void }[] = [];
   // Tudo o que foi passado a qualquer método do console.
   const written = () => consoleSpies.flatMap((spy) => spy.mock.calls.flat());
 
   beforeEach(() => {
-    transport.mockClear();
-    apiClient.defaults.adapter = transport;
     consoleSpies = methods.map((method) => vi.spyOn(console, method).mockImplementation(() => {}));
   });
 
   afterEach(() => {
-    apiClient.defaults.adapter = originalAdapter;
     consoleSpies.forEach((spy) => spy.mockRestore());
     vi.unstubAllEnvs();
   });
 
   async function submitFilledForm() {
-    const user = userEvent.setup();
-    render(<LoginPage />);
-
-    await user.type(screen.getByLabelText('E-mail'), 'pessoa@exemplo.com');
-    await user.type(screen.getByLabelText('Senha'), crypto.randomUUID());
-    await user.click(screen.getByRole('button', { name: 'Entrar' }));
+    await fillAndSubmit('pessoa@exemplo.com', crypto.randomUUID());
     await waitFor(() => expect(transport).toHaveBeenCalledOnce());
-    // Uma volta do laço de eventos, para a tela tratar a resposta recebida.
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await nextTurn();
   }
 
   it('should write the login response to the console when running in development (CA17)', async () => {
@@ -137,5 +142,39 @@ describe('UC18 — resposta do login no console (F12)', () => {
     expect(text).not.toContain(response.user.id);
     expect(text).not.toContain(response.user.name);
     expect(text).not.toContain(response.user.email);
+  });
+});
+
+describe('UC18 — campos obrigatórios na tela (F07)', () => {
+  const transport = fakeTransport();
+
+  // Gerada na execução, para não haver senha escrita no código.
+  const filled = crypto.randomUUID();
+
+  // Cada caso informa o que é digitado no e-mail e na senha.
+  it.each([
+    ['e-mail vazio', '', filled],
+    ['e-mail só com espaços', '   ', filled],
+    ['senha vazia', 'pessoa@exemplo.com', ''],
+    ['senha só com espaços', 'pessoa@exemplo.com', '   '],
+    ['os dois vazios', '', ''],
+  ])(
+    'should show a required fields message when a field is blank (CA07): %s',
+    async (_case, email, password) => {
+      await fillAndSubmit(email, password);
+      // Dá tempo de um pedido indevido chegar ao transporte.
+      await nextTurn();
+
+      // As duas conferências são avaliadas mesmo que a primeira falhe.
+      expect.soft(screen.queryByText('Preencha todos os campos')).toBeInTheDocument();
+      expect.soft(transport).not.toHaveBeenCalled();
+    },
+  );
+
+  it('should not show the required fields message when both fields are filled (CA07)', async () => {
+    await fillAndSubmit('pessoa@exemplo.com', filled);
+    await nextTurn();
+
+    expect(screen.queryByText('Preencha todos os campos')).not.toBeInTheDocument();
   });
 });
