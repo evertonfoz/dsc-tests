@@ -1,0 +1,63 @@
+**O que foi executado:** F12: prova por mutação.<br>
+**Data e hora UTC:** 2026-11-30T12:16:16Z<br>
+**Commit de base:** e4be03edb6cd8801eb3e7def8061bebbb60a1e8f<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1
+e4be03e feat(login): a resposta do login vai ao console só em desenvolvimento (refs #188)
+
+cada mutação é aplicada, "pnpm test" roda e o arquivo é restaurado
+
+M1 escreve em qualquer ambiente
+  × should not write the login response when running outside development (CA17) 110ms
+  Tests  1 failed | 9 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  acusada pelo teste esperado: sim
+
+M2 condição invertida
+  × should write the login response to the console when running in development (CA17) 111ms
+  × should not write the login response when running outside development (CA17) 107ms
+  Tests  2 failed | 8 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+  acusada pelo teste esperado: sim
+
+M3 não escreve nada
+  × should write the login response to the console when running in development (CA17) 107ms
+  Tests  1 failed | 9 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  acusada pelo teste esperado: sim
+
+M4 escreve só o token
+  × should write the login response to the console when running in development (CA17) 113ms
+  Tests  1 failed | 9 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  acusada pelo teste esperado: sim
+
+M5 escreve só os dados da pessoa
+  × should write the login response to the console when running in development (CA17) 113ms
+  Tests  1 failed | 9 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  acusada pelo teste esperado: sim
+
+M6 fora do desenvolvimento, escreve o e-mail
+  × should not write the login response when running outside development (CA17) 115ms
+  Tests  1 failed | 9 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  acusada pelo teste esperado: sim
+
+M7 escreve outro valor no lugar da resposta
+  × should write the login response to the console when running in development (CA17) 114ms
+  Tests  1 failed | 9 passed (10)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  acusada pelo teste esperado: sim
+
+mutações acusadas: 7 de 7
+arquivos alterados em src depois: 0
+
+$ pnpm test (depois de restaurar)
+      Tests  10 passed (10)
+```
+
+**Leitura do resultado:** As 7 mudanças temporárias foram acusadas pelo teste esperado. Foram desfeitas e não commitadas; depois delas, os 10 testes passaram.

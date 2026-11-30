@@ -10,7 +10,7 @@
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
 | Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (rascunho) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e` |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -269,6 +269,18 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - O teste `should not write the login response when running outside development (CA17)` **passa de primeira**: é caracterização, não RED. *Executado nesta fase:* duas quebras temporárias na tela (escrever a resposta inteira e escrever só o token, em qualquer ambiente) foram acusadas por ele e desfeitas.
 - Os testes trocam o transporte do cliente HTTP e os métodos do console; nenhuma requisição sai da máquina. O token é gerado na execução e as evidências omitem os valores gerados.
 - *Executado nesta fase:* PR #215 em rascunho, com o GitGuardian sem segredos. A CI do backend passou, mas não executa o frontend (ADR-007).
+- `evertonfoz` autorizou a continuação, do GREEN até a revisão, em 2026-11-30.
+- *Executado nesta fase:* **GREEN** — a tela escreve a resposta no console somente em desenvolvimento. Testes sem mudança: 10 aprovados; análise estática e compilação sem erro (commit `e4be03e`).
+- **REFACTOR:** não houve. A troca do transporte se repete nos testes da F06 e da F12; extrair a parte comum fica para quando um terceiro teste precisar.
+- *Executado nesta fase:* **prova por mutação**, com 7 mudanças temporárias, desfeitas e não commitadas, todas acusadas pelo teste esperado do CA17.
+- *Executado nesta fase:* conferência em um navegador sem janela, com API falsa e dados fictícios: no servidor de desenvolvimento a resposta apareceu no console; na versão de produção nada foi escrito. Um controle, com a condição retirada temporariamente, mostrou que a conferência enxerga a escrita na versão de produção.
+- *Executado nesta fase:* verificação local do frontend na branch, com 7 passos aprovados e 10 testes.
+- *Aguardando evidência:* a conferência contra a API real.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA17, em desenvolvimento | `should write the login response to the console when running in development (CA17)` | passa; teve RED |
+| CA17, fora do desenvolvimento | `should not write the login response when running outside development (CA17)` | passa; caracterização, validada por mutação |
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -385,6 +397,9 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 110 | F12: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-inicio.txt` |
 | 111 | F12: RED local e conferência do teste que passa de primeira | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-red.txt` |
 | 112 | F12: PR #215 em rascunho e #188 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-red-publicacao.txt` |
+| 113 | F12: prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-mutacao.txt` |
+| 114 | F12: console em desenvolvimento e na versão de produção | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-producao.txt` |
+| 115 | F12: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f12-suite.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |

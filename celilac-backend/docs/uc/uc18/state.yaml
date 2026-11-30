@@ -139,7 +139,7 @@ fatias:
     status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f12-inicio.txt, evidencias/B/f12-red.txt, evidencias/B/f12-red-publicacao.txt]
+    evidencias: [evidencias/B/f12-inicio.txt, evidencias/B/f12-red.txt, evidencias/B/f12-red-publicacao.txt, evidencias/B/f12-mutacao.txt, evidencias/B/f12-producao.txt, evidencias/B/f12-suite.txt]
   - id: F07
     comportamento: "Tela: campo vazio mostra o aviso de campos obrigatórios e nada é enviado"
     criterios: [CA07, RN01, RF04, FA01]
