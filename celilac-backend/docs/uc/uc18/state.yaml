@@ -199,4 +199,4 @@ fatias:
     status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f15-prova-do-prazo.txt, evidencias/B/f15-inicio.txt, evidencias/B/f15-red.txt, evidencias/B/f15-red-publicacao.txt]
+    evidencias: [evidencias/B/f15-prova-do-prazo.txt, evidencias/B/f15-inicio.txt, evidencias/B/f15-red.txt, evidencias/B/f15-red-publicacao.txt, evidencias/B/f15-relogio-real.txt, evidencias/B/f15-mutacao.txt, evidencias/B/f15-suite.txt]

@@ -1,0 +1,20 @@
+**O que foi executado:** F15: medição do prazo com relógio real, com o código do GREEN.<br>
+**Data e hora UTC:** 2026-11-30T17:53:43Z<br>
+**Commit de base:** 888c5b363d6e266fe312b3798e8ae2a303e4d3e3<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+pasta de trabalho separada em 888c5b3, sem arquivo .env: não existe
+teste temporário, fora do repositório e da suíte: usa o servidor local que não responde, preenche a tela, clica em Entrar, confere a tela aos 9500 ms e mede quando o aviso aparece, com o relógio real
+
+$ pnpm exec vitest run src/test/node/medir-prazo.test.tsx
+prazo no código: 10000 ms
+aos 9501 ms | botão: Entrando... | aviso: false
+aviso depois de 10038 ms | botão: Entrar
+      Tests  1 passed (1)
+código de saída: 0
+arquivos alterados depois (o teste temporário foi apagado): 0
+```
+
+**Leitura do resultado:** Com o código do GREEN e o relógio real, aos 9501 ms a tela ainda esperava, e o aviso apareceu depois de 10038 ms, com o botão liberado. É uma única medição, no navegador simulado; não substitui a conferência em navegador real.

@@ -10,7 +10,7 @@
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
 | Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (integrado); F15: `feature/uc18-f15-prazo-de-espera` / #221 (rascunho) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f`, merge `b3f4876`; F15: RED `9b09fff` |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f`, merge `b3f4876`; F15: RED `9b09fff`, GREEN `888c5b3` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -457,7 +457,18 @@ Decisão tomada antes de a fatia começar, como pede a [ADR-006 do frontend](../
 - **Erro corrigido antes do commit:** a primeira versão da configuração não incluía o arquivo de preparação dos testes, e a compilação não reconhecia as conferências de tela. Os experimentos não usavam essas conferências, por isso não mostraram o problema. A saída com o erro não foi guardada.
 - As conferências aos 9999 ms passam no código atual, e a do botão liberado não chegou a rodar no RED: as duas serão provadas por mutação.
 - *Executado nesta fase:* PR #221 em rascunho, com o GitGuardian sem segredos. A CI do backend passou, mas não executa o frontend (ADR-007).
-- *Aguardando evidência:* a medição com relógio real, a fazer com o prazo no código.
+- `evertonfoz` autorizou a continuação, do GREEN até a revisão, em 2026-11-30.
+- *Executado nesta fase:* **GREEN** — o cliente HTTP da tela passou a ter prazo de 10 segundos. Sem resposta, o pedido falha e a tela mostra o aviso que já existia desde a F10, com o botão liberado. Testes sem mudança: 34 aprovados; análise estática e compilação sem erro (commit `888c5b3`).
+- **REFACTOR:** não houve. A mudança é uma opção em uma linha, com o critério no comentário.
+- *Executado nesta fase:* uma medição com **relógio real**, por um teste temporário fora do repositório: aos 9501 ms a tela ainda esperava, e o aviso apareceu depois de 10038 ms, com o botão liberado.
+- *Executado nesta fase:* **prova por mutação**, com 83 mudanças temporárias: 80 detectadas e três que não mudam o comportamento observado (E8 e G6, já conhecidas, e T13). Das 13 da F15, 12 foram detectadas, e cada uma das quatro conferências do teste reprovou pelo menos uma. As demais repetem as fatias F10, F11, F09, F08, F07, F06 e F12.
+- *Executado nesta fase:* verificação local do frontend na branch, em cópia sem `.env`, com 7 passos aprovados e 34 testes.
+- **Limite apontado pela T13:** o prazo vale para o cliente HTTP inteiro, como prevê a ADR-006, mas nenhum teste prova que outra chamada o herdaria. Hoje há uma só chamada.
+- *Aguardando evidência:* a conferência no navegador, contra a API real.
+
+| Critério | Teste | Situação |
+|---|---|---|
+| CA20, RF07 e FE02, na tela | `should show an unavailability message when the API does not answer in 10 seconds (CA20)` | passa; teve RED |
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -635,6 +646,9 @@ Decisão tomada antes de a fatia começar, como pede a [ADR-006 do frontend](../
 | 171 | F15: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-inicio.txt` |
 | 172 | F15: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-red.txt` |
 | 173 | F15: PR #221 em rascunho e #194 em andamento | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-red-publicacao.txt` |
+| 174 | F15: medição do prazo com relógio real | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-relogio-real.txt` |
+| 175 | F15: prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-mutacao.txt` |
+| 176 | F15: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-suite.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
