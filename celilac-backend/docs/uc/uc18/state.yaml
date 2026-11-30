@@ -164,12 +164,12 @@ fatias:
     comportamento: "Tela: o botão fica bloqueado enquanto o envio está em andamento"
     criterios: [CA09, RF06]
     issue: 191
-    branch: null
+    branch: feature/uc18-f09-botao-bloqueado
     pr: null
-    status: planejada
+    status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: []
+    evidencias: [evidencias/B/f09-inicio.txt, evidencias/B/f09-red.txt]
   - id: F11
     comportamento: "Tela: a mensagem de erro anterior some em um novo envio"
     criterios: [CA11]

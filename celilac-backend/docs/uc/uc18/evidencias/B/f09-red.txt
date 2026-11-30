@@ -1,0 +1,51 @@
+**O que foi executado:** F09: RED local.<br>
+**Data e hora UTC:** 2026-11-30T14:45:47Z<br>
+**Commit de base:** cb13ed3494f62849777b14c10b3654f86747de70<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline -1 && git status --short .
+cb13ed3 test(login): botão bloqueado durante o envio, ainda falhando (refs #191)
+
+$ pnpm exec vitest run --reporter=json   (resumo por teste e por conferência)
+testes: 24 | aprovados: 21 | falharam: 3
+
+× should disable the button when a login request is pending (CA09): até a resposta
+    Error: expect(element).toBeDisabled() Received element is not disabled: type="submit"
+    Error: expect(element).toHaveTextContent() Expected element to have text content: /^Entrando\.\.\.$/
+    AssertionError: expected "vi.fn()" to be called once, but got 2 times
+× should disable the button when a login request is pending (CA09): até a recusa
+    Error: expect(element).toBeDisabled() Received element is not disabled: type="submit"
+    Error: expect(element).toHaveTextContent() Expected element to have text content: /^Entrando\.\.\.$/
+    AssertionError: expected "vi.fn()" to be called once, but got 2 times
+× should disable the button when a login request is pending (CA09): até a falha sem resposta
+    Error: expect(element).toBeDisabled() Received element is not disabled: type="submit"
+    Error: expect(element).toHaveTextContent() Expected element to have text content: /^Entrando\.\.\.$/
+    AssertionError: expected "vi.fn()" to be called once, but got 2 times
+
+testes novos do CA09:
+FALHOU  should disable the button when a login request is pending (CA09): até a resposta
+FALHOU  should disable the button when a login request is pending (CA09): até a recusa
+FALHOU  should disable the button when a login request is pending (CA09): até a falha sem resposta
+passou  should keep the button enabled when the form is not sent (CA09)
+código de saída: 1
+
+$ pnpm test   (somente totais e erros não tratados)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+Test Files  1 failed | 3 passed (4)
+Tests  3 failed | 21 passed (24)
+linhas sobre erros não tratados: 0
+
+$ pnpm lint
+$ oxlint
+código de saída: 0
+
+$ pnpm build
+
+✓ built in 73ms
+código de saída: 0
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** RED válido: rodaram 24 testes, 21 passaram e os 3 casos do botão bloqueado falharam por asserção, sem erros não tratados. Em cada um, o botão continua habilitado, sem o texto "Entrando...", e uma segunda tentativa pelo teclado envia de novo. O teste que exige o botão habilitado quando nada é enviado passa de primeira: é caracterização, a validar por mutação. Análise estática e compilação passaram.
