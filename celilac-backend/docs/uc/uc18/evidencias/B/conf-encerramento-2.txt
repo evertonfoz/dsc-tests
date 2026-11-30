@@ -1,0 +1,32 @@
+**O que foi executado:** Conferência (etapa 5): segunda checagem do encerramento, somente leitura.<br>
+**Data e hora UTC:** 2026-11-30T18:19:49Z<br>
+**Commit de base:** b049e8c1dc2a72e499724026f3927dcdde5f77c3<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## somente leitura: nenhum sinal enviado a processos
+api: processos no grupo: 0
+tela: processos no grupo: 0
+mudo: processos no grupo: 0
+porta 5291: processos escutando: 0
+porta 3291: processos escutando: 0
+processos que citam a cópia de trabalho: 0
+navegadores sem janela ainda abertos, desta conferência: 0
+
+## contêineres (somente consulta)
+celilac-api | running
+celilac-postgres | running
+celilac-postgres-test | running
+celilac-uc18-postgres-test | exited
+celilac-uc18-postgres-test-2 | exited
+celilac-uc18-postgres-test-3 | exited
+celilac-uc18-postgres-test-4 | exited
+celilac-uc18-postgres-test-5 | exited
+7a8
+> celilac-uc18-postgres-test-5 | exited
+
+arquivos alterados na cópia de trabalho: 0
+```
+
+**Leitura do resultado:** Nenhum processo iniciado nesta conferência continua ativo, as duas portas estão livres, a cópia de trabalho não tem alteração e, entre os contêineres consultados, a única diferença é o contêiner temporário novo, parado e não removido. O processo contado na primeira checagem não está mais ativo; a explicação mais provável, não comprovada, é que ainda estivesse terminando.

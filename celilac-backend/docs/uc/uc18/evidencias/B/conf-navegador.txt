@@ -1,0 +1,77 @@
+**O que foi executado:** Conferência (etapa 5): a tela ligada à API real, em navegador sem janela.<br>
+**Data e hora UTC:** 2026-11-30T18:15:29Z<br>
+**Commit de base:** b049e8c1dc2a72e499724026f3927dcdde5f77c3<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+tela (http://localhost:5291, pnpm run dev) ligada à API (http://localhost:3291, pnpm run start:dev), navegador sem janela, janela de 1280x800; senha e token nunca escritos
+
+1. tela aberta em /
+  OK     "/" leva a /login
+  OK     título "Login", campos e-mail e senha e botão "Entrar" de envio
+  OK     formulário com a classe "form" e sem mensagem de erro
+         captura: conf-navegador-inicial.png
+
+2. envio com os campos vazios
+  OK     mostra "Preencha todos os campos" e não faz pedido
+  OK     erro em vermelho #dc2626, peso 600, sem margem, logo acima do botão
+  OK     a página não recarregou
+         captura: conf-navegador-campos-vazios.png
+
+3. envio com a senha só com espaços
+  OK     mostra "Preencha todos os campos" e não faz pedido
+
+4. senha errada
+         observado: POST http://localhost:3291/auth/login | status 401 | Content-Type: application/json | chaves do corpo: email, password | senha igual à digitada: sim | e-mail enviado: "pessoa@exemplo.com"
+  OK     um pedido, e o status 401 chega à tela, de outra origem
+  OK     mostra "E-mail ou senha inválidos" e libera o botão
+  OK     nada é escrito com console.log e não há exceção
+         captura: conf-navegador-recusa.png
+
+5. e-mail não cadastrado
+         observado: POST http://localhost:3291/auth/login | status 401 | Content-Type: application/json | chaves do corpo: email, password | senha igual à digitada: sim | e-mail enviado: "ninguem@exemplo.invalid"
+  OK     um pedido, e o status 401 chega à tela, de outra origem
+  OK     mostra "E-mail ou senha inválidos" e libera o botão
+  OK     nada é escrito com console.log e não há exceção
+
+6. durante o envio, com atraso de rede de 2 segundos, a partir de uma recusa na tela
+  OK     botão bloqueado com "Entrando..."
+  OK     a mensagem anterior some no novo envio
+         captura: conf-navegador-enviando.png
+  OK     novo clique e Enter durante o envio não fazem outro pedido
+  OK     depois da resposta, botão "Entrar" liberado e "E-mail ou senha inválidos"
+
+7. login aceito, enviado com a tecla Enter
+         observado: POST http://localhost:3291/auth/login | status 200 | Content-Type: application/json | chaves do corpo: email, password | senha igual à digitada: sim | e-mail enviado: "pessoa@exemplo.com"
+  OK     um pedido, com status 200
+  OK     sem mensagem de erro, botão liberado, sem exceção
+  OK     a página não recarregou e a senha não está no endereço
+         observado: console.log: 1 chamada(s) | chaves: access_token, user | user: id, name, email, role | token: 3 partes, começa com "eyJ": sim (valor omitido) | id em formato UUID: sim | name: Pessoa de Teste | email: pessoa@exemplo.com | role: admin
+  OK     o console mostra access_token e user com id, name, email e role
+  OK     nada é guardado no navegador (armazenamentos e cookies vazios)
+
+8. login aceito com o e-mail em maiúsculas e com espaços nas pontas
+         observado: POST http://localhost:3291/auth/login | status 200 | Content-Type: application/json | chaves do corpo: email, password | senha igual à digitada: sim | e-mail enviado: "PESSOA@EXEMPLO.COM"
+  OK     um pedido, com status 200
+  OK     sem mensagem de erro, botão liberado, sem exceção
+  OK     a página não recarregou e a senha não está no endereço
+         observado: console.log: 1 chamada(s) | chaves: access_token, user | user: id, name, email, role | token: 3 partes, começa com "eyJ": sim (valor omitido) | id em formato UUID: sim | name: Pessoa de Teste | email: pessoa@exemplo.com | role: admin
+  OK     o console mostra access_token e user com id, name, email e role
+  OK     nada é guardado no navegador (armazenamentos e cookies vazios)
+
+9. e-mail em formato inválido
+         observado: aviso do próprio navegador: "Inclua um "@" no endereço de e-mail. "abc" está com um "@" faltando."
+  OK     o navegador barra o envio: sem pedido e sem mensagem da aplicação
+
+10. senha acima do limite (200 caracteres)
+         observado: POST http://localhost:3291/auth/login | status 400 | Content-Type: application/json | chaves do corpo: email, password | senha igual à digitada: sim | e-mail enviado: "pessoa@exemplo.com"
+  OK     status 400
+  OK     mostra "Não foi possível entrar. Tente novamente."
+
+conferências: 30 | falharam: 0
+
+ocorrências da senha do usuário nesta saída e nos registros da API: 0
+```
+
+**Leitura do resultado:** As 30 conferências passaram, com a tela ligada à API real, em origens diferentes: campos obrigatórios sem pedido, recusa com `401` e a mesma mensagem nos dois casos, botão bloqueado com "Entrando..." e um só pedido, login aceito com `200`, resposta no console, nada guardado no navegador, aviso do próprio navegador para e-mail inválido e indisponibilidade para campo acima do limite. O pedido saiu com `Content-Type: application/json`, embora o código não defina o cabeçalho. Nas capturas, o botão bloqueado muda o texto, não a aparência.

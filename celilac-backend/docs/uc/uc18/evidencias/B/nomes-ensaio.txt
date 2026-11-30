@@ -1,0 +1,96 @@
+**O que foi executado:** Ensaio, em cópia temporária, de alinhar os nomes do serviço de login e dos tipos aos do material de origem.<br>
+**Data e hora UTC:** 2026-11-30T18:26:33Z<br>
+**Commit de base:** f887d5f12f2f8ccf2ec79909b43f894566caa6a1<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+alterações antes do ensaio: 0
+
+## 1. antes da mudança
+lint: código de saída 0 (esperado: 0)
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+testes: código de saída 0 (esperado: 0)
+✓ built in 76ms
+build: código de saída 0 (esperado: 0)
+
+## 2. nomes do material, com a importação dos tipos como o material escreve
+src/api/authApi.ts(2,10): error TS1484: 'LoginRequest' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/api/authApi.ts(2,24): error TS1484: 'LoginResponse' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/api/authApi.ts(2,10): error TS1484: 'LoginRequest' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/api/authApi.ts(2,24): error TS1484: 'LoginResponse' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+build: código de saída 1 (esperado: diferente de 0)
+
+## 3. com 'import type'
+lint: código de saída 0 (esperado: 0)
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+testes: código de saída 0 (esperado: 0)
+✓ built in 60ms
+build: código de saída 0 (esperado: 0)
+
+ celilac-frontend/src/api/authApi.ts                        | 7 +++++++
+ celilac-frontend/src/pages/LoginPage.tsx                   | 2 +-
+ celilac-frontend/src/{api/authService.ts => types/auth.ts} | 7 -------
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+diff --git a/celilac-frontend/src/api/authApi.ts b/celilac-frontend/src/api/authApi.ts
+new file mode 100644
+index 0000000..81b935e
+--- /dev/null
++++ b/celilac-frontend/src/api/authApi.ts
+@@ -0,0 +1,7 @@
++import { apiClient } from './apiClient';
++import type { LoginRequest, LoginResponse } from '../types/auth';
++
++export async function login(credentials: LoginRequest): Promise<LoginResponse> {
++  const { data } = await apiClient.post<LoginResponse>('/auth/login', credentials);
++  return data;
++}
+diff --git a/celilac-frontend/src/pages/LoginPage.tsx b/celilac-frontend/src/pages/LoginPage.tsx
+index d1a965d..b2cfa97 100644
+--- a/celilac-frontend/src/pages/LoginPage.tsx
++++ b/celilac-frontend/src/pages/LoginPage.tsx
+@@ -1,7 +1,7 @@
+ import { isAxiosError } from 'axios';
+ import { type SubmitEvent, useState } from 'react';
+
+-import { login } from '../api/authService';
++import { login } from '../api/authApi';
+
+ // Envia as credenciais à API. O JWT recebido não é guardado (RN03 do UC18).
+ export function LoginPage() {
+diff --git a/celilac-frontend/src/api/authService.ts b/celilac-frontend/src/types/auth.ts
+similarity index 55%
+rename from celilac-frontend/src/api/authService.ts
+rename to celilac-frontend/src/types/auth.ts
+index 50cd15a..af29272 100644
+--- a/celilac-frontend/src/api/authService.ts
++++ b/celilac-frontend/src/types/auth.ts
+@@ -1,5 +1,3 @@
+-import { apiClient } from './apiClient';
+-
+ // Contrato do login (especificação do UC18, seção 11).
+ export interface LoginRequest {
+   email: string;
+@@ -15,8 +13,3 @@ export interface LoginResponse {
+     role: string;
+   };
+ }
+-
+-export async function login(credentials: LoginRequest): Promise<LoginResponse> {
+-  const { data } = await apiClient.post<LoginResponse>('/auth/login', credentials);
+-  return data;
+-}
+
+## 4. quebra proposital no arquivo renomeado (endereço trocado)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/LoginPage.test.tsx > UC18 — envio do login (F06) > should send the credentials when the filled form is submitted (CA06)
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 33 passed (34)
+testes: código de saída 1 (esperado: diferente de 0)
+
+## 5. ensaio desfeito: alterações na cópia: 0
+```
+
+**Leitura do resultado:** Antes da mudança, lint, 34 testes e build aprovados. Com os nomes do material e a importação dos tipos escrita como no material, o build falhou com o erro TS1484, porque o projeto exige importação só de tipo. Com import type, lint, 34 testes e build aprovados, com 3 arquivos alterados e nenhum teste modificado. A troca proposital do endereço no arquivo renomeado reprovou 1 teste. O ensaio foi desfeito; nada foi criado no repositório de trabalho nem no GitHub.

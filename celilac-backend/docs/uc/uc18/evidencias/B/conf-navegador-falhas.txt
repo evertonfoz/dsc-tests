@@ -1,0 +1,45 @@
+**O que foi executado:** Conferência (etapa 5): falhas vistas pela tela no navegador sem janela.<br>
+**Data e hora UTC:** 2026-11-30T18:16:13Z<br>
+**Commit de base:** b049e8c1dc2a72e499724026f3927dcdde5f77c3<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+tela em http://localhost:5291 (pnpm run dev), navegador sem janela
+
+===== A. API reiniciada sem CORS_ORIGIN
+
+API no ar sem CORS_ORIGIN, com credenciais corretas
+         observado: falha de rede: net::ERR_FAILED | motivo de CORS: PreflightMissingAllowOriginHeader
+  OK     o navegador bloqueia a chamada entre origens
+  OK     mostra "Não foi possível entrar. Tente novamente.", libera o botão e nada vai ao console.log
+
+conferências: 2 | falharam: 0
+
+===== B. API encerrada
+porta 3291 livre: sim
+
+API parada: nada escuta na porta
+         observado: falha de rede: net::ERR_CONNECTION_REFUSED
+  OK     mostra "Não foi possível entrar. Tente novamente." e libera o botão
+         captura: conf-navegador-indisponivel.png
+  OK     é possível enviar de novo
+
+conferências: 2 | falharam: 0
+
+===== C. servidor silencioso na porta da API
+
+servidor no endereço da API que responde à consulta prévia e não responde ao pedido
+         observado: aos 9506 ms | botão: Entrando... | mensagem: null
+  OK     aos 9500 ms a tela ainda espera
+         observado: mensagem depois de 10027 ms
+  OK     mostra "Não foi possível entrar. Tente novamente." entre 10 e 11 segundos e libera o botão
+
+conferências: 2 | falharam: 0
+o que o servidor silencioso recebeu:
+  OPTIONS /auth/login -> 204
+  POST /auth/login -> sem resposta
+servidor silencioso encerrado: sim
+```
+
+**Leitura do resultado:** Sem `CORS_ORIGIN`, o navegador bloqueou a chamada na consulta prévia; com a API encerrada, a conexão foi recusada; com o servidor silencioso, que recebeu a consulta prévia e o pedido, a tela ainda esperava aos 9506 ms e avisou depois de 10027 ms. Nos três casos a tela mostrou o aviso de indisponibilidade e liberou o botão.
