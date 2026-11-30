@@ -1,0 +1,33 @@
+**O que foi executado:** Bug #213: reprodução antes da correção, na main.<br>
+**Data e hora UTC:** 2026-11-30T02:03:32Z<br>
+**Commit de base:** b8989c58ed4e0de9616f2ed35ba7bd0ac1fda60a<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+pasta de trabalho separada em fabcc4c, sem arquivo .env: não existe
+arquivos alterados: 0
+
+$ pnpm test   (sem mudança)
+      Tests  8 passed (8)
+código de saída: 0
+
+quebra 1, temporária: o cliente deixa de usar o endereço base
+6:export const apiClient = axios.create();
+$ pnpm test
+      Tests  8 passed (8)
+código de saída: 0
+
+quebra 2, temporária: o código lê uma variável com outro nome
+3:export const API_BASE_URL = import.meta.env.VITE_API_URL;
+$ pnpm test
+     × should expose the API base URL from VITE_API_BASE_URL (CA05) 51ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected undefined to be 'http://api.exemplo.test:4000' // Object.is equality
+      Tests  1 failed | 7 passed (8)
+código de saída: 1
+
+restaurado; arquivos alterados: 0
+```
+
+**Leitura do resultado:** Bug reproduzido na `main`, sem `.env`: com o cliente sem endereço base, os 8 testes passam. A leitura de uma variável com outro nome já é acusada pelo teste do CA05.

@@ -1,0 +1,68 @@
+**O que foi executado:** Bug #213: prova da correção por quebras propositais, sem e com arquivo .env.<br>
+**Data e hora UTC:** 2026-11-30T02:04:39Z<br>
+**Commit de base:** 1874dd82fc83c363f913feb48592bf902c9ce721<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+pasta de trabalho separada em 1874dd8
+
+sem arquivo .env
+
+sem mudança (deve passar)
+  Tests  8 passed (8)
+  código de saída: 0 | como esperado
+
+quebra 1: cliente sem endereço base (deve falhar)
+  × should send the credentials when the filled form is submitted (CA06) 117ms
+  Tests  1 failed | 7 passed (8)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  AssertionError: expected undefined to be 'http://api.teste.invalid' // Object.is equality
+  código de saída: 1 | como esperado
+
+quebra 2: variável lida com outro nome (deve falhar)
+  × should expose the API base URL from VITE_API_BASE_URL (CA05) 53ms
+  × should send the credentials when the filled form is submitted (CA06) 122ms
+  Tests  2 failed | 6 passed (8)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+  AssertionError: expected undefined to be 'http://api.exemplo.test:4000' // Object.is equality
+  AssertionError: expected undefined to be defined
+  código de saída: 1 | como esperado
+
+quebra 3: configuração dos testes sem o endereço (deve falhar)
+  × should send the credentials when the filled form is submitted (CA06) 120ms
+  Tests  1 failed | 7 passed (8)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  AssertionError: expected undefined to be defined
+  código de saída: 1 | como esperado
+
+quebra 4: sem o endereço na configuração e cliente sem endereço base (deve falhar)
+  × should send the credentials when the filled form is submitted (CA06) 121ms
+  Tests  1 failed | 7 passed (8)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  AssertionError: expected undefined to be defined
+  código de saída: 1 | como esperado
+
+com um .env temporário, de valor fictício diferente, somente nesta pasta
+
+valor visto pelos testes: ['http://api.teste.invalid'] | código de saída: 0
+
+sem mudança (deve passar)
+  Tests  8 passed (8)
+  código de saída: 0 | como esperado
+
+quebra 1: cliente sem endereço base (deve falhar)
+  × should send the credentials when the filled form is submitted (CA06) 126ms
+  Tests  1 failed | 7 passed (8)
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  AssertionError: expected undefined to be 'http://api.teste.invalid' // Object.is equality
+  código de saída: 1 | como esperado
+
+build, sem arquivo .env
+  código de saída: 0 | arquivos gerados com o endereço fictício: 0
+
+conferências como esperado: 9 de 9
+arquivos alterados depois: 0 | .env: não existe
+```
+
+**Leitura do resultado:** Correção provada: em cópia sem `.env`, o cliente sem endereço base agora é acusado, assim como a variável lida com outro nome e a retirada do endereço da configuração dos testes. Com um `.env` de outro valor, os testes usam o endereço fictício. O build não inclui esse endereço. Nove conferências como esperado; as quebras foram desfeitas e não commitadas. Não houve RED: a correção é nos testes.

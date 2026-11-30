@@ -244,6 +244,16 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 |---|---|---|
 | CA06 e RF03, na tela | `should send the credentials when the filled form is submitted (CA06)` | passa; teve RED; envio sem recarregar provado por mutação |
 
+### 2.11. Bug do teste do envio do login (#213)
+Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, a correção e um PR próprio, até ele ficar pronto para revisão, antes da F12.
+
+- *Executado nesta fase:* **bug reproduzido** na `main` (`fabcc4c`), sem `.env`: com o cliente HTTP sem endereço base, os 8 testes passaram.
+- Causa: o teste do CA06 comparava o endereço do pedido com o valor lido de `VITE_API_BASE_URL`; sem a variável, os dois estavam ausentes.
+- **Correção, somente nos testes** (commit `1874dd8`): a configuração dos testes define um endereço fictício e o teste do CA06 exige que o endereço exista antes de comparar.
+- **Não houve RED** nem REFACTOR. A correção foi validada por **mutação**: em cópia sem `.env`, o cliente sem endereço base, a variável lida com outro nome e a retirada do endereço da configuração são acusados.
+- *Executado nesta fase:* com um `.env` temporário de outro valor, só na cópia separada, os testes usaram o endereço fictício; o build não incluiu esse endereço.
+- *Executado nesta fase:* verificação local do frontend com 7 passos aprovados e 8 testes.
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -349,6 +359,9 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a reprodução sem cor
 | 100 | F06: integração do PR #212, CI da `main` e verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-integracao.txt` |
 | 101 | F06: sem a variável de endereço, o teste não acusa o cliente sem endereço base | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-endereco-base.txt` |
 | 102 | F06: encerramento da #187 e mudança para `Done` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f06-encerramento.txt` |
+| 103 | Bug #213: reprodução antes da correção | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-reproducao.txt` |
+| 104 | Bug #213: prova da correção por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-mutacao.txt` |
+| 105 | Bug #213: verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-suite.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -369,7 +382,7 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados. Aplicado na evidência da conferência acrescentada na F13.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado.
-- Achado da F06, a decidir: o teste do CA06 só acusa o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` está definida (evidência 101).
+- Achado da F06, a decidir: o teste do CA06 só acusa o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` está definida (evidência 101). Correção proposta no bug #213, ainda não integrada (§2.11).
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.
 - Revisão em modo solo não é revisão independente.
