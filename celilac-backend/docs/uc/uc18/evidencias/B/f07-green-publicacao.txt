@@ -1,0 +1,37 @@
+**O que foi executado:** F07: PR pronto para revisão e issue em revisão.<br>
+**Data e hora UTC:** 2026-11-30T13:18:46Z<br>
+**Commit de base:** ccaeb38c23274afb1e85cd788a579c6c5528651a<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 216
+#216 [OPEN] rascunho: false | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: ccaeb38c23274afb1e85cd788a579c6c5528651a
+https://github.com/evertonfoz/dsc-tests/pull/216
+
+$ git log --oneline origin/main..origin/feature/uc18-f07-campos-obrigatorios
+ccaeb38 docs(uc18): registra o GREEN e as provas da F07 (refs #189)
+4e3305f test(login): o aviso de campos obrigatórios não aparece em envio preenchido (refs #189)
+1c5fa0a refactor(login): reúne a preparação repetida dos testes da tela (refs #189)
+80fec64 feat(login): campo em branco mostra aviso e não envia (refs #189)
+23a5062 docs(uc18): registra a publicação do RED da F07 (refs #189)
+47b79e8 docs(uc18): registra o RED da F07 (refs #189)
+aa83469 test(login): campo em branco mostra aviso e não envia, ainda falhando (refs #189)
+398adc8 docs(uc18): registra o merge e o encerramento da F12 (refs #189)
+
+$ gh run view 46426906522 (CI do backend, acionada pelos registros)
+conclusão: success | commit: ccaeb38c23274afb1e85cd788a579c6c5528651a
+Integração e E2E (PostgreSQL de testes): success
+Qualidade (lint, build, testes rápidos, método): success
+Smoke do Docker Compose (API + banco + run-checks): success
+(este fluxo não executa os testes nem o build do frontend)
+
+$ gh pr checks 216 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 189
+#189 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Review
+```
+
+**Leitura do resultado:** PR #216 pronto para revisão, sem revisão registrada e sem integrar. O GitGuardian não apontou segredos e a CI do backend passou, mas ela não executa o frontend. A #189 está aberta, em `In Review`.
