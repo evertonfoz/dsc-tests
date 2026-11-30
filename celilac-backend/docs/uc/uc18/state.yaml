@@ -185,11 +185,11 @@ fatias:
     criterios: [CA10, RF07, FE02, FA03]
     issue: 193
     branch: feature/uc18-f10-api-indisponivel
-    pr: null
+    pr: 220
     status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f10-inicio.txt, evidencias/B/f10-red.txt]
+    evidencias: [evidencias/B/f10-inicio.txt, evidencias/B/f10-red.txt, evidencias/B/f10-red-publicacao.txt]
   - id: F15
     comportamento: "Tela: um pedido sem resposta é encerrado após 10 segundos"
     criterios: [CA20, RF07, FE02]
