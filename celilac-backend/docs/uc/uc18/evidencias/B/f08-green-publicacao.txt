@@ -1,0 +1,35 @@
+**O que foi executado:** F08: PR #217 pronto para revisão e #190 em revisão.<br>
+**Data e hora UTC:** 2026-11-30T14:37:34Z<br>
+**Commit de base:** 2e8ce769da84725b8f6eef751a0b1fe406e514b9<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 217
+#217 [OPEN] rascunho: false | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: 2e8ce769da84725b8f6eef751a0b1fe406e514b9
+https://github.com/evertonfoz/dsc-tests/pull/217
+
+$ git log --oneline origin/main..origin/feature/uc18-f08-credenciais-recusadas
+2e8ce76 docs(uc18): registra o GREEN e as provas da F08 (refs #190)
+78736a9 feat(login): a recusa da API mostra o aviso de e-mail ou senha inválidos (refs #190)
+1a3cad1 docs(uc18): registra a publicação do RED da F08 (refs #190)
+e97144a docs(uc18): registra o RED da F08 (refs #190)
+142dd83 test(login): recusa da API mostra aviso de credenciais, ainda falhando (refs #190)
+e1d1af3 docs(uc18): registra o merge e o encerramento da F07 (refs #189)
+
+$ gh run view 46440705683 (CI do backend, acionada pelos registros)
+conclusão: success | commit: 2e8ce769da84725b8f6eef751a0b1fe406e514b9
+Qualidade (lint, build, testes rápidos, método): success
+Smoke do Docker Compose (API + banco + run-checks): success
+Integração e E2E (PostgreSQL de testes): success
+(este fluxo não executa os testes nem o build do frontend)
+
+$ gh pr checks 217 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 190
+#190 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Review
+```
+
+**Leitura do resultado:** o PR #217 está pronto para revisão, integrável, sem revisão registrada e sem issue que o merge fecharia. O GitGuardian não apontou segredos, e a CI do backend passou, sem executar o frontend (ADR-007). A #190 está em `In Review`. O PR não foi integrado.

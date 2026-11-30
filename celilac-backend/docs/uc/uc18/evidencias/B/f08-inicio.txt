@@ -1,0 +1,34 @@
+**O que foi executado:** F08: início e verificação local do frontend na main.<br>
+**Data e hora UTC:** 2026-11-30T14:27:32Z<br>
+**Commit de base:** e1d1af3651096da3c3a775a4cdc5ba085d0c2f6a<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ branch da fatia, criada a partir da main
+branch: feature/uc18-f08-credenciais-recusadas | origin/main: 579c14f | base comum: 579c14f
+e1d1af3 docs(uc18): registra o merge e o encerramento da F07 (refs #189)
+
+#190: OPEN CeliLac — UC18 Entrar com e-mail e senha: In Progress
+
+pasta de trabalho separada em 579c14f, sem arquivo .env: não existe
+$ scripts/verify.sh  (celilac-frontend, na main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** a branch da F08 parte da `main` em 579c14f, com o commit dos registros da F07, e a #190 está em `In Progress`. Na `main`, em cópia sem arquivo `.env`, a verificação local do frontend passou nos 7 passos, com 16 testes.

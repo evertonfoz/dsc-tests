@@ -1,0 +1,29 @@
+**O que foi executado:** F07: encerramento da issue #189 e conferência do Project.<br>
+**Data e hora UTC:** 2026-11-30T14:24:12Z<br>
+**Commit de base:** b2a9b538e125ddbaaeb3a68b2d8f00c5cb758ff8<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh issue view 189
+#189: CLOSED (COMPLETED) em 2026-11-30T14:24:09Z, comentários: 1
+comentário de encerramento: https://github.com/evertonfoz/dsc-tests/issues/189#issuecomment-7281315744
+
+$ gh project item-list 8 (issues da F07 e das próximas fatias)
+#179: Backlog
+#189: Done
+#190: Ready
+#191: Ready
+
+$ outras issues (estado e última atualização, antes e depois)
+179 OPEN 2026-11-29T15:44:50Z
+190 OPEN 2026-11-29T15:45:10Z
+191 OPEN 2026-11-29T15:45:12Z
+27 OPEN 2026-11-29T17:08:52Z
+sem alteração
+
+$ gh pr list --state open
+PRs abertos: 0
+```
+
+**Leitura do resultado:** a #189 foi encerrada como concluída, com um comentário, e está em `Done` no Project. As issues #179, #190, #191 e #27 não mudaram, e não há PR aberto.

@@ -1,0 +1,44 @@
+**O que foi executado:** F08: verificação local do frontend na branch.<br>
+**Data e hora UTC:** 2026-11-30T14:34:47Z<br>
+**Commit de base:** 78736a901bdecf8fdc2674ea8f6925e18b96953f<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git log --oneline 142dd83..HEAD  (depois do RED)
+78736a9 feat(login): a recusa da API mostra o aviso de e-mail ou senha inválidos (refs #190)
+1a3cad1 docs(uc18): registra a publicação do RED da F08 (refs #190)
+e97144a docs(uc18): registra o RED da F08 (refs #190)
+pasta de trabalho separada, sem arquivo .env: não existe
+origin/main: 579c14f | base comum com a branch: 579c14f
+
+$ git diff --stat 142dd83..HEAD -- src  (o GREEN não muda testes)
+ celilac-frontend/src/pages/LoginPage.tsx | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+$ scripts/verify.sh  (celilac-frontend, na branch atualizada com a main; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+$ pnpm test (somente totais e erros não tratados)
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+linhas sobre erros não tratados: 0
+
+$ git diff --numstat origin/main...HEAD -- . (somente o frontend)
+44	1	celilac-frontend/src/pages/LoginPage.test.tsx
+14	6	celilac-frontend/src/pages/LoginPage.tsx
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** em uma cópia limpa da branch, sem arquivo `.env`, a verificação local do frontend passou nos 7 passos, com 20 testes e sem erros não tratados. O GREEN alterou somente a tela, sem mudar testes.

@@ -1,0 +1,32 @@
+**O que foi executado:** F08: publicação do RED no PR #217 em rascunho.<br>
+**Data e hora UTC:** 2026-11-30T14:30:48Z<br>
+**Commit de base:** e97144a0ee7d9ff137c0dbe81f31580902deb693<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 217
+#217 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: e97144a0ee7d9ff137c0dbe81f31580902deb693
+https://github.com/evertonfoz/dsc-tests/pull/217
+
+$ git log --oneline origin/main..origin/feature/uc18-f08-credenciais-recusadas
+e97144a docs(uc18): registra o RED da F08 (refs #190)
+142dd83 test(login): recusa da API mostra aviso de credenciais, ainda falhando (refs #190)
+e1d1af3 docs(uc18): registra o merge e o encerramento da F07 (refs #189)
+
+$ gh run view 46439566457 (CI do backend, acionada pelos registros)
+conclusão: success | commit: e97144a0ee7d9ff137c0dbe81f31580902deb693
+Smoke do Docker Compose (API + banco + run-checks): success
+Integração e E2E (PostgreSQL de testes): success
+Qualidade (lint, build, testes rápidos, método): success
+(este fluxo não executa os testes nem o build do frontend: o RED não aparece nele)
+
+$ gh pr checks 217 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 190
+#190 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** o PR #217 está aberto em rascunho, com o RED, sem revisão registrada e sem issue que o merge fecharia. O GitGuardian não apontou segredos. A CI do backend passou, mas não executa o frontend (ADR-007), por isso o RED não aparece nela. A #190 está em `In Progress`.

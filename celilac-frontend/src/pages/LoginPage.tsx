@@ -1,3 +1,4 @@
+import { isAxiosError } from 'axios';
 import { type SubmitEvent, useState } from 'react';
 
 import { login } from '../api/authService';
@@ -16,12 +17,19 @@ export function LoginPage() {
       setErrorMessage('Preencha todos os campos');
       return;
     }
-    void login({ email, password }).then((response) => {
-      // A resposta traz o token: só em desenvolvimento (CA17, ADR-009).
-      if (import.meta.env.DEV) {
-        console.log(response);
-      }
-    });
+    void login({ email, password })
+      .then((response) => {
+        // A resposta traz o token: só em desenvolvimento (CA17, ADR-009).
+        if (import.meta.env.DEV) {
+          console.log(response);
+        }
+      })
+      .catch((error: unknown) => {
+        // Só o 401 é recusa (CA08, ADR-004). As demais falhas ficam sem mensagem até a F10.
+        if (isAxiosError(error) && error.response?.status === 401) {
+          setErrorMessage('E-mail ou senha inválidos');
+        }
+      });
   }
 
   return (

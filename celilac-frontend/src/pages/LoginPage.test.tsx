@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { AxiosAdapter } from 'axios';
+import { AxiosError, type AxiosAdapter } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { API_BASE_URL, apiClient } from '../api/apiClient';
@@ -27,6 +27,15 @@ function fakeTransport(data: unknown = {}) {
   });
 
   return transport;
+}
+
+// Falha como o axios a entrega: um erro, com a resposta somente quando há código.
+function failWith(status?: number): AxiosAdapter {
+  return async (config) => {
+    const response =
+      status === undefined ? undefined : { data: {}, status, statusText: '', headers: {}, config };
+    throw new AxiosError('falha simulada', undefined, config, undefined, response);
+  };
 }
 
 // Abre a tela, preenche e clica em "Entrar". Texto vazio deixa o campo sem preencher.
@@ -177,4 +186,38 @@ describe('UC18 — campos obrigatórios na tela (F07)', () => {
 
     expect(screen.queryByText('Preencha todos os campos')).not.toBeInTheDocument();
   });
+});
+
+describe('UC18 — recusa do login na tela (F08)', () => {
+  const transport = fakeTransport();
+
+  // Gerada na execução, para não haver senha escrita no código.
+  const filled = crypto.randomUUID();
+
+  it('should show an invalid credentials message when the login is refused (CA08)', async () => {
+    transport.mockImplementationOnce(failWith(401));
+
+    await fillAndSubmit('pessoa@exemplo.com', filled);
+
+    expect(await screen.findByText('E-mail ou senha inválidos')).toBeInTheDocument();
+    expect(transport).toHaveBeenCalledOnce();
+  });
+
+  // Só o 401 é recusa (ADR-004). A mensagem das demais falhas é da F10.
+  it.each([
+    ['pedido inválido', 400],
+    ['erro interno', 500],
+    ['sem resposta', undefined],
+  ])(
+    'should not show the invalid credentials message when the failure is not a refusal (CA08): %s',
+    async (_case, status) => {
+      transport.mockImplementationOnce(failWith(status));
+
+      await fillAndSubmit('pessoa@exemplo.com', filled);
+      await nextTurn();
+
+      expect(transport).toHaveBeenCalledOnce();
+      expect(screen.queryByText('E-mail ou senha inválidos')).not.toBeInTheDocument();
+    },
+  );
 });
