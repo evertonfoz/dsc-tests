@@ -8,6 +8,7 @@ export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [loading, setLoading] = useState(false);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     // Sem isto, o navegador recarregaria a página (CA06).
@@ -17,6 +18,8 @@ export function LoginPage() {
       setErrorMessage('Preencha todos os campos');
       return;
     }
+    // Bloqueia o botão até o pedido terminar (CA09).
+    setLoading(true);
     void login({ email, password })
       .then((response) => {
         // A resposta traz o token: só em desenvolvimento (CA17, ADR-009).
@@ -29,6 +32,9 @@ export function LoginPage() {
         if (isAxiosError(error) && error.response?.status === 401) {
           setErrorMessage('E-mail ou senha inválidos');
         }
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }
 
@@ -64,8 +70,8 @@ export function LoginPage() {
 
           {errorMessage && <p className="error">{errorMessage}</p>}
 
-          <button type="submit">
-            Entrar
+          <button type="submit" disabled={loading}>
+            {loading ? 'Entrando...' : 'Entrar'}
           </button>
         </form>
       </section>
