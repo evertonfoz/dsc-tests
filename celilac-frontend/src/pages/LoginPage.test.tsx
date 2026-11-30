@@ -330,3 +330,44 @@ describe('UC18 — limpeza do erro no novo envio (F11)', () => {
     expect(screen.getByText('E-mail ou senha inválidos')).toBeInTheDocument();
   });
 });
+
+describe('UC18 — API indisponível na tela (F10)', () => {
+  const transport = fakeTransport();
+
+  // Gerada na execução, para não haver senha escrita no código.
+  const filled = crypto.randomUUID();
+  const unavailable = 'Não foi possível entrar. Tente novamente.';
+
+  it.each([
+    ['sem resposta', undefined],
+    ['pedido inválido', 400],
+    ['erro interno', 500],
+    ['serviço indisponível', 503],
+  ])('should show an unavailability message when the API fails (CA10): %s', async (_case, status) => {
+    transport.mockImplementationOnce(failWith(status));
+
+    const user = await fillAndSubmit('pessoa@exemplo.com', filled);
+
+    expect(await screen.findByText(unavailable)).toBeInTheDocument();
+    // É possível enviar de novo.
+    await user.click(screen.getByRole('button', { name: 'Entrar' }));
+    await nextTurn();
+    expect(transport).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['sucesso', succeedWith()],
+    ['recusa', failWith(401)],
+  ])(
+    'should not show the unavailability message when the API answers the login (CA10): %s',
+    async (_case, outcome) => {
+      transport.mockImplementationOnce(outcome);
+
+      await fillAndSubmit('pessoa@exemplo.com', filled);
+      await nextTurn();
+
+      expect(transport).toHaveBeenCalledOnce();
+      expect(screen.queryByText(unavailable)).not.toBeInTheDocument();
+    },
+  );
+});

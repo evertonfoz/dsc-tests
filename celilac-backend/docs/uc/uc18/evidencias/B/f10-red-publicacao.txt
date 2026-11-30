@@ -1,0 +1,32 @@
+**O que foi executado:** F10: publicação do RED no PR #220 em rascunho.<br>
+**Data e hora UTC:** 2026-11-30T16:14:06Z<br>
+**Commit de base:** 2eaceaca1f6818f1ad1c71190d2cd2bda77749f1<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 220
+#220 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: 2eaceaca1f6818f1ad1c71190d2cd2bda77749f1
+https://github.com/evertonfoz/dsc-tests/pull/220
+
+$ git log --oneline origin/main..origin/feature/uc18-f10-api-indisponivel
+2eaceac docs(uc18): registra o RED da F10 (refs #193)
+f2df48b test(login): falha da API mostra aviso de indisponibilidade, ainda falhando (refs #193)
+9302fba docs(uc18): registra o merge e o encerramento da F11 (refs #192)
+
+$ gh run view 46459264750 (CI do backend, acionada pelos registros)
+conclusão: success | commit: 2eaceaca1f6818f1ad1c71190d2cd2bda77749f1
+Integração e E2E (PostgreSQL de testes): success
+Qualidade (lint, build, testes rápidos, método): success
+Smoke do Docker Compose (API + banco + run-checks): success
+(este fluxo não executa os testes nem o build do frontend: o RED não aparece nele)
+
+$ gh pr checks 220 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 193
+#193 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** o PR #220 está aberto em rascunho, com o RED, sem revisão registrada e sem issue que o merge fecharia. O GitGuardian não apontou segredos. A CI do backend passou, mas não executa o frontend (ADR-007), por isso o RED não aparece nela. A #193 está em `In Progress`.
