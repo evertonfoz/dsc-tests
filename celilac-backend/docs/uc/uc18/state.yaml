@@ -155,11 +155,11 @@ fatias:
     criterios: [CA08, RN02, RF05, FA02]
     issue: 190
     branch: feature/uc18-f08-credenciais-recusadas
-    pr: null
+    pr: 217
     status: em_andamento
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f08-inicio.txt, evidencias/B/f08-red.txt]
+    evidencias: [evidencias/B/f08-inicio.txt, evidencias/B/f08-red.txt, evidencias/B/f08-red-publicacao.txt]
   - id: F09
     comportamento: "Tela: o botão fica bloqueado enquanto o envio está em andamento"
     criterios: [CA09, RF06]
