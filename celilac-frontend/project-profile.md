@@ -38,7 +38,7 @@ Política de versões: `docs/adr/ADR-002-versoes-atuais-e-react-router.md` (inst
 | Validar estado do UC | `method/scripts/check-state.sh docs/uc/uc17/state.yaml` |
 | Validar links dos documentos | `node method/scripts/check-links.mjs method docs project-profile.md prompts README.md` |
 | Verificação local | `scripts/verify.sh` (com `--remote`, confere o estado no GitHub) |
-| Rotas no navegador | com `pnpm dev` no ar: `node scripts/verificar-navegador.mjs http://localhost:5173` (exige o Google Chrome; caminho padrão do macOS ou variável `CHROME_PATH`; use a porta que o `pnpm dev` mostrar) |
+| Rotas e envio com campos vazios no navegador | com `pnpm dev` no ar, sem precisar da API: `node scripts/verificar-navegador.mjs http://localhost:5173` (exige o Google Chrome; caminho padrão do macOS ou variável `CHROME_PATH`; use a porta que o `pnpm dev` mostrar) |
 
 ## 4. Infraestrutura
 | Serviço | Porta | Observação |
@@ -69,6 +69,6 @@ Sem contêiner, banco ou volume nesta entrega.
 ## 9. Limites conhecidos
 | Limite | Registro |
 |---|---|
-| A API do CeliLac não tem autenticação | `docs/adr/ADR-001-autenticacao-adiada-uc17.md` |
+| A tela não guarda o JWT (*JSON Web Token*) do login: sem sessão, rotas protegidas ou controle por perfil | `docs/adr/ADR-008-relacao-do-uc18-com-o-uc17.md` |
 | Sem CI e sem contêineres | `docs/adr/ADR-003-sem-ci-e-conteineres-uc17.md` |
 | O planejamento (fase A) acontece antes da base do projeto existir | `docs/adr/ADR-003-sem-ci-e-conteineres-uc17.md` |

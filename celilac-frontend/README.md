@@ -1,8 +1,8 @@
 # CeliLac — frontend
 
-Base da interface do caso de uso UC17, "Autenticar usuário". Ainda **não há login**: veja `docs/adr/ADR-001-autenticacao-adiada-uc17.md`.
+Interface do CeliLac: a base veio do caso de uso UC17, "Autenticar usuário", e o login, ligado à API, do UC18, "Entrar com e-mail e senha". A tela **não guarda o JWT** recebido: ainda não há sessão, rotas protegidas nem controle por perfil (`docs/adr/ADR-008-relacao-do-uc18-com-o-uc17.md`).
 
-> Siglas: UC (caso de uso), API (*Application Programming Interface*, a interface pela qual outros programas usam o sistema), URL (*Uniform Resource Locator*, endereço de um recurso), ADR (*Architecture Decision Record*, registro de decisão arquitetural).
+> Siglas: UC (caso de uso), API (*Application Programming Interface*, a interface pela qual outros programas usam o sistema), URL (*Uniform Resource Locator*, endereço de um recurso), ADR (*Architecture Decision Record*, registro de decisão arquitetural), JWT (*JSON Web Token*, credencial assinada que identifica a pessoa), CORS (*Cross-Origin Resource Sharing*, regra do navegador para chamadas a outro endereço).
 
 ## Como executar
 Requer Node e pnpm (gerenciador de pacotes).
@@ -14,6 +14,8 @@ pnpm dev
 ```
 
 A aplicação abre em `http://localhost:5173`.
+
+Para entrar, a API do `celilac-backend` precisa estar no ar, no endereço de `VITE_API_BASE_URL`, com `CORS_ORIGIN` igual ao endereço da tela e um usuário já criado. Sem isso, a tela abre, mas o login não funciona.
 
 ## Configuração
 | Variável | Para que serve |
@@ -31,7 +33,7 @@ scripts/verify.sh
 
 Com `--remote`, o estado também é conferido no GitHub (exige o `gh` autenticado).
 
-Rotas no navegador, com `pnpm dev` no ar em outro terminal (exige o Google Chrome; use a porta que o `pnpm dev` mostrar):
+Rotas e envio com os campos vazios no navegador, com `pnpm dev` no ar em outro terminal (não precisa da API; exige o Google Chrome; use a porta que o `pnpm dev` mostrar):
 
 ```bash
 node scripts/verificar-navegador.mjs http://localhost:5173
