@@ -1,0 +1,32 @@
+**O que foi executado:** F12: envio da branch e PR em rascunho.<br>
+**Data e hora UTC:** 2026-11-30T12:05:17Z<br>
+**Commit de base:** 024cff4f54295ed960d948f3b2796f77a620e891<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 215
+#215 [OPEN] rascunho: true | integrável: MERGEABLE | base: main | rótulos: uc18 | revisões registradas: 0 | issues que o merge fecharia: 0
+ponta: 024cff4f54295ed960d948f3b2796f77a620e891
+https://github.com/evertonfoz/dsc-tests/pull/215
+
+$ git log --oneline origin/main..origin/feature/uc18-f12-resposta-no-console
+024cff4 docs(uc18): registra o RED da F12 (refs #188)
+dd0fd0e test(login): a resposta do login vai ao console só em desenvolvimento (refs #188)
+574c8d1 docs(uc18): registra o merge e o encerramento do bug #213 (refs #188)
+
+$ gh run view 46414985353 (CI do backend, acionada pelos registros)
+conclusão: success | commit: 024cff4f54295ed960d948f3b2796f77a620e891
+Smoke do Docker Compose (API + banco + run-checks): success
+Qualidade (lint, build, testes rápidos, método): success
+Integração e E2E (PostgreSQL de testes): success
+(este fluxo não executa os testes nem o build do frontend: o RED não aparece nele)
+
+$ gh pr checks 215 (GitGuardian)
+GitGuardian Security Checks: pass
+
+$ gh issue view 188
+#188 [OPEN] CeliLac — UC18 Entrar com e-mail e senha: In Progress
+```
+
+**Leitura do resultado:** PR #215 em rascunho, sem revisão registrada. O GitGuardian não apontou segredos e a CI do backend passou, mas ela não executa o frontend (ADR-007). A #188 segue aberta, em `In Progress`.
