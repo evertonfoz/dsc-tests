@@ -1,0 +1,44 @@
+**O que foi executado:** Bug #213: conferência do PR #214 antes do merge.<br>
+**Data e hora UTC:** 2026-11-30T11:53:29Z<br>
+**Commit de base:** e849772dc034f1c33005e3bb050241e754532668<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 214
+PR #214: OPEN, rascunho=false, fix/213-endereco-base-nos-testes -> main, ponta e849772, MERGEABLE/CLEAN, 12 arquivos +361 -6, revisões registradas no GitHub: 0, comentários: 0, issues que o merge fecharia: 0
+
+$ gh pr checks 214
+GitGuardian Security Checks: pass (0)
+Integração e E2E (PostgreSQL de testes): pass (39s)
+Qualidade (lint, build, testes rápidos, método): pass (22s)
+Smoke do Docker Compose (API + banco + run-checks): pass (1m0s)
+
+$ main, branch e configuração
+origin/main: fabcc4c
+base comum com a branch: fabcc4c
+ponta remota da branch: e849772 | ponta local: e849772
+apagar a branch automaticamente depois do merge: false
+#213: OPEN
+
+pasta de trabalho separada em e849772, sem arquivo .env: não existe
+$ scripts/verify.sh  (celilac-frontend, na ponta da branch, antes da integração; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** PR #214 integrável, com as quatro verificações aprovadas, sem fechar issue pelo merge, e a `main` sem mudança desde a base da branch. A verificação local do frontend passou nos 7 passos, com 8 testes, em cópia sem `.env`.

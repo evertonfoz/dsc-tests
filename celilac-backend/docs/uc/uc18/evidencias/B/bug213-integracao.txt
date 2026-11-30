@@ -1,0 +1,53 @@
+**O que foi executado:** Bug #213: integração do PR #214, CI da main e verificação local do frontend.<br>
+**Data e hora UTC:** 2026-11-30T11:56:11Z<br>
+**Commit de base:** e849772dc034f1c33005e3bb050241e754532668<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr merge 214 --merge --match-head-commit e849772...  (executado antes; resultado consultado abaixo)
+PR #214: MERGED em 2026-11-30T11:54:31Z, commit de merge 8c47dcd
+pais do commit de merge: fabcc4c e849772
+branch remota da correção: e849772
+#213: OPEN
+
+$ gh run view 46413582538  (CI da main, do backend; não executa o frontend)
+main em 8c47dcd: completed, success
+  Qualidade (lint, build, testes rápidos, método): success
+  Integração e E2E (PostgreSQL de testes): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+
+$ git rev-parse HEAD  (pasta de trabalho separada, sem arquivo .env)
+8c47dcdbcb25a63f758ab84fce705aae2263fbc5
+origin/main: 8c47dcdbcb25a63f758ab84fce705aae2263fbc5
+arquivo .env: não existe | arquivos alterados antes: 0
+
+$ scripts/verify.sh  (celilac-frontend, na main atualizada; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test
+      Tests  8 passed (8)
+código de saída: 0
+
+quebra do bug, temporária, na main: o cliente deixa de usar o endereço base
+6:export const apiClient = axios.create();
+$ pnpm test
+     × should send the credentials when the filled form is submitted (CA06) 135ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected undefined to be 'http://api.teste.invalid' // Object.is equality
+      Tests  1 failed | 7 passed (8)
+código de saída: 1
+restaurado; arquivos alterados: 0
+```
+
+**Leitura do resultado:** PR #214 integrado no commit `8c47dcd`, com a branch mantida. Na `main`, em cópia sem `.env`, a verificação local do frontend passou nos 7 passos, com 8 testes, e a quebra do bug, repetida e desfeita, foi acusada. A CI da `main` passou, mas é do backend.

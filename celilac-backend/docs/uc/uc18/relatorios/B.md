@@ -253,7 +253,11 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - **Não houve RED** nem REFACTOR. A correção foi validada por **mutação**: em cópia sem `.env`, o cliente sem endereço base, a variável lida com outro nome e a retirada do endereço da configuração são acusados.
 - *Executado nesta fase:* com um `.env` temporário de outro valor, só na cópia separada, os testes usaram o endereço fictício; o build não incluiu esse endereço.
 - *Executado nesta fase:* verificação local do frontend com 7 passos aprovados e 8 testes.
-- *Executado nesta fase:* PR #214 aberto, com a CI do backend (que não executa o frontend) e o GitGuardian aprovados. Aguarda revisão de `evertonfoz`; não foi integrado.
+- *Executado nesta fase:* PR #214 aberto, com a CI do backend (que não executa o frontend) e o GitGuardian aprovados.
+- **Revisão:** `evertonfoz` declarou ter revisado o PR #214 e autorizou a integração e o encerramento da #213 em 2026-11-30. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* antes da integração, verificações do PR aprovadas e verificação local do frontend na branch com os 7 passos aprovados.
+- *Executado nesta fase:* PR #214 integrado no commit `8c47dcd`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 8 testes; a quebra do bug, repetida e desfeita, foi acusada. A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
+- *Executado nesta fase:* #213 encerrada como concluída, com comentário. **Bug corrigido antes da F12.**
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -364,6 +368,9 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 104 | Bug #213: prova da correção por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-mutacao.txt` |
 | 105 | Bug #213: verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-suite.txt` |
 | 106 | Bug #213: issue, envio e PR #214 pronto para revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-publicacao.txt` |
+| 107 | Bug #213: conferência do PR #214 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-antes-do-merge.txt` |
+| 108 | Bug #213: integração do PR #214, CI da `main` e verificação local do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-integracao.txt` |
+| 109 | Bug #213: encerramento da #213 | Executado nesta fase | `docs/uc/uc18/evidencias/B/bug213-encerramento.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -384,7 +391,7 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados. Aplicado na evidência da conferência acrescentada na F13.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado.
-- Achado da F06, a decidir: o teste do CA06 só acusa o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` está definida (evidência 101). Correção proposta no bug #213, ainda não integrada (§2.11).
+- Achado da F06, resolvido: o teste do CA06 só acusava o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` estava definida (evidência 101). Corrigido no bug #213, integrado no commit `8c47dcd` (§2.11).
 - A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
 - P14 (variável da API ausente) continua pendente.
 - Revisão em modo solo não é revisão independente.
