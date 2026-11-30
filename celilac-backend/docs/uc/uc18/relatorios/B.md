@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -380,6 +380,16 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | CA09 e RF06 | `should disable the button when a login request is pending (CA09)`, 3 casos | passa; teve RED |
 | CA09, formulário não enviado | `should keep the button enabled when the form is not sent (CA09)` | passa; caracterização, validada por mutação |
 
+### 2.16. F11 — limpeza do erro no novo envio (#192)
+`evertonfoz` autorizou o início, até o RED, em 2026-11-30.
+
+> Dada uma mensagem de erro na tela, quando há um novo envio, então ela some.
+
+- *Executado nesta fase:* branch criada a partir da `main` (`4feb927`), #192 em `In Progress` e verificação local do frontend na `main` com 7 passos aprovados e 24 testes.
+- *Executado nesta fase:* **RED** com o teste `should clear the previous error when the form is submitted again (CA11)`, em 2 casos: depois da recusa e depois do aviso de campos obrigatórios. Rodaram 27 testes: 25 passaram e os 2 casos falharam por asserção. Análise estática e compilação passaram (commit `2f6c2bb`).
+- Em cada caso, a mensagem continua na tela no novo envio, antes de qualquer resposta, e depois dela.
+- **Caracterização:** `should keep the error while the form is not submitted again (CA11)` passa de primeira. Ele garante que a mensagem não some só por digitar. Será validado por mutação.
+
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
 |---|---|---|---|
@@ -534,6 +544,8 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 149 | F09: conferência do PR #218 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-antes-do-merge.txt` |
 | 150 | F09: integração do PR #218 e verificação da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-integracao.txt` |
 | 151 | F09: encerramento da #191 | Executado nesta fase | `docs/uc/uc18/evidencias/B/f09-encerramento.txt` |
+| 152 | F11: início e verificação local do frontend na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f11-inicio.txt` |
+| 153 | F11: RED local | Executado nesta fase | `docs/uc/uc18/evidencias/B/f11-red.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
