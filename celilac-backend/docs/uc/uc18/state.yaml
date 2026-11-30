@@ -156,10 +156,10 @@ fatias:
     issue: 190
     branch: feature/uc18-f08-credenciais-recusadas
     pr: 217
-    status: em_revisao
+    status: integrada
     responsavel: evertonfoz
     revisor: evertonfoz
-    evidencias: [evidencias/B/f08-inicio.txt, evidencias/B/f08-red.txt, evidencias/B/f08-red-publicacao.txt, evidencias/B/f08-mutacao.txt, evidencias/B/f08-suite.txt, evidencias/B/f08-green-publicacao.txt]
+    evidencias: [evidencias/B/f08-inicio.txt, evidencias/B/f08-red.txt, evidencias/B/f08-red-publicacao.txt, evidencias/B/f08-mutacao.txt, evidencias/B/f08-suite.txt, evidencias/B/f08-green-publicacao.txt, evidencias/B/f08-antes-do-merge.txt, evidencias/B/f08-integracao.txt, evidencias/B/f08-encerramento.txt]
   - id: F09
     comportamento: "Tela: o botão fica bloqueado enquanto o envio está em andamento"
     criterios: [CA09, RF06]
