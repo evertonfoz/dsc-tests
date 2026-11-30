@@ -1,0 +1,83 @@
+**O que foi executado:** Ensaio, em cópia temporária, de definir o cabeçalho Content-Type no cliente HTTP, como no material de origem.<br>
+**Data e hora UTC:** 2026-11-30T19:05:48Z<br>
+**Commit de base:** 351fb9b5f038ee4b28c705052b44a0ed458e8cb0<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+alterações antes do ensaio: 0
+
+## 1. antes da mudança, sem o cabeçalho no código
+lint: código de saída 0 (esperado: 0)
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+testes: código de saída 0 (esperado: 0)
+✓ built in 72ms
+build: código de saída 0 (esperado: 0)
+SONDA /objeto | Content-Type: application/json | corpo entregue ao envio: texto {"campo":"valor"}
+SONDA /formulario | Content-Type: application/x-www-form-urlencoded | corpo entregue ao envio: FormData
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+sonda: código de saída 0 (esperado: 0)
+
+## 2. só o teste novo, ainda sem o cabeçalho
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/api/apiClient.test.ts > Cabeçalho padrão do cliente HTTP (material de origem) > should declare JSON as the content type when the client is created (material, passo 2)
+AssertionError: expected undefined to be 'application/json' // Object.is equality
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 34 passed (35)
+testes: código de saída 1 (esperado: diferente de 0)
+
+## 3. com o cabeçalho
+lint: código de saída 0 (esperado: 0)
+ Test Files  5 passed (5)
+      Tests  35 passed (35)
+testes: código de saída 0 (esperado: 0)
+✓ built in 57ms
+build: código de saída 0 (esperado: 0)
+SONDA /objeto | Content-Type: application/json | corpo entregue ao envio: texto {"campo":"valor"}
+SONDA /formulario | Content-Type: application/json | corpo entregue ao envio: texto {"campo":"valor"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+sonda: código de saída 0 (esperado: 0)
+
+ celilac-frontend/src/api/apiClient.test.ts | 8 ++++++++
+ celilac-frontend/src/api/apiClient.ts      | 8 +++++++-
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+diff --git a/celilac-frontend/src/api/apiClient.test.ts b/celilac-frontend/src/api/apiClient.test.ts
+index c22e063..6364e31 100644
+--- a/celilac-frontend/src/api/apiClient.test.ts
++++ b/celilac-frontend/src/api/apiClient.test.ts
+@@ -17,3 +17,11 @@ describe('Endereço base da API (base do projeto)', () => {
+     expect(API_BASE_URL).toBe('http://api.exemplo.test:4000');
+   });
+ });
++
++describe('Cabeçalho padrão do cliente HTTP (material de origem)', () => {
++  it('should declare JSON as the content type when the client is created (material, passo 2)', async () => {
++    const { apiClient } = await import('./apiClient');
++
++    expect(apiClient.defaults.headers['Content-Type']).toBe('application/json');
++  });
++});
+diff --git a/celilac-frontend/src/api/apiClient.ts b/celilac-frontend/src/api/apiClient.ts
+index 75a6aad..06de1cf 100644
+--- a/celilac-frontend/src/api/apiClient.ts
++++ b/celilac-frontend/src/api/apiClient.ts
+@@ -4,4 +4,10 @@ export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+ // Instância única para as chamadas à API.
+ // Sem resposta em 10 segundos, o pedido falha (CA20, ADR-006).
+-export const apiClient = axios.create({ baseURL: API_BASE_URL, timeout: 10_000 });
++export const apiClient = axios.create({
++  baseURL: API_BASE_URL,
++  headers: {
++    'Content-Type': 'application/json',
++  },
++  timeout: 10_000,
++});
+
+## 4. ensaio desfeito: alterações na cópia: 0
+```
+
+**Leitura do resultado:** Sem o cabeçalho no código, os 34 testes passam e o pedido com um objeto já leva application/json. O teste novo reprovou por asserção antes da mudança e passou depois, com 35 testes, lint e build aprovados. A sonda mostrou um efeito: com o cabeçalho, um formulário (FormData) passa a ser entregue ao envio como texto JSON; sem ele, segue como formulário. O envio de arquivo e a definição do cabeçalho por pedido não foram testados. O ensaio foi desfeito; nada foi criado no repositório de trabalho nem no GitHub.

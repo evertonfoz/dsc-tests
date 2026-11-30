@@ -1,0 +1,22 @@
+**O que foi executado:** Alinhamento dos nomes (#222): branch enviada, PR #223 aberto em rascunho e marcado como pronto, com autorização.<br>
+**Data e hora UTC:** 2026-11-30T18:42:22Z<br>
+**Commit de base:** 19112ead50815d972693c5c3f447da7adfb99646<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr ready 223   (depois da verificação local e da busca por segredos e caminhos)
+✓ Pull request evertonfoz/dsc-tests#223 is marked as "ready for review"
+
+PR #223: OPEN | rascunho: false | refactor/uc18-nomes-do-material (19112ea) para main | mesclável: MERGEABLE | issues que o merge fecharia: 0
+  Qualidade (lint, build, testes rápidos, método): SUCCESS
+  Integração e E2E (PostgreSQL de testes): SUCCESS
+  Smoke do Docker Compose (API + banco + run-checks): SUCCESS
+  GitGuardian Security Checks: SUCCESS
+
+#222: OPEN
+#179: OPEN
+main no GitHub: f887d5f (sem alteração: sim)
+```
+
+**Leitura do resultado:** O PR #223 está pronto para revisão, com as quatro verificações aprovadas, e o merge não fecharia issue. #222 e #179 seguem abertas e a main não mudou.
