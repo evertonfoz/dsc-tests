@@ -122,7 +122,7 @@ Uma fatia passa a `Ready` quando atende aos sete critérios. O modo é solo: a r
 | F09 | sim | sim | F08 | sim | `evertonfoz` | sim (`evertonfoz`, 2026-11-29; modo solo) | `Ready` |
 | F11 | sim | sim | F09 | sim | `evertonfoz` | sim (`evertonfoz`, 2026-11-29; modo solo) | `Ready` |
 | F10 | sim | sim | F11 | sim | `evertonfoz` | sim (`evertonfoz`, 2026-11-29; modo solo) | `Ready` |
-| F15 | sim | sim | F10 | **não**: falta definir como provar o prazo | `evertonfoz` | pendente | `Backlog` |
+| F15 | sim | sim | F10 | sim: forma de provar o prazo definida em 2026-11-30 (relatório da fase B, seção 2.18) | `evertonfoz` | sim (`evertonfoz`, 2026-11-30; modo solo) | `Ready` |
 
 Conhecer a dependência não significa que ela já foi integrada: isso é conferido antes de cada fatia começar.
 
@@ -218,7 +218,7 @@ Conferência executada antes da validação em `docs/uc/uc18/evidencias/A/confer
 1. O método pede CI verde para entrar nesta fase; o frontend não tem CI (ADR-007 do frontend).
 2. No momento da validação, os documentos do planejamento, citados nas issues, ainda não estavam no repositório.
 3. A revisão é em modo solo e não é independente.
-4. A P14 continua pendente, e a forma de provar o prazo da F15 não está definida.
+4. A P14 continua pendente, e a forma de provar o prazo da F15 não está definida. (Esta segunda parte foi resolvida em 2026-11-30: relatório da fase B, seção 2.18.)
 
 ## 7. Decisões e hipóteses
 - **Aceitas por `evertonfoz` em 2026-11-29:** as ADRs do UC18 citadas na seção 2, a descrição prévia, a especificação, as decisões das pendências, a cobertura e a publicação no GitHub.
@@ -228,7 +228,7 @@ Conferência executada antes da validação em `docs/uc/uc18/evidencias/A/confer
 - **Gate de entrada da fase A:** o backend tem CI; o frontend não tem (ADR-007 do frontend), portanto a condição de CI verde não é atendida nele.
 - Os registros do planejamento ainda não estavam publicados na validação do gate; as issues citam a especificação, que entrou depois pelo PR #197.
 - P14 (variável da API ausente) continua pendente.
-- A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
+- A forma de provar o prazo de 10 segundos (F15) foi definida em 2026-11-30, antes de a fatia ficar pronta (relatório da fase B, seção 2.18).
 - Base dos projetos (etapa 2): linha de base registrada (seção 5.1) e dependências instaladas (seção 5.2). A base foi integrada pelo PR #200, que não é fatia, no commit `14fa68f`, com a CI da `main` verde e as verificações locais dos dois projetos aprovadas.
 - **Instabilidade anterior ao UC18 (issue #27):** testes de controle de produtos falharam em 14 de 100 execuções na `main` e em 10 de 100 na branch da base, no computador local. A CI da `main` passou na integração do PR #197. `evertonfoz` decidiu, em 2026-11-29, investigar a causa e receber a proposta de correção antes da F01. Resultado da investigação, em cópia isolada: o servidor de cada teste é aberto sem endereço e pode receber uma porta que outro programa da máquina já usa em `127.0.0.1`; o pedido vai então para esse programa (7 das 8 rodadas com falha em 100; a oitava, um estouro de tempo, não teve a causa provada). Com o servidor escutando em `127.0.0.1`, 400 rodadas sem falha. Com autorização de `evertonfoz`, a correção foi aplicada na branch local `fix/27-testes-em-127-0-0-1`, nos 14 arquivos de teste que usam o supertest: verificação completa 10 de 10, 200 execuções dos testes rápidos e 20 de ponta a ponta sem falha. Com nova autorização, a correção foi enviada no PR #199 e a #27 recebeu um comentário com a causa e as medições. O PR foi integrado, com autorização, no commit `50ea994`, com a CI da `main` verde e a verificação local rápida aprovada. A #27 continua aberta, com o encerramento por decidir.
 - **Falha anterior ao UC18 (issue #198):** o teste de integração que desfaz uma *migration* falha quando o banco já recebeu as do teste de ponta a ponta. `evertonfoz` decidiu, em 2026-11-29, corrigir em PR próprio **antes** do adaptador de banco (#195). Até lá, a prova local de integração usa banco novo.

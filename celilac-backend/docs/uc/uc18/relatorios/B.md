@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (pronto para revisão) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f`, merge `b3f4876` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -423,7 +423,11 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 - **REFACTOR:** não houve. A mudança é o segundo ramo da condição que já existia.
 - *Executado nesta fase:* **prova por mutação**, com 70 mudanças temporárias: 68 detectadas e duas equivalentes, já conhecidas (E8 e G6). As 11 da F10 foram detectadas, o que valida a caracterização e prova a conferência do novo envio. As demais repetem as fatias F11, F09, F08, F07, F06 e F12.
 - *Executado nesta fase:* verificação local do frontend na branch, em cópia sem `.env`, com 7 passos aprovados e 33 testes.
-- *Executado nesta fase:* PR #220 marcado como pronto e #193 em `In Review`, com o GitGuardian sem segredos. Aguarda revisão de `evertonfoz`; não foi integrado.
+- *Executado nesta fase:* PR #220 marcado como pronto e #193 em `In Review`, com o GitGuardian sem segredos.
+- `evertonfoz` declarou ter revisado o PR #220 e autorizou a integração e o encerramento da #193 em 2026-11-30. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* antes da integração, verificações do PR aprovadas e verificação local do frontend na branch com os 7 passos aprovados e 33 testes.
+- *Executado nesta fase:* PR #220 integrado no commit `b3f4876`, com a branch mantida. Na `main`, em cópia sem `.env`, verificação local do frontend com 7 passos aprovados e 33 testes (ADR-007). A CI da `main` passou, mas é do backend. O item de CI do gate segue pendente.
+- *Executado nesta fase:* #193 encerrada com comentário e movida para `Done`.
 - **Limite até a F15:** não há prazo de espera próprio; sem resposta, o aviso só aparece quando o navegador desiste do pedido.
 - *Aguardando evidência:* a conferência no navegador, contra a API real.
 
@@ -431,6 +435,18 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 |---|---|---|
 | CA10, RF07 e FE02, na tela | `should show an unavailability message when the API fails (CA10)`, 4 casos | passa; teve RED |
 | CA10, sucesso e recusa | `should not show the unavailability message when the API answers the login (CA10)`, 2 casos | passa; caracterização, validada por mutação |
+
+### 2.18. F15 — prazo de espera pela API (#194)
+Decisão tomada antes de a fatia começar, como pede a [ADR-006 do frontend](../../../../../celilac-frontend/docs/adr/ADR-006-tempo-maximo-de-espera-pela-api-uc18.md) e o planejamento.
+
+- `evertonfoz` autorizou, em 2026-11-30, preparar a proposta com experimentos fora do repositório, sem criar branch nem alterar o GitHub.
+- *Executado nesta fase:* em cópia isolada do frontend na `main` (`b3f4876`), com um servidor local que recebe o pedido e não responde e o relógio controlado pelo teste: sem prazo, a tela seguia em "Entrando..." aos 10000 ms; com 10000 ms, o aviso apareceu e o botão voltou, e nada mudou aos 9999 ms; os prazos 10, 5000, 9000, 9999, 10001, 11000 e 100000 ms foram reprovados. O teste passou 20 de 20 vezes isolado e 10 de 10 com a suíte (34 testes). Uma medição com relógio real mostrou o aviso depois de 10026 ms.
+- **Decidido por `evertonfoz` em 2026-11-30:** provar o prazo com o servidor local silencioso, o relógio controlado e uma **configuração de compilação separada** para esse teste. O código da aplicação continua sem acesso aos tipos do Node.
+- **Não escolhidas:** uma diretiva de uma linha no auxiliar do teste (*executado nesta fase:* o código da aplicação passaria a usar recursos do Node sem erro de compilação); conferir somente o valor configurado, com o transporte substituído, e esperar 10 segundos reais na suíte (as duas não foram testadas).
+- **Na fatia:** teste `should show an unavailability message when the API does not answer in 10 seconds (CA20)`; uma medição com relógio real, fora da suíte, guardada como evidência.
+- **Cuidado observado:** na primeira tentativa, com o relógio controlado antes do preenchimento, o teste parou no tempo limite. O relógio passa a ser controlado depois de preencher a tela.
+- **Limites:** o navegador é simulado e o servidor não recebeu a consulta prévia de compartilhamento entre origens; a conferência em navegador real segue *aguardando evidência*. O teste abre uma porta local.
+- `evertonfoz` autorizou, em 2026-11-30, mover a #194 para `Ready` e `In Progress` e levar a fatia até o RED. A prontidão foi registrada no relatório da fase A.
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -601,6 +617,10 @@ Não é uma fatia. `evertonfoz` autorizou, em 2026-11-29, a criação da issue, 
 | 164 | F10: prova por mutação | Executado nesta fase | `docs/uc/uc18/evidencias/B/f10-mutacao.txt` |
 | 165 | F10: verificação local do frontend na branch | Executado nesta fase | `docs/uc/uc18/evidencias/B/f10-suite.txt` |
 | 166 | F10: PR #220 pronto para revisão e #193 em revisão | Executado nesta fase | `docs/uc/uc18/evidencias/B/f10-green-publicacao.txt` |
+| 167 | F10: conferência do PR #220 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/f10-antes-do-merge.txt` |
+| 168 | F10: integração do PR #220 e verificação da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/f10-integracao.txt` |
+| 169 | F10: encerramento da #193 | Executado nesta fase | `docs/uc/uc18/evidencias/B/f10-encerramento.txt` |
+| 170 | F15: experimento sobre como provar o prazo de 10 segundos, em cópia isolada | Executado nesta fase | `docs/uc/uc18/evidencias/B/f15-prova-do-prazo.txt` |
 
 ## 4. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
@@ -625,6 +645,6 @@ As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Ne
 - Achado da F07, resolvido na própria fatia: o material de origem pede estilo próprio para a mensagem de erro, citado na seção 11 da especificação e sem fatia que o cobrisse. Incluído com autorização (commit `a38bf60`, §2.13).
 - Achado da F07, para a conferência com o material: ele nomeia o serviço `authApi.ts` e põe os tipos em um arquivo próprio, em uma pasta de tipos; o frontend usa `authService.ts` com os tipos no mesmo arquivo, sem decisão registrada. Nada foi alterado.
 - Achado na F09, para a conferência com o material: ele define o cabeçalho `Content-Type: application/json` na instância do cliente HTTP; o frontend não o define, sem decisão registrada. Em uma execução local dos testes da F08, o pedido montado pela biblioteca já levava esse cabeçalho, sem evidência gravada; contra a API real ainda não foi conferido. Nada foi alterado.
-- A forma de provar o prazo de 10 segundos (F15) precisa ser definida antes de a fatia ficar pronta.
+- A forma de provar o prazo de 10 segundos (F15) foi definida em 2026-11-30 (seção 2.18). A #194 foi movida para `Ready` no mesmo dia.
 - P14 (variável da API ausente) continua pendente.
 - Revisão em modo solo não é revisão independente.
