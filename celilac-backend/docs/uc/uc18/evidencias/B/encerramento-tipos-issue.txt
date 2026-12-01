@@ -1,0 +1,19 @@
+**O que foi executado:** Criação da issue própria dos erros de tipos do backend e conferência do que foi publicado<br>
+**Data e hora UTC:** 2026-12-01T12:39:41Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+issues com este título antes: 0
+
+$ gh issue create
+https://github.com/evertonfoz/dsc-tests/issues/229
+
+$ gh issue view 229
+{"comentarios":0,"number":229,"projects":[],"rotulos":["bug","layer:tests","module:products"],"state":"OPEN","title":"[Bug] Conferência de tipos do backend acusa 16 erros em testes e na configuração do E2E"}
+texto publicado igual ao proposto (sem contar fim de linha): sim
+#179: OPEN
+```
+
+**Leitura do resultado:** Executado nesta fase: a issue #229 foi criada com o título, o texto e os três rótulos propostos, sem Project e sem ligação com o UC18; o texto publicado é igual ao proposto, e a #179 continua aberta. Nada foi corrigido.

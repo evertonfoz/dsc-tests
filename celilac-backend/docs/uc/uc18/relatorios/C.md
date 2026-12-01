@@ -6,7 +6,7 @@
 |---|---|
 | Caso de uso | UC18 — Entrar com e-mail e senha |
 | Fase | C — adaptadores |
-| Período | 2026-11-29 → em andamento |
+| Período | 2026-11-29 → 2026-12-01 (fase concluída) |
 | Responsável | `evertonfoz` |
 | Issue(s) | #195 (C2), #196 (C1) |
 | Branch / PR | C2: `feature/uc18-c2-persistencia-e-seguranca` / #210 (integrado); C1: `feature/uc18-c1-adaptador-web` / #211 (integrado) |
@@ -27,7 +27,7 @@ Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do
 - **Executado nesta fase (REFACTOR):** as regras do e-mail e da senha passaram a ter um só lugar no núcleo, usado pelo login e pela criação (`e873ce5`). A assinatura e as interfaces do login não mudaram.
 - **Executado nesta fase:** verificação local completa com 9 passos aprovados (141 testes rápidos, 31 de integração e 25 de ponta a ponta), comando e login provados no banco temporário, API recusando subir sem segredo válido e 13 mutações detectadas.
 - **Executado nesta fase:** CI do commit `ea53b94` aprovada, GitGuardian sem apontamento, PR #210 pronto para revisão e #195 em `In Review`.
-- **Aguardando evidência:** o comando de criação dentro do contêiner da API, descrito no `README.md`, não foi executado.
+- **Aguardando evidência:** o comando de criação dentro do contêiner da API, descrito no `README.md`, não foi executado. Executado em 2026-12-01, no encerramento ([relatório da fase B](B.md), §2.24).
 - **Revisão:** `evertonfoz` declarou ter revisado o PR #210 e autorizou a integração e o encerramento da #195 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
 - **Executado nesta fase:** PR #210 integrado no commit `476a0d0`; CI da `main` com os três jobs aprovados e verificação local completa com 10 passos aprovados (141 testes rápidos, 31 de integração e 25 de ponta a ponta). Branch mantida.
 - **Executado nesta fase:** #195 encerrada como concluída e movida para `Done`. **Adaptador C2 integrado.**
@@ -61,7 +61,7 @@ Ligar o núcleo do login ao banco real, à proteção da senha, à assinatura do
 - **Executado nesta fase:** API compilada em execução contra o banco temporário: 200, 400, 401 e 500; permissão só para a origem configurada; CORS desligado sem a variável e com `*`; nenhum registro de senha ou token no servidor.
 - **Executado nesta fase:** verificação local completa com 9 passos aprovados (157 testes rápidos, 31 de integração e 26 de ponta a ponta).
 - **Executado nesta fase:** CI do commit `ad71778` aprovada, GitGuardian sem apontamento, PR #211 pronto para revisão e #196 em `In Review`.
-- **Aguardando evidência:** chamada feita por um navegador a partir da tela (conferência prevista para depois das fatias da tela) e o login com a API em contêiner. A CI sobe a API em contêiner, sem chamar o login; no ambiente local foi conferida somente a configuração do Docker Compose.
+- **Aguardando evidência:** chamada feita por um navegador a partir da tela (conferência prevista para depois das fatias da tela) e o login com a API em contêiner. A CI sobe a API em contêiner, sem chamar o login; no ambiente local foi conferida somente a configuração do Docker Compose. As chamadas pela tela foram conferidas depois das fatias ([relatório da fase B](B.md), §2.19), e o login com a API em contêiner, em 2026-12-01 (§2.24).
 - **Revisão:** `evertonfoz` declarou ter revisado o PR #211 e autorizou a integração e o encerramento da #196 em 2026-11-29. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
 - **Executado nesta fase:** PR #211 integrado no commit `cfcec2a`; CI da `main` com os três jobs aprovados e verificação local completa com 10 passos aprovados (157 testes rápidos, 31 de integração e 26 de ponta a ponta). Branch mantida.
 - **Executado nesta fase:** #196 encerrada como concluída e movida para `Done`. **Adaptador C1 integrado.** Com ele, os dois adaptadores estão na `main`; o gate da fase (seção 5) aguarda validação.
@@ -156,22 +156,32 @@ Depois da integração, a API não sobe sem `JWT_SECRET` ([ADR-015](../../../adr
 | 26 | C1: conferência do PR #211 antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-antes-do-merge.txt` |
 | 27 | C1: integração, CI da `main` e verificação local completa | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-integracao.txt` |
 | 28 | C1: encerramento | Executado nesta fase | `docs/uc/uc18/evidencias/C/c1-encerramento.txt` |
+| 29 | Encerramento: conferência dos itens do gate da fase C | Executado nesta fase | `docs/uc/uc18/evidencias/C/encerramento-gate-c.txt` |
 
 ## 5. Gate de saída
 | Verificação | Como verificar | Resultado | Validado por |
 |---|---|---|---|
-| Cada critério dos adaptadores com teste | relatório e testes | pendente | — |
-| Dados gravados relidos do banco de testes | integração | pendente | — |
-| *Migration* aplicada em banco novo e em banco com histórico | evidência | pendente | — |
-| Contratos do núcleo preservados | diferença de entidade, interfaces e serviço | pendente | — |
-| CI do backend verde na branch principal | CI | pendente | — |
+| Cada critério dos adaptadores com teste | relatório e testes | aprovado | `evertonfoz`, 2026-12-01 |
+| Dados gravados relidos do banco de testes | integração | aprovado | `evertonfoz`, 2026-12-01 |
+| *Migration* aplicada em banco novo e em banco com histórico | evidência | aprovado | `evertonfoz`, 2026-12-01 |
+| Contratos do núcleo preservados | diferença de entidade, interfaces e serviço | aprovado | `evertonfoz`, 2026-12-01 |
+| CI do backend verde na branch principal | CI | aprovado | `evertonfoz`, 2026-12-01 |
+
+*Executado nesta fase* em 2026-12-01, na `main` em `599b159` (evidência 29): conferência dos cinco itens, em leitura. Validado com as ressalvas abaixo.
+
+- O roteiro do método pede, para cada fatia, um teste na fronteira HTTP (*HyperText Transfer Protocol*, o protocolo da web). Há um teste de ponta a ponta, o de sucesso; os códigos `400`, `401` e `500` são conferidos no controlador, com o serviço substituído. A redação do primeiro item no estado é diferente da do roteiro.
+- Quatro testes que negam a permissão de origem e o do segredo com 32 caracteres passaram de primeira; foram validados por mutação.
+- A conferência não repetiu os testes nem a *migration*; os arquivos de banco não mudaram desde a evidência dela.
+- Os PRs passaram da referência de 300 linhas, mesmo sem contar os registros: 1.042 no do banco e segurança e 420 no da web.
+- Dos 7 arquivos do núcleo anteriores aos adaptadores, o serviço de login mudou, para usar as regras compartilhadas, com a mesma assinatura.
+- Modo solo: não houve revisão independente.
 
 ## 6. Decisões e hipóteses
 - `evertonfoz` aprovou em 2026-11-29 o plano com as quatro propostas da seção 3.3 e um só PR para o C2. As propostas 1 e 2 e a tabela estão na ADR-025.
 - Proposta 3: resumo de senha fora do formato é falha interna.
 - Proposta 4: o segredo usado nos testes e na CI é descartável, gerado a cada execução.
 - Testes acrescentados à lista da seção 3.4, durante o RED: verificação do perfil no banco; resumo fora do formato (proposta 3); parâmetros gravados no resumo (ADR-013); e-mail que cresce em minúsculas (ADR-025); valores no limite; leitura das variáveis do comando.
-- Hipótese a confirmar: o nome é conferido e gravado como informado, sem retirar espaços das pontas; a ADR-025 não trata disso.
+- Hipótese a confirmar: o nome é conferido e gravado como informado, sem retirar espaços das pontas; a ADR-025 não trata disso. Confirmada por `evertonfoz` em 2026-12-01: manter como está, a rever quando houver um caso de uso de cadastro de usuários ([relatório da fase B](B.md), §2.24).
 
 - C1: a resposta de sucesso usa `access_token` (contrato da especificação, seção 11); o núcleo devolve `accessToken`, e a conversão fica no adaptador web.
 - C1: o DTO confere somente se os campos são texto. Vazio e tamanho continuam no núcleo, cuja recusa vira 400 no formato da ADR-016. Os dois casos têm o mesmo formato e textos diferentes na lista `message`.

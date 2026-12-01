@@ -1,0 +1,37 @@
+**O que foi executado:** Inclusão das issues #198, #213, #222, #224 e #226 no Project #8, como Done, sem vínculo de sub-issue<br>
+**Data e hora UTC:** 2026-12-01T12:52:45Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+## antes
+quadro: CeliLac — UC18 Entrar com e-mail e senha | público: false | itens: 18
+#179 Backlog;#180 Done;#181 Done;#182 Done;#183 Done;#184 Done;#185 Done;#186 Done;#187 Done;#188 Done;#189 Done;#190 Done;#191 Done;#192 Done;#193 Done;#194 Done;#195 Done;#196 Done;
+sub-issues de #179: 17
+
+## para cada issue: conferir, adicionar ao quadro e marcar Done
+$ gh project item-add 8 --owner evertonfoz --url .../issues/198  e  gh project item-edit (Status: Done)
+   código de saída: 0
+$ gh project item-add 8 --owner evertonfoz --url .../issues/213  e  gh project item-edit (Status: Done)
+   código de saída: 0
+$ gh project item-add 8 --owner evertonfoz --url .../issues/222  e  gh project item-edit (Status: Done)
+   código de saída: 0
+$ gh project item-add 8 --owner evertonfoz --url .../issues/224  e  gh project item-edit (Status: Done)
+   código de saída: 0
+$ gh project item-add 8 --owner evertonfoz --url .../issues/226  e  gh project item-edit (Status: Done)
+   código de saída: 0
+
+## depois
+quadro: público: false | itens: 23
+#179 Backlog;#180 Done;#181 Done;#182 Done;#183 Done;#184 Done;#185 Done;#186 Done;#187 Done;#188 Done;#189 Done;#190 Done;#191 Done;#192 Done;#193 Done;#194 Done;#195 Done;#196 Done;#198 Done;#213 Done;#222 Done;#224 Done;#226 Done;
+#198 Done | issue: CLOSED/COMPLETED | pai: nenhum
+#213 Done | issue: CLOSED/COMPLETED | pai: nenhum
+#222 Done | issue: CLOSED/COMPLETED | pai: nenhum
+#224 Done | issue: CLOSED/COMPLETED | pai: nenhum
+#226 Done | issue: CLOSED/COMPLETED | pai: nenhum
+sub-issues de #179: 17 | iguais às de antes: sim
+itens antigos sem alteração: sim
+```
+
+**Leitura do resultado:** as cinco issues entraram no Project #8 como Done, continuam fechadas e sem issue pai; a #179 segue com 17 sub-issues e os 18 itens antigos não mudaram.

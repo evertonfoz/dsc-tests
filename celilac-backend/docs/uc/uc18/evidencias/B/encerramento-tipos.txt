@@ -1,0 +1,41 @@
+**O que foi executado:** Conferência de tipos sobre toda a base do backend, antes do UC18 (4a20d92) e na main atual (599b159), em cópia temporária<br>
+**Data e hora UTC:** 2026-12-01T12:34:53Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ tsc --noEmit -p tsconfig.json, em 4a20d92: código 1, erros: 16
+   1 src/modules/products/controllers/products.error-mapping.spec.ts TS2307
+   1 src/modules/products/controllers/products.get.controller.spec.ts TS2307
+   2 src/modules/products/controllers/products.get.controller.spec.ts TS2322
+   1 src/modules/products/controllers/products.list.controller.spec.ts TS2307
+   2 src/modules/products/controllers/products.list.controller.spec.ts TS2322
+   1 src/modules/products/controllers/products.remove.controller.spec.ts TS2307
+   2 src/modules/products/controllers/products.remove.controller.spec.ts TS2322
+   1 src/modules/products/controllers/products.update.controller.spec.ts TS2307
+   2 src/modules/products/controllers/products.update.controller.spec.ts TS2322
+   1 src/modules/products/services/products.service.list.spec.ts TS2345
+   1 src/modules/products/services/products.service.spec.ts TS2322
+   1 vitest.config.e2e.ts TS5097
+
+$ tsc --noEmit -p tsconfig.json, em 599b159: código 2, erros: 16
+   1 src/modules/products/controllers/products.error-mapping.spec.ts TS2307
+   1 src/modules/products/controllers/products.get.controller.spec.ts TS2307
+   2 src/modules/products/controllers/products.get.controller.spec.ts TS2322
+   1 src/modules/products/controllers/products.list.controller.spec.ts TS2307
+   2 src/modules/products/controllers/products.list.controller.spec.ts TS2322
+   1 src/modules/products/controllers/products.remove.controller.spec.ts TS2307
+   2 src/modules/products/controllers/products.remove.controller.spec.ts TS2322
+   1 src/modules/products/controllers/products.update.controller.spec.ts TS2307
+   2 src/modules/products/controllers/products.update.controller.spec.ts TS2322
+   1 src/modules/products/services/products.service.list.spec.ts TS2345
+   1 src/modules/products/services/products.service.spec.ts TS2322
+   1 vitest.config.e2e.ts TS5097
+
+mensagens iguais nos dois commits, sem contar linha e coluna: sim
+dependências usadas: as instaladas na cópia a partir de 599b159
+alterações na cópia depois: 0
+```
+
+**Leitura do resultado:** Executado nesta fase: a conferência de tipos sobre toda a base do backend acusa 16 erros antes do UC18 (4a20d92) e na main atual (599b159), nos mesmos arquivos e com as mesmas mensagens, em 7 arquivos de teste de produtos e na configuração dos testes de ponta a ponta. Os códigos de saída diferem (1 e 2), ambos com erro; a diferença não foi investigada. As dependências usadas nos dois casos foram as da main atual. Nada foi corrigido.

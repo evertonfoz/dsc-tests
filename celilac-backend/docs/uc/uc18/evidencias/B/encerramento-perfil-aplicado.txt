@@ -1,0 +1,25 @@
+**O que foi executado:** Aplicação local do texto aprovado no perfil do frontend, sem commit<br>
+**Data e hora UTC:** 2026-12-01T12:47:25Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ git diff -- celilac-frontend/project-profile.md (alteração local, sem commit)
+ celilac-frontend/project-profile.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+-| GitHub Project | #7 — "CeliLac — UC17 Autenticar usuário" (usuário `evertonfoz`) |
++| GitHub Project | um por caso de uso, do usuário `evertonfoz`: #7 — "CeliLac — UC17 Autenticar usuário" e #8 — "CeliLac — UC18 Entrar com e-mail e senha" |
+-| Validar estado do UC | `method/scripts/check-state.sh docs/uc/uc17/state.yaml` |
++| Validar estado do UC | UC17: `method/scripts/check-state.sh docs/uc/uc17/state.yaml`. UC18, com o estado no backend: `method/scripts/check-state.sh ../celilac-backend/docs/uc/uc18/state.yaml`. O `scripts/verify.sh` confere só os estados desta pasta |
+-- Branch: `feature/uc17-<resumo>` (fatias) e `docs/uc17-fase-<letra>-<resumo>` (fases sem fatia).
++- Branch: `feature/uc<NN>-<resumo>` (fatias) e `docs/uc<NN>-<resumo>` (documentos; no UC17, as fases sem fatia usam `docs/uc17-fase-<letra>-<resumo>`). Outras mudanças, como no UC18: `fix/<issue>-<resumo>`, `chore/uc<NN>-<resumo>` e `refactor/uc<NN>-<resumo>`.
+
+igual ao arquivo ensaiado: sim
+
+$ node method/scripts/check-links.mjs method docs project-profile.md prompts README.md  (celilac-frontend)
+OK: 58 documento(s), 324 referência(s) verificada(s), nenhuma quebrada.
+código de saída: 0
+```
+
+**Leitura do resultado:** as três linhas aprovadas foram alteradas só na máquina, iguais às ensaiadas, e os links do frontend continuam íntegros. Nada foi enviado ao GitHub.

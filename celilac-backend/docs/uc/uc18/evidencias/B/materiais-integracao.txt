@@ -1,0 +1,62 @@
+**O que foi executado:** Integração do PR #228: merge, CI da main, verificação dos dois projetos em cópia limpa da main e situação das issues<br>
+**Data e hora UTC:** 2026-12-01T11:16:14Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 228
+{"integrado_em":"2026-12-01T11:14:36Z","merge":"599b159","state":"MERGED"}
+
+$ git ls-remote
+3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4	refs/heads/docs/uc18-materiais
+599b1592d834d359642263caf35f43aaee1dc748	refs/heads/main
+arquivos diferentes entre o merge e a ponta: 0
+
+$ CI da main no merge
+{"commit":"599b159","conclusion":"success","trabalhos":["Integração e E2E (PostgreSQL de testes): success","Qualidade (lint, build, testes rápidos, método): success","Smoke do Docker Compose (API + banco + run-checks): success"]}
+
+cópia limpa da main em 599b159 | .env: backend não existe, frontend não existe
+
+$ scripts/verify.sh --instalar --remote  (celilac-backend)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Instalar dependências (lockfile congelado)                OK    (1s)
+[02] Lint                                                       OK    (1s)
+[03] Build                                                      OK    (1s)
+[04] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (3s)
+[05] Testes dos validadores do método (estado e links)         OK    (0s)
+[06] Documentos: links e caminhos citados existem               OK    (0s)
+[07] Estado dos casos de uso (state.yaml)                       OK    (52s)
+----------------------------------------------------------------------
+RESULTADO: 7 passo(s), todos OK.
+código de saída: 0
+
+$ scripts/verify.sh --remote  (celilac-frontend)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+$ node method/scripts/check-links.mjs prompts/uc-18  (celilac-backend)
+
+OK: 8 documento(s), 144 referência(s) verificada(s), nenhuma quebrada.
+código de saída: 0
+
+arquivos alterados na cópia depois: 0
+
+$ issues
+179 OPEN
+27 OPEN
+PRs abertos: 0
+```
+
+**Leitura do resultado:** Executado nesta fase: o PR #228 foi integrado no commit de merge 599b159, com os arquivos iguais aos da ponta 3e96ea5 e a branch mantida. A CI da main, que executa o backend, passou nos 3 trabalhos. Em cópia limpa da main, a verificação do backend passou nos 7 passos e a do frontend, nos 7, com os links dos materiais íntegros. A #179 e a #27 continuam abertas e não há PR aberto.
