@@ -1,0 +1,39 @@
+**O que foi executado:** Conferência, só em leitura, das branches do UC18<br>
+**Data e hora UTC:** 2026-12-01T14:10:14Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ branches dos PRs #197 a #228: ponta local, ponta no GitHub e presença na main (somente leitura)
+chore/uc18-base | local c667e4b | GitHub c667e4b | na main: sim | #200 MERGED
+chore/uc18-cabecalho-do-material | local 4071e82 | GitHub 4071e82 | na main: sim | #225 MERGED
+docs/uc18-frontend-com-login | local 6e0062a | GitHub 6e0062a | na main: sim | #227 MERGED
+docs/uc18-materiais | local 3e96ea5 | GitHub 3e96ea5 | na main: sim | #228 MERGED
+docs/uc18-planejamento | local f7d0d7b | GitHub f7d0d7b | na main: sim | #197 MERGED
+docs/uc18-preparo | local 74e6b52 | GitHub 74e6b52 | na main: sim | #201 MERGED
+feature/uc18-c1-adaptador-web | local fb457b3 | GitHub fb457b3 | na main: sim | #211 MERGED
+feature/uc18-c2-persistencia-e-seguranca | local 95a0439 | GitHub 95a0439 | na main: sim | #210 MERGED
+feature/uc18-f01-login-aceito | local 656236b | GitHub 656236b | na main: sim | #202 MERGED
+feature/uc18-f02-campo-vazio | local 5cca621 | GitHub 5cca621 | na main: sim | #203 MERGED
+feature/uc18-f03-senha-errada | local 53be432 | GitHub 53be432 | na main: sim | #205 MERGED
+feature/uc18-f04-email-inexistente | local f93d99a | GitHub f93d99a | na main: sim | #206 MERGED
+feature/uc18-f05-falha-na-consulta | local cd30bdf | GitHub cd30bdf | na main: sim | #208 MERGED
+feature/uc18-f06-envio-das-credenciais | local f76d324 | GitHub f76d324 | na main: sim | #212 MERGED
+feature/uc18-f07-campos-obrigatorios | local b2a9b53 | GitHub b2a9b53 | na main: sim | #216 MERGED
+feature/uc18-f08-credenciais-recusadas | local 7e43270 | GitHub 7e43270 | na main: sim | #217 MERGED
+feature/uc18-f09-botao-bloqueado | local f56156e | GitHub f56156e | na main: sim | #218 MERGED
+feature/uc18-f10-api-indisponivel | local 4a3c671 | GitHub 4a3c671 | na main: sim | #220 MERGED
+feature/uc18-f11-limpar-erro | local b3f7521 | GitHub b3f7521 | na main: sim | #219 MERGED
+feature/uc18-f12-resposta-no-console | local 9fe5a61 | GitHub 9fe5a61 | na main: sim | #215 MERGED
+feature/uc18-f13-email-normalizado | local ef35edb | GitHub ef35edb | na main: sim | #207 MERGED
+feature/uc18-f14-campo-longo | local 9e9d62c | GitHub 9e9d62c | na main: sim | #204 MERGED
+feature/uc18-f15-prazo-de-espera | local b049e8c | GitHub b049e8c | na main: sim | #221 MERGED
+fix/198-migration-ordem-testes | local e9b0caa | GitHub e9b0caa | na main: sim | #209 MERGED
+fix/213-endereco-base-nos-testes | local e849772 | GitHub e849772 | na main: sim | #214 MERGED
+fix/27-testes-em-127-0-0-1 | local 5f73f46 | GitHub 5f73f46 | na main: sim | #199 MERGED
+refactor/uc18-nomes-do-material | local 19112ea | GitHub 19112ea | na main: sim | #223 MERGED
+total: 27 | main: 599b159 | todas nos dois lugares, com a mesma ponta e integradas: sim
+```
+
+**Leitura do resultado:** as 27 branches existem na máquina e no GitHub, com a mesma ponta, e estão integradas na main. Nada foi apagado.

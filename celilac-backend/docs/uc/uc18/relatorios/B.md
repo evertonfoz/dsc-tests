@@ -9,8 +9,8 @@
 | Período | 2026-11-29 → em andamento |
 | Responsável | `evertonfoz` |
 | Issue(s) | #179 (principal); as fatias estão no `state.yaml` |
-| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (integrado); F15: `feature/uc18-f15-prazo-de-espera` / #221 (integrado); nomes do material: `refactor/uc18-nomes-do-material` / #223 (integrado); cabeçalho do material: `chore/uc18-cabecalho-do-material` / #225 (integrado); README, perfil e roteiro: docs/uc18-frontend-com-login / #227 (integrado) |
-| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f`, merge `b3f4876`; F15: RED `9b09fff`, GREEN `888c5b3`, merge `f887d5f`; nomes do material: mudança `19112ea`, merge `351fb9b`; cabeçalho do material: teste `4debf58`, mudança `4071e82`, merge `4ed537f`; README, perfil e roteiro: registros `5e8555d`, ADR-010 `450d125`, mudança `00f73d0`, correção `6e0062a`, merge `8eb0941` |
+| Branch / PR | F01: `feature/uc18-f01-login-aceito` / #202 (integrado); F02: `feature/uc18-f02-campo-vazio` / #203 (integrado); F14: `feature/uc18-f14-campo-longo` / #204 (integrado); F03: `feature/uc18-f03-senha-errada` / #205 (integrado); F04: `feature/uc18-f04-email-inexistente` / #206 (integrado); F13: `feature/uc18-f13-email-normalizado` / #207 (integrado); F05: `feature/uc18-f05-falha-na-consulta` / #208 (integrado); F06: `feature/uc18-f06-envio-das-credenciais` / #212 (integrado); F12: `feature/uc18-f12-resposta-no-console` / #215 (integrado); F07: `feature/uc18-f07-campos-obrigatorios` / #216 (integrado); F08: `feature/uc18-f08-credenciais-recusadas` / #217 (integrado); F09: `feature/uc18-f09-botao-bloqueado` / #218 (integrado); F11: `feature/uc18-f11-limpar-erro` / #219 (integrado); F10: `feature/uc18-f10-api-indisponivel` / #220 (integrado); F15: `feature/uc18-f15-prazo-de-espera` / #221 (integrado); nomes do material: `refactor/uc18-nomes-do-material` / #223 (integrado); cabeçalho do material: `chore/uc18-cabecalho-do-material` / #225 (integrado); README, perfil e roteiro: docs/uc18-frontend-com-login / #227 (integrado); materiais: docs/uc18-materiais / #228 (integrado) |
+| Commits de referência | preparo: `14fa68f`; F01: RED `892700b`, GREEN `50bd762`, merge `dc37064`; F02: RED `1d7e0cc`, GREEN `0a8f663`, merge `0a3508d`; F14: RED `ab22937`, GREEN `a3df074`, REFACTOR `d05df42`, merge `00c952e`; F03: RED `004b8d7`, GREEN `c3550d1`, merge `46483a0`; F04: RED `5cd9d54`, GREEN `488cab4`, merge `6c86d8a`; F13: RED `6e9c59f`, GREEN `6af138a`, conferência acrescentada `ae52097`, merge `62a0f26`; F05: RED `405e41f`, GREEN `7095538`, REFACTOR `00c6d08`, merge `fa273df`; F06: RED `8bbc3cf`, GREEN `e4ea237`, merge `fabcc4c`; F12: RED `dd0fd0e`, GREEN `e4be03e`, merge `536c2ec`; F07: RED `aa83469`, GREEN `80fec64`, REFACTOR `1c5fa0a`, teste acrescentado `4e3305f`, estilo `a38bf60`, merge `579c14f`; F08: RED `142dd83`, GREEN `78736a9`, merge `43838c1`; F09: RED `cb13ed3`, GREEN `33c9e2a`, REFACTOR `3adafb6`, merge `4feb927`; F11: RED `2f6c2bb`, GREEN `8af13ad`, merge `8626be6`; F10: RED `f2df48b`, GREEN `ae9762f`, merge `b3f4876`; F15: RED `9b09fff`, GREEN `888c5b3`, merge `f887d5f`; nomes do material: mudança `19112ea`, merge `351fb9b`; cabeçalho do material: teste `4debf58`, mudança `4071e82`, merge `4ed537f`; README, perfil e roteiro: registros `5e8555d`, ADR-010 `450d125`, mudança `00f73d0`, correção `6e0062a`, merge `8eb0941`; materiais: apoio `d7aef82`, prompt `1c3a0ba`, resumo, roteiro e mapa `d54b418`, registros `3e96ea5`, merge `599b159` |
 
 ## 1. Objetivo da fase
 Entregar as 15 fatias do UC18, uma por vez, com teste falhando antes do código, na ordem da cobertura do [relatório da fase A](A.md).
@@ -568,6 +568,45 @@ Os materiais ficam em `prompts/uc-18/` e não são fatia.
 - `evertonfoz` pediu em 2026-12-01 a proposta de envio, sem criar nada nem alterar o GitHub.
 - *Executado nesta fase:* em cópia temporária (`8eb0941`), os quatro commits propostos passaram na verificação do backend (7 passos) e do frontend (7 passos), com os links dos materiais íntegros e a busca de dados indevidos sem achados. A primeira execução chamou a verificação do frontend com uma opção que ela não aceita e foi substituída.
 - `evertonfoz` autorizou em 2026-12-01 a branch docs/uc18-materiais com quatro commits, o envio, o PR em rascunho citando a #179 e marcá-lo como pronto com as verificações aprovadas, sem integrar.
+- *Executado nesta fase:* antes do envio, em cópia limpa da ponta `3e96ea5`, verificação do backend com 7 passos aprovados e do frontend com 7, e busca de dados indevidos sem achados.
+- *Executado nesta fase:* PR #228 aberto em rascunho; com as 4 checagens aprovadas e sem comentários, marcado como pronto, sem integrar. A #179 continua aberta e a `main`, em `8eb0941`.
+- `evertonfoz` declarou em 2026-12-01 ter revisado o PR #228 e autorizou a integração, mantendo a branch, com a verificação dos dois projetos antes e depois do merge e a #179 aberta. Não há revisão registrada no GitHub; em modo solo, ela não é independente.
+- *Executado nesta fase:* antes da integração, na ponta `3e96ea5`, as 4 checagens aprovadas e, em cópia limpa, backend e frontend com 7 passos cada.
+- *Executado nesta fase:* PR #228 integrado no commit `599b159`, com a branch mantida. A CI da `main` passou. Em cópia limpa da `main`, backend e frontend com 7 passos cada. A #179 e a #27 continuam abertas.
+
+### 2.24. Encerramento: decisões
+Decididas uma a uma com `evertonfoz`.
+
+- 2026-12-01, **P14** (variável da API ausente): **mantida pendente**, com a mesma condição, rever antes de publicar a tela fora da máquina local. O código não muda. *Confirmado no código:* o cliente HTTP (*HyperText Transfer Protocol*, o protocolo da web) usa a variável como endereço base, sem conferir se ela existe. O caso sem a variável não foi executado no navegador.
+- 2026-12-01, **issue #27** (testes de produtos que falhavam de vez em quando): `evertonfoz` autorizou repetir 200 execuções na `main` e, sem falha, comentar e fechar. *Executado nesta fase:* em cópia limpa de `599b159`, sem banco, 200 execuções dos testes rápidos aprovadas, com 157 testes em cada uma; comentário publicado e #27 fechada como concluída. Limites: uma máquina local; integração e ponta a ponta não repetidas; a causa de uma das oito falhas investigadas não foi demonstrada.
+- 2026-12-01, **16 erros de tipos** no backend: `evertonfoz` escolheu preparar o texto de uma issue própria, fora do UC18, sem criar nada ainda. *Executado nesta fase:* os mesmos erros aparecem antes do UC18 e na `main` atual (evidência 233). Nada foi corrigido.
+- `evertonfoz` autorizou em 2026-12-01 criar a issue. *Executado nesta fase:* #229 criada, aberta, fora do UC18, com o texto proposto.
+- 2026-12-01, **perfil do frontend** (três linhas só do UC17): `evertonfoz` escolheu preparar o texto novo, mostrado antes de alterar o arquivo. *Executado nesta fase:* ensaio em cópia temporária aprovado (evidência 235).
+- `evertonfoz` aprovou o texto em 2026-12-01. *Executado nesta fase:* as três linhas foram alteradas no perfil do frontend, sem commit, iguais às ensaiadas, com os links do frontend íntegros (evidência 236). Entram no PR de encerramento.
+- 2026-12-01, **roteiro de navegador contra a API real**: `evertonfoz` decidiu **deixá-lo fora do repositório, como limite aceito**. *Confirmado no código* (leitura, sem executar): ele depende de um caminho de programa local e de arquivos temporários, e grava as capturas sobre os nomes das evidências publicadas. Consequência: se os temporários forem apagados, a conferência não poderá ser repetida do mesmo modo; as evidências já publicadas permanecem. Depois dos ajustes da tela, a conferência foi repetida só em parte.
+- 2026-12-01, **issues fora do quadro** (#198, #213, #222, #224 e #226): `evertonfoz` autorizou adicioná-las ao Project #8 como `Done`, sem torná-las *sub-issues* da #179. *Executado nesta fase:* o quadro passou de 18 para 23 itens; as *sub-issues* continuam 17, só as fatias e os adaptadores (evidência 237).
+- 2026-12-01, **valores fictícios e GitGuardian**: `evertonfoz` confirmou a proposta **com um ajuste**: não excluir os arquivos de teste da varredura; gerar as senhas fictícias durante a execução; e, se um valor fixo for necessário, reutilizar um dos já marcados. Vale para os próximos testes; nenhum teste foi alterado.
+- 2026-12-01, **trechos de código nas evidências**: `evertonfoz` confirmou omitir, nas próximas evidências de teste, os trechos de código que citam senha, **deixando escrito que houve omissão** e mantendo o nome do teste, o motivo da falha e as contagens. Os arquivos publicados não mudam. *Executado nesta fase:* a busca achou trechos assim somente em evidências de 2026-11-29 (evidência 239).
+- 2026-12-01, **espaços no nome do usuário**: `evertonfoz` decidiu **manter como está**: o comando de criação confere e grava o nome como informado, a rever quando houver um caso de uso de cadastro de usuários. *Confirmado no código* (leitura): o nome vazio, só com espaços ou acima de 120 caracteres é recusado; os espaços das pontas são gravados; não foi achado teste desse caso. O código não muda.
+- 2026-12-01, **criação de usuário e login em contêiner** (nunca executados): `evertonfoz` escolheu preparar o plano de uma execução isolada, antes de criar qualquer coisa. *Executado nesta fase:* a configuração com nomes, porta e imagem próprios foi conferida, sem criar nada (evidência 240). A execução aguarda autorização.
+- `evertonfoz` autorizou o plano em 2026-12-01. *Executado nesta fase:* em cópia limpa de `599b159`, a imagem foi construída, as 5 *migrations* aplicadas e o usuário criado pelo comando do README (código 0); a repetição com o mesmo e-mail terminou com código 1 e não alterou o registro; o login respondeu `200` com os dados corretos e o mesmo `401` para senha errada e e-mail inexistente; nenhum segredo ou *token* nos registros. Os dois contêineres da prova foram parados, sem remover (evidência 241).
+- 2026-12-01, **README sem os passos do contêiner** (subir a API e aplicar as *migrations*): `evertonfoz` escolheu preparar o texto, mostrado antes de alterar o arquivo. *Executado nesta fase:* ensaio em cópia temporária aprovado (evidência 242).
+- `evertonfoz` aprovou o texto em 2026-12-01. *Executado nesta fase:* o README do backend foi alterado, sem commit, igual ao ensaiado (evidência 243). Entra no PR de encerramento.
+- Com isso, em 2026-12-01 as pendências do encerramento estão decididas. A P14 segue pendente por decisão, e ficam como limites registrados o envio de arquivo e o cabeçalho por pedido, não testados (§2.21).
+- 2026-12-01, **gate da fase B**: `evertonfoz` aprovou os itens das fatias integradas, da CI do backend, dos commits separados e da tabela de fatias e testes, com as ressalvas da seção 4. O item de CI do frontend segue pendente, e a fase, em andamento.
+- 2026-12-01, **gate da fase C**: `evertonfoz` aprovou os cinco itens, com as ressalvas da seção 5 do [relatório da fase C](C.md), e a fase C passou a concluída. A fase B segue em andamento.
+- 2026-12-01, **arquétipo `autenticar`**: `evertonfoz` decidiu **mantê-lo como esboço**, sem alterar o método. As propostas 2 a 5 da seção 9 do resumo da execução ficam registradas para quando as fases D a F forem feitas.
+- 2026-12-01, **branches do UC18**: `evertonfoz` decidiu **manter todas**, na máquina e no GitHub. *Executado nesta fase:* 27 branches, com a mesma ponta nos dois lugares e integradas na `main` (evidência 244).
+- 2026-12-01, **temporários**: `evertonfoz` autorizou remover os contêineres, a imagem e a rede da prova, os arquivos de senhas, os registros de cópias de trabalho e as cópias e experimentos. *Executado nesta fase:* tudo removido, sem outra diferença em contêineres, imagens, volumes e redes; ficaram os roteiros e registros soltos na pasta temporária e o *cache* de construção do Docker (evidência 245). Os valores dos arquivos de senhas foram procurados, antes, nos arquivos do encerramento, sem ocorrência.
+- 2026-12-01, **fases D, E e F**: `evertonfoz` decidiu **mantê-las pendentes**: pertencem a módulos do curso posteriores ao módulo 3, o assunto do UC18. O caso de uso continua aberto.
+- 2026-12-01, **issue principal #179**: `evertonfoz` decidiu **mantê-la aberta**. Depois da integração do PR de encerramento, o texto de um comentário com a situação, e a mudança para `In Progress` no Project #8, serão preparados e mostrados antes de qualquer publicação.
+
+### 2.25. Proposta do PR de encerramento
+- 2026-12-01: `evertonfoz` pediu a proposta do PR de encerramento, sem publicação. *Executado nesta fase:* resumo da execução, roteiro de conclusão e documento de apoio atualizados na máquina com as decisões da §2.24.
+- *Executado nesta fase:* o primeiro ensaio em cópia temporária terminou com erro. Uma conferência acrescentada ao roteiro do ensaio lia também as linhas de contexto da diferença e apontou uma linha do perfil do frontend já publicada, que não muda. Commits, verificações e demais buscas passaram (evidência 246).
+- *Executado nesta fase:* a conferência passou a ler só as linhas acrescentadas e as mensagens, e o ensaio repetido terminou sem erro: 4 commits, a verificação dos dois projetos com os 7 passos em cada um, links e estado válidos e nenhum achado nas buscas (evidência 247).
+- Limite: com os arquivos de senhas já removidos, as buscas não comparam valores de senha. A comparação foi feita antes da remoção (§2.24) e não cobre o que mudou depois.
+- Criar a branch, fazer os commits, enviar, abrir o PR e integrar dependem de autorização.
 
 ## 3. Evidências
 | # | Afirmação | Etiqueta | Evidência (arquivo em `evidencias/`) |
@@ -798,24 +837,76 @@ Os materiais ficam em `prompts/uc-18/` e não são fatia.
 | 224 | README, perfil e roteiro: integração, CI e verificação da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/roteiro-integracao.txt` |
 | 225 | README, perfil e roteiro: encerramento da #226 | Executado nesta fase | `docs/uc/uc18/evidencias/B/roteiro-encerramento.txt` |
 | 226 | Materiais: ensaio do envio em cópia temporária | Executado nesta fase | `docs/uc/uc18/evidencias/B/materiais-ensaio.txt` |
+| 227 | Materiais: verificação em cópia limpa antes do envio | Executado nesta fase | `docs/uc/uc18/evidencias/B/materiais-suite.txt` |
+| 228 | Materiais: publicação do PR #228 e verificações | Executado nesta fase | `docs/uc/uc18/evidencias/B/materiais-publicacao.txt` |
+| 229 | Materiais: PR #228 e verificação antes do merge | Executado nesta fase | `docs/uc/uc18/evidencias/B/materiais-antes-do-merge.txt` |
+| 230 | Materiais: integração, CI e verificação da `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/materiais-integracao.txt` |
+| 231 | #27: 200 execuções dos testes rápidos na `main` | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento27-repeticoes.txt` |
+| 232 | #27: comentário e encerramento | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento27-fechamento.txt` |
+| 233 | Encerramento: erros de tipos antes do UC18 e na `main` atual | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-tipos.txt` |
+| 234 | Encerramento: criação da issue #229, dos erros de tipos | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-tipos-issue.txt` |
+| 235 | Encerramento: ensaio do texto novo do perfil do frontend | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-perfil-ensaio.txt` |
+| 236 | Encerramento: texto aprovado aplicado no perfil do frontend, sem commit | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-perfil-aplicado.txt` |
+| 237 | Encerramento: cinco issues de correção e ajuste adicionadas ao Project #8 | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-quadro.txt` |
+| 238 | Encerramento: conferência dos itens do gate da fase B | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-gate-b.txt` |
+| 239 | Encerramento: busca de trechos que citam senha nas evidências | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-trechos-de-senha.txt` |
+| 240 | Encerramento: plano da execução isolada em contêiner, sem criar nada | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-conteiner-plano.txt` |
+| 241 | Encerramento: criação de usuário e login com a API em contêiner | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-conteiner-prova.txt` |
+| 242 | Encerramento: ensaio do texto novo do README do backend | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-readme-ensaio.txt` |
+| 243 | Encerramento: texto aprovado aplicado no README do backend, sem commit | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-readme-aplicado.txt` |
+| 244 | Encerramento: conferência das branches do UC18 | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-branches.txt` |
+| 245 | Encerramento: remoção dos temporários | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-temporarios.txt` |
+| 246 | Encerramento: primeiro ensaio do PR de encerramento, com erro em uma conferência do próprio ensaio | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-ensaio-primeira.txt` |
+| 247 | Encerramento: ensaio do PR de encerramento, repetido e aprovado | Executado nesta fase | `docs/uc/uc18/evidencias/B/encerramento-ensaio.txt` |
 
 ## 4. Gate de saída
+### Fatia, teste e PR
+Base da conferência do gate. Nesta tabela, GREEN é o commit do código que faz o teste passar. *Executado nesta fase* em 2026-12-01 (evidência 238): fatias integradas, ordem dos commits e nomes dos testes na `main` em `599b159`.
+
+| Fatia | Teste que a prova | PR | RED | GREEN |
+|---|---|---|---|---|
+| F01 | `should return a token and the user when the credentials are valid (CA01)` | #202 | `892700b` | `50bd762` |
+| F02 | `should reject the login without querying users when a field is blank (CA02)` | #203 | `1d7e0cc` | `0a8f663` |
+| F14 | `should reject the login without querying users when a field is too long (CA19)` | #204 | `ab22937` | `a3df074` |
+| F03 | `should reject the login when the password is wrong (CA03)` | #205 | `004b8d7` | `c3550d1` |
+| F04 | `should reject with the same error when the email is unknown (CA04)` | #206 | `5cd9d54` | `488cab4` |
+| F13 | `should accept the email when it differs only in case and surrounding spaces (CA18)` | #207 | `6e9c59f` | `6af138a`; conferência acrescentada depois do código em `ae52097` |
+| F05 | `should hide the cause when the user lookup fails (CA05)` | #208 | `405e41f` | `7095538` |
+| F06 | `should send the credentials when the filled form is submitted (CA06)` | #212 | `8bbc3cf` | `e4ea237` |
+| F12 | `should write the login response to the console when running in development (CA17)` e `should not write the login response when running outside development (CA17)` | #215 | `dd0fd0e` | `e4be03e` |
+| F07 | `should show a required fields message when a field is blank (CA07)` | #216 | `aa83469` | `80fec64`; teste acrescentado depois do código em `4e3305f` |
+| F08 | `should show an invalid credentials message when the login is refused (CA08)` | #217 | `142dd83` | `78736a9` |
+| F09 | `should disable the button when a login request is pending (CA09)` | #218 | `cb13ed3` | `33c9e2a` |
+| F11 | `should clear the previous error when the form is submitted again (CA11)` | #219 | `2f6c2bb` | `8af13ad` |
+| F10 | `should show an unavailability message when the API fails (CA10)` | #220 | `f2df48b` | `ae9762f` |
+| F15 | `should show an unavailability message when the API does not answer in 10 seconds (CA20)` | #221 | `9b09fff` | `888c5b3` |
+
+### Resultado
 | Verificação | Como verificar | Resultado | Validado por |
 |---|---|---|---|
-| Todas as fatias integradas na branch principal | `state.yaml` e GitHub | pendente | — |
-| CI do backend verde na branch principal | execução da CI | pendente | — |
+| Todas as fatias integradas na branch principal | `state.yaml` e GitHub | aprovado | `evertonfoz`, 2026-12-01 |
+| CI do backend verde na branch principal | execução da CI | aprovado | `evertonfoz`, 2026-12-01 |
 | CI do frontend verde na branch principal | não há CI (ADR-007 do frontend) | pendente | — |
-| Cada fatia com teste RED e GREEN em commits separados | histórico dos PRs | pendente | — |
-| Tabela fatia → teste confere com o código | cobertura do relatório A | pendente | — |
+| Cada fatia com teste RED e GREEN em commits separados | histórico dos PRs | aprovado | `evertonfoz`, 2026-12-01 |
+| Tabela fatia → teste confere com o código | cobertura do relatório A | aprovado | `evertonfoz`, 2026-12-01 |
+
+Validado com as ressalvas abaixo. A fase segue **em andamento**: o item do frontend fica pendente até existir CI (ADR-007 do frontend).
+
+- Modo solo: responsável e revisor são a mesma pessoa; não houve revisão independente nem registrada no GitHub.
+- A conferência de 2026-12-01 não repetiu os RED; eles se apoiam nas evidências gravadas.
+- F07 e F13 ganharam conferências depois do código, validadas por mutação; o estilo do aviso da F07 não tem teste automatizado.
+- Da F01 à F06, o commit do teste também altera código. Nem todos esses trechos foram relidos para confirmar que são o mínimo necessário.
+- Os PRs das fatias passaram de 300 linhas quando contados os registros.
+- No lugar da CI, o frontend tem a verificação local, aprovada nos 7 passos em `599b159` (evidência 230).
 
 ## 5. Decisões e hipóteses
 As decisões do UC18 estão nas ADRs citadas no [relatório da fase A](A.md). Nesta fase entrou a [ADR-024](../../../adr/ADR-024-resumo-sem-uso-para-email-inexistente-uc18.md), sobre o resumo de senha sem uso. Depois da conferência entrou a [ADR-010 do frontend](../../../../../celilac-frontend/docs/adr/ADR-010-tipo-do-evento-de-envio-uc18.md), sobre o tipo do evento de envio do formulário.
 
 ## 6. Pendências e riscos
-- *Proposta, a confirmar:* não excluir arquivos de teste da varredura e reutilizar nas próximas fatias os mesmos dois valores fictícios. Segundo a [documentação do GitGuardian](https://docs.gitguardian.com/internal-monitoring/detect/incident-statuses), uma nova ocorrência de um incidente ignorado não o reabre nem gera alerta; um valor diferente pode gerar um alerta novo.
-- A igualdade de custo entre e-mail inexistente e senha errada depende do adaptador e precisa ser provada na fase C (ADR-024).
-- *Aguardando evidência:* em casos raros a conversão para minúsculas aumenta o e-mail (a letra `İ` vira dois caracteres), e o limite do CA19 é conferido antes dela. No login isso só leva à recusa; precisa ser decidido no adaptador de banco e no comando que cria o usuário (#195).
-- *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados. Aplicado na evidência da conferência acrescentada na F13.
+- *Proposta, a confirmar:* não excluir arquivos de teste da varredura e reutilizar nas próximas fatias os mesmos dois valores fictícios. Segundo a [documentação do GitGuardian](https://docs.gitguardian.com/internal-monitoring/detect/incident-statuses), uma nova ocorrência de um incidente ignorado não o reabre nem gera alerta; um valor diferente pode gerar um alerta novo. Decidido em 2026-12-01, com ajuste (§2.24): os testes continuam na varredura, as senhas fictícias são geradas durante a execução e, se um valor fixo for necessário, reutiliza-se um dos já marcados.
+- A igualdade de custo entre e-mail inexistente e senha errada depende do adaptador e precisa ser provada na fase C (ADR-024). Resolvido na fase C: tempo das duas recusas medido uma vez, em uma máquina, fora da suíte ([relatório da fase C](C.md), seção 7).
+- *Aguardando evidência:* em casos raros a conversão para minúsculas aumenta o e-mail (a letra `İ` vira dois caracteres), e o limite do CA19 é conferido antes dela. No login isso só leva à recusa; precisa ser decidido no adaptador de banco e no comando que cria o usuário (#195). Resolvido na fase C: o limite é contado antes da conversão e a coluna aceita o texto maior ([ADR-025](../../../adr/ADR-025-tabela-de-usuarios-e-comando-de-criacao-uc18.md)), com teste que usa o caractere.
+- *Proposta, a confirmar:* nas próximas evidências de teste, omitir os trechos de código que a ferramenta mostra junto da falha quando citam senha, para não gerar alertas com valores cortados. Aplicado na evidência da conferência acrescentada na F13. Decidido em 2026-12-01 (§2.24): confirmada, com a omissão indicada em cada evidência.
 - O frontend não tem CI: o item dele no gate fica pendente.
 - Achado da F06, a decidir: o [roteiro de conferência no navegador](../../../../../celilac-frontend/scripts/verificar-navegador.mjs) do frontend, criado no UC17, exige que o envio do formulário não faça requisição, e o `README.md` do frontend diz que ainda não há login. Os dois deixam de valer com o UC18; o roteiro não faz parte da verificação local. Nada foi alterado. Decidido em 2026-11-30: atualizar o roteiro, o `README.md` e o perfil do frontend (§2.22); a mudança foi integrada pelo PR #227 (§2.22).
 - Achado da F06, resolvido: o teste do CA06 só acusava o cliente HTTP sem endereço base quando `VITE_API_BASE_URL` estava definida (evidência 101). Corrigido no bug #213, integrado no commit `8c47dcd` (§2.11).

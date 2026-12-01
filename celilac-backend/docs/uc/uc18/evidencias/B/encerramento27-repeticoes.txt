@@ -1,0 +1,24 @@
+**O que foi executado:** Issue #27: testes rápidos do backend repetidos até 200 vezes em cópia limpa da main, sem banco<br>
+**Data e hora UTC:** 2026-12-01T12:25:58Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+main no GitHub: 599b159
+cópia limpa da main em 599b159 | .env: não existe | node v24.21.0, pnpm 12.8.1
+arquivos de teste que abrem servidor em 127.0.0.1: 17 | com listen(0) sem endereço: 0
+instalação com o arquivo de travamento: código 0
+
+$ pnpm test --exclude "**/orders.services.spec.ts", até 200 vezes seguidas, parando na primeira falha
+início 12:26:01Z, fim 12:31:32Z (UTC)
+aprovadas: 200 | com falha: 0
+contagens de testes nas execuções aprovadas (vezes e linha):
+ 200  Tests 157 passed (157)
+última execução:
+ Test Files  22 passed (22)
+      Tests  157 passed (157)
+arquivos alterados na cópia depois: 0
+```
+
+**Leitura do resultado:** Executado nesta fase: em cópia limpa da main (599b159), sem .env e sem banco, os testes rápidos passaram nas 200 execuções seguidas, com 157 testes em 22 arquivos em cada uma; a pasta não teve alterações. São 17 arquivos de teste abrindo o servidor em 127.0.0.1 e nenhum sem endereço. O commit de base no cabeçalho é o da pasta de onde a evidência foi gravada; o código executado é o de 599b159. Integração e ponta a ponta não foram repetidos.

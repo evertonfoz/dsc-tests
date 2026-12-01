@@ -1,0 +1,22 @@
+**O que foi executado:** Issue #27: conferência dos arquivos de teste, comentário com o resultado e os limites, e encerramento<br>
+**Data e hora UTC:** 2026-12-01T12:32:41Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ arquivos de teste com supertest sem o endereço 127.0.0.1 (código TypeScript, na main)
+lidos: 17 | sem o endereço: 0
+
+$ gh issue comment 27
+https://github.com/evertonfoz/dsc-tests/issues/27#issuecomment-7311286621
+
+$ gh issue close 27 --reason completed
+✓ Closed issue evertonfoz/dsc-tests#27 ([Bug] Spec do controller de products falha de forma intermitente (400 com corpo válido))
+
+$ conferência
+{"comentarios":3,"fechada_em":"2026-12-01T12:32:44Z","motivo":"COMPLETED","number":27,"state":"CLOSED","ultimo":"https://github.com/evertonfoz/dsc-tests/issues/27#issuecomment-7311286621"}
+#179: OPEN
+```
+
+**Leitura do resultado:** Executado nesta fase: os 17 arquivos TypeScript da main que usam o supertest abrem o servidor em 127.0.0.1. A #27 recebeu o comentário com o resultado e os limites e foi fechada como concluída; a #179 continua aberta.

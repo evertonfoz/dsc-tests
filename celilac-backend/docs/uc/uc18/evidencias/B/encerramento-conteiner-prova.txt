@@ -1,0 +1,76 @@
+**O que foi executado:** Execução isolada, em contêiner, da criação de usuário pelo comando do README e do login<br>
+**Data e hora UTC:** 2026-12-01T13:40:55Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ execução isolada em contêiner, em cópia limpa da main (599b159); todo comando "docker compose" abaixo leva -p uc18-conteiner -f compose.yaml -f isolamento.yaml
+  OK     nada com os nomes da prova existe antes
+  OK     cópia da main sem arquivo .env
+  OK     porta 3293 livre
+
+## 1. construir a imagem e subir API e banco
+$ docker compose up -d --build api postgres
+     Image celilac-uc18-ctr-api:prova Built
+     Network uc18-conteiner_default Created
+     Container celilac-uc18-ctr-postgres Created
+     Container celilac-uc18-ctr-api Created
+     Container celilac-uc18-ctr-postgres Started
+     Container celilac-uc18-ctr-postgres Healthy
+     Container celilac-uc18-ctr-api Started
+  OK     código de saída 0
+  OK     API responde em 127.0.0.1:3293
+
+## 2. migrations, como a CI faz
+$ docker compose exec -T api pnpm migration:run:prod
+    0 migrations are already loaded in the database.
+    5 migrations were found in the source code.
+    5 migrations are new migrations must be executed.
+    Migration EnableUuidOssp1792519198707 has been executed successfully.
+    Migration CreateOrders1792519198708 has been executed successfully.
+    Migration CreateProductsTable1794255600000 has been executed successfully.
+    Migration AddDeletedAtToProducts1794342000000 has been executed successfully.
+    Migration CreateUsersTable1795990838196 has been executed successfully.
+    $ typeorm migration:run -d dist/database/data-source.js
+  OK     código de saída 0
+
+## 3. comando do README (dados fictícios)
+$ docker compose exec -e SEED_USER_NAME -e SEED_USER_EMAIL -e SEED_USER_PASSWORD -e SEED_USER_ROLE api pnpm user:create
+    Usuário criado.
+    $ node dist/scripts/create-user.js
+  OK     código de saída 0 (esperado 0)
+  OK     usuários no banco: 1
+
+## 4. o mesmo comando com o mesmo e-mail, outro nome e outra senha
+    Já existe um usuário com esse e-mail. Nada foi alterado.
+    $ node dist/scripts/create-user.js
+    [ELIFECYCLE] Command failed with exit code 1.
+  OK     código de saída 1 (esperado 1)
+  OK     usuários no banco: 1 | registro igual ao anterior: sim
+
+## 5. login pela porta publicada: POST /auth/login
+    dados corretos: 200 | chaves: access_token, user | user: email, id, name, role | nome: Pessoa de Teste | perfil: admin | token: 3 partes (valor omitido)
+  OK     200 com access_token e user só com id, name, email e role
+    senha errada: 401 | {"statusCode": 401, "message": "Invalid email or password.", "error": "InvalidCredentialsException"}
+    e-mail inexistente: 401 | {"statusCode": 401, "message": "Invalid email or password.", "error": "InvalidCredentialsException"}
+  OK     401 nos dois casos, com a mesma resposta (fora a data e hora)
+
+## 6. segredos e token nos registros
+  OK     ocorrências de senhas, segredo ou token nos registros da API, do banco e da construção: 0
+
+## 7. parar os dois contêineres da prova, sem remover
+$ docker compose stop api postgres
+    código de saída: 0
+
+## 8. diferença em relação ao início (contêineres, imagens, volumes e redes da máquina)
+    + contêiner: celilac-uc18-ctr-api | exited
+    + contêiner: celilac-uc18-ctr-postgres | exited
+    + imagem: celilac-uc18-ctr-api:prova bab26de5b58f
+    + rede: uc18-conteiner_default
+    outras diferenças, não listadas: 0 | volumes novos: 0
+    contêineres que não são deste trabalho: celilac-api | running; celilac-postgres | running; celilac-postgres-test | running
+    somente itens da prova foram acrescentados: sim
+```
+
+**Leitura do resultado:** o comando do README criou o usuário no contêiner da API, recusou o e-mail repetido sem alterar o registro, e o login respondeu 200 com os dados corretos e 401 igual para senha errada e e-mail inexistente. Os dois contêineres da prova foram parados e não removidos; os que não são deste trabalho seguem em execução. Limites: uma máquina; sem chamada por navegador contra essa API; as migrations foram aplicadas com o comando usado pela CI.

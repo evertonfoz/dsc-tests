@@ -1,0 +1,48 @@
+**O que foi executado:** Conferência, só em leitura, dos cinco itens do gate da fase C<br>
+**Data e hora UTC:** 2026-12-01T13:59:45Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ conferência dos itens do gate C (relatório, testes na main, banco, núcleo, fronteira HTTP e CI)
+main no GitHub: 599b159
+
+## 1. testes dos adaptadores citados no relatório C, procurados na main
+CA04: 1/1 nomes achados
+CA12: 8/8 nomes achados
+CA13: 4/4 nomes achados
+CA14: 4/4 nomes achados
+CA15: 2/2 nomes achados
+CA16: 6/6 nomes achados
+
+## 2. leitura do banco de testes nas conferências de integração
+create-user.postgres.spec.ts: consultas SELECT no arquivo: 1 | chamadas de findByEmail: 1
+typeorm-users.repository.postgres.spec.ts: consultas SELECT no arquivo: 1 | chamadas de findByEmail: 2
+
+## 3. migration de usuários desde a base da evidência c2-migration.txt (e873ce5)
+arquivos de banco alterados depois: nenhum
+
+## 4. núcleo do login, antes dos adaptadores (fa273df) e na main
+arquivos que já existiam: 7 | sem alteração: 6
+  novo     src/modules/auth/entities/user.rules.ts
+  novo     src/modules/auth/repositories/users-creator.interface.ts
+  alterado src/modules/auth/services/auth.service.ts
+  novo     src/modules/auth/services/create-user.service.spec.ts
+  novo     src/modules/auth/services/create-user.service.ts
+  novo     src/modules/auth/services/password-hasher.interface.ts
+assinatura do login igual: sim
+
+## 5. fronteira HTTP (o roteiro da fase C pede teste dela para cada fatia)
+ponta a ponta do login: 1 teste (sucesso) | controlador, com o serviço substituído: respostas conferidas 200, 400, 401, 500
+
+## 6. CI na main
+celilac-backend CI: success
+  Integração e E2E (PostgreSQL de testes): success
+  Qualidade (lint, build, testes rápidos, método): success
+  Smoke do Docker Compose (API + banco + run-checks): success
+
+itens que não conferiram: nenhum
+```
+
+**Leitura do resultado:** os 25 nomes de teste citados para CA04 e CA12 a CA16 existem na main; as conferências de integração releem o banco; os arquivos de banco não mudaram desde a evidência da migration; dos 7 arquivos do núcleo anteriores aos adaptadores, 6 não mudaram e o serviço de login mudou mantendo a assinatura; a CI da main passou. Limites: a conferência vê nomes e consultas, não repete os testes; na fronteira HTTP há um teste de ponta a ponta, de sucesso, e os demais códigos são conferidos no controlador, com o serviço substituído.

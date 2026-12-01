@@ -1,0 +1,20 @@
+**O que foi executado:** Busca, só em leitura, de trechos de código que citam senha nas evidências do UC18<br>
+**Data e hora UTC:** 2026-12-01T13:29:14Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ busca, nas evidências do UC18, por linhas no formato "número | código" que citam senha
+2026-11-29 B/f02-red.txt | linhas de trecho que citam senha: 4
+2026-11-29 B/f03-red.txt | linhas de trecho que citam senha: 1
+2026-11-29 B/f04-mutacao.txt | linhas de trecho que citam senha: 7
+2026-11-29 B/f04-red.txt | linhas de trecho que citam senha: 2
+2026-11-29 B/f13-mutacao.txt | linhas de trecho que citam senha: 6
+2026-11-29 B/f13-red.txt | linhas de trecho que citam senha: 1
+2026-11-29 B/f14-red.txt | linhas de trecho que citam senha: 4
+2026-11-29 B/preparo-frontend-quebrado.txt | linhas de trecho que citam senha: 1
+arquivos com trechos que citam senha: 8 (conteúdo das linhas não reproduzido)
+```
+
+**Leitura do resultado:** os arquivos listados são todos de 2026-11-29. A busca reconhece só o formato de trecho da ferramenta de testes; outro formato não seria encontrado. Nenhuma evidência foi alterada.

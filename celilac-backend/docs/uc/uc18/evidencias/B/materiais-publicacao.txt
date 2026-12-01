@@ -1,0 +1,29 @@
+**O que foi executado:** Publicação dos materiais: PR, verificações, comentários, issue principal e main, em modo somente leitura depois do envio<br>
+**Data e hora UTC:** 2026-12-01T11:10:10Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh pr view 228
+{"arquivos":13,"base":"main","branch":"docs/uc18-materiais","commits":["d7aef82","1c3a0ba","d54b418","3e96ea5"],"integrado_em":null,"isDraft":false,"issues_que_fecharia":[],"linhas_mais":1265,"linhas_menos":5,"mergeable":"MERGEABLE","number":228,"ponta":"3e96ea5","state":"OPEN","title":"docs(uc18): materiais do módulo 3 e registros pendentes (refs #179)","url":"https://github.com/evertonfoz/dsc-tests/pull/228"}
+
+$ gh pr checks 228
+GitGuardian Security Checks | pass | 1s
+Integração e E2E (PostgreSQL de testes) | pass | 50s
+Qualidade (lint, build, testes rápidos, método) | pass | 23s
+Smoke do Docker Compose (API + banco + run-checks) | pass | 1m4s
+
+$ comentários e revisões no PR
+{"comentarios":0,"revisoes":0}
+
+$ GitGuardian na ponta
+success | No secrets detected ✅
+
+$ issue principal e main
+179 OPEN
+3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4	refs/heads/docs/uc18-materiais
+8eb0941a87b17c2289e025272aa772a26eb4956c	refs/heads/main
+```
+
+**Leitura do resultado:** Executado nesta fase: o PR #228 está aberto, pronto para revisão, sem integrar, com 4 commits e 13 arquivos; as 4 checagens passaram, o GitGuardian não detectou segredo e não há comentário nem revisão. Ele não fecharia issue alguma; a #179 segue aberta e a main continua em 8eb0941.

@@ -1,0 +1,85 @@
+**O que foi executado:** Ensaio, em cópia temporária, do PR de encerramento: commits, verificações dos dois projetos e buscas antes do envio<br>
+**Data e hora UTC:** 2026-12-01T14:27:48Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 1
+
+```text
+main no GitHub: 599b159
+commits ensaiados (só na cópia):
+- docs(uc18): README ensina a subir a API e aplicar as migrations no contêiner (refs #179)
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+- docs(uc18): perfil do frontend cobre o UC17 e o UC18 (refs #179)
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+- docs(uc18): atualiza os materiais com as decisões do encerramento (refs #179)
+ 3 files changed, 95 insertions(+), 62 deletions(-)
+- docs(uc18): registra as decisões, os gates e as conferências do encerramento (refs #179)
+ 24 files changed, 956 insertions(+), 32 deletions(-)
+
+total contra a main (599b159):
+ 29 files changed, 1062 insertions(+), 98 deletions(-)
+evidências novas incluídas: 20
+arquivos alterados fora de celilac-backend/: celilac-frontend/project-profile.md
+arquivos de código, teste ou configuração alterados: 0
+alterações da sua máquina fora dos commits: nenhuma
+arquivos .env: backend não existe, frontend não existe
+mensagens com palavra de fechamento: 0
+
+$ scripts/verify.sh --instalar --remote  (celilac-backend)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Instalar dependências (lockfile congelado)                OK    (1s)
+[02] Lint                                                       OK    (1s)
+[03] Build                                                      OK    (2s)
+[04] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[05] Testes dos validadores do método (estado e links)         OK    (1s)
+[06] Documentos: links e caminhos citados existem               OK    (0s)
+[07] Estado dos casos de uso (state.yaml)                       OK    (53s)
+----------------------------------------------------------------------
+RESULTADO: 7 passo(s), todos OK.
+código de saída: 0
+
+$ scripts/verify.sh --remote  (celilac-frontend)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+$ node method/scripts/check-links.mjs --root .  (celilac-backend)
+
+OK: 170 documento(s), 1069 referência(s) verificada(s), nenhuma quebrada.
+código de saída: 0
+
+$ node method/scripts/check-links.mjs prompts/uc-18  (celilac-backend)
+
+OK: 8 documento(s), 149 referência(s) verificada(s), nenhuma quebrada.
+código de saída: 0
+
+$ node method/scripts/check-state.mjs docs/uc/uc18/state.yaml --remote  (celilac-backend)
+
+OK: docs/uc/uc18/state.yaml válido (local + GitHub).
+código de saída: 0
+
+$ node method/scripts/check-links.mjs method docs project-profile.md prompts README.md  (celilac-frontend)
+
+OK: 58 documento(s), 324 referência(s) verificada(s), nenhuma quebrada.
+código de saída: 0
+
+$ busca de caminhos, usuário, chaves, e-mails e arquivos indevidos nas linhas acrescentadas e nas mensagens
+linhas lidas: 1478 | senhas procuradas: 0 | arquivos: 29 | achados: 0 | arquivos indevidos: 0
+endereços de e-mail presentes: ['noreply@anthropic.com']
+código de saída: 0
+menções a programa local ou a outros projetos da máquina: 1
+
+arquivos alterados na cópia depois: 0
+```
+
+**Leitura do resultado:** a execução terminou com erro por uma conferência que também lia as linhas de contexto da diferença: a menção apontada está em uma linha já publicada do perfil do frontend, que não muda. Commits, verificações e demais buscas passaram. A conferência foi corrigida para ler só as linhas acrescentadas e as mensagens, e o ensaio foi repetido.

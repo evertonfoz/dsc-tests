@@ -1,0 +1,44 @@
+**O que foi executado:** Conferência, só em leitura, dos cinco itens do gate da fase B<br>
+**Data e hora UTC:** 2026-12-01T13:21:10Z<br>
+**Commit de base:** 3e96ea5e237e7ff4ecb8bcb7f133b8ab3878c5a4<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ conferência dos itens do gate B (estado, PRs, histórico de commits, nomes dos testes na main e CI)
+main no GitHub: 599b159
+fatias no estado: 15 | na tabela de cobertura: 15 | mesmas: sim
+
+## por fatia: integração, commits de teste e de código, nomes dos testes na main
+F01 PR #202 MERGED em dc37064 (na main: sim) | revisor: evertonfoz | commits com teste ou código: 892700b test +código, 50bd762 feat | teste antes do código: sim | testes da tabela achados: 1/1
+     o commit do teste também altera código: celilac-backend/src/modules/auth/entities/user.entity.ts, celilac-backend/src/modules/auth/repositories/in-memory-users.repository.ts, celilac-backend/src/modules/auth/repositories/users.repository.interface.ts, celilac-backend/src/modules/auth/services/auth.service.ts, celilac-backend/src/modules/auth/services/password-verifier.interface.ts, celilac-backend/src/modules/auth/services/token-issuer.interface.ts
+F02 PR #203 MERGED em 0a3508d (na main: sim) | revisor: evertonfoz | commits com teste ou código: 1d7e0cc test +código, 0a8f663 feat | teste antes do código: sim | testes da tabela achados: 1/1
+     o commit do teste também altera código: celilac-backend/src/common/exceptions/invalid-login-data.exception.ts
+F14 PR #204 MERGED em 00c952e (na main: sim) | revisor: evertonfoz | commits com teste ou código: ab22937 test, a3df074 feat, d05df42 refactor | teste antes do código: sim | testes da tabela achados: 1/1
+F03 PR #205 MERGED em 46483a0 (na main: sim) | revisor: evertonfoz | commits com teste ou código: 004b8d7 test +código, c3550d1 feat | teste antes do código: sim | testes da tabela achados: 1/1
+     o commit do teste também altera código: celilac-backend/src/common/exceptions/invalid-credentials.exception.ts
+F04 PR #206 MERGED em 6c86d8a (na main: sim) | revisor: evertonfoz | commits com teste ou código: 5cd9d54 test +código, 488cab4 feat | teste antes do código: sim | testes da tabela achados: 1/1
+     o commit do teste também altera código: celilac-backend/src/modules/auth/services/password-verifier.interface.ts
+F13 PR #207 MERGED em 62a0f26 (na main: sim) | revisor: evertonfoz | commits com teste ou código: 6e9c59f test, 6af138a feat, ae52097 test | teste antes do código: sim | testes da tabela achados: 1/1
+F05 PR #208 MERGED em fa273df (na main: sim) | revisor: evertonfoz | commits com teste ou código: 405e41f test +código, 7095538 feat, 00c6d08 refactor | teste antes do código: sim | testes da tabela achados: 1/1
+     o commit do teste também altera código: celilac-backend/src/common/exceptions/user-lookup-failed.exception.ts
+F06 PR #212 MERGED em fabcc4c (na main: sim) | revisor: evertonfoz | commits com teste ou código: 8bbc3cf test +código, e4ea237 feat | teste antes do código: sim | testes da tabela achados: 1/1
+     o commit do teste também altera código: celilac-frontend/src/api/apiClient.ts
+F12 PR #215 MERGED em 536c2ec (na main: sim) | revisor: evertonfoz | commits com teste ou código: dd0fd0e test, e4be03e feat | teste antes do código: sim | testes da tabela achados: 2/2
+F07 PR #216 MERGED em 579c14f (na main: sim) | revisor: evertonfoz | commits com teste ou código: aa83469 test, 80fec64 feat, 1c5fa0a refactor, 4e3305f test, a38bf60 style | teste antes do código: sim | testes da tabela achados: 1/1
+F08 PR #217 MERGED em 43838c1 (na main: sim) | revisor: evertonfoz | commits com teste ou código: 142dd83 test, 78736a9 feat | teste antes do código: sim | testes da tabela achados: 1/1
+F09 PR #218 MERGED em 4feb927 (na main: sim) | revisor: evertonfoz | commits com teste ou código: cb13ed3 test, 33c9e2a feat, 3adafb6 refactor | teste antes do código: sim | testes da tabela achados: 1/1
+F11 PR #219 MERGED em 8626be6 (na main: sim) | revisor: evertonfoz | commits com teste ou código: 2f6c2bb test, 8af13ad feat | teste antes do código: sim | testes da tabela achados: 1/1
+F10 PR #220 MERGED em b3f4876 (na main: sim) | revisor: evertonfoz | commits com teste ou código: f2df48b test, ae9762f feat | teste antes do código: sim | testes da tabela achados: 1/1
+F15 PR #221 MERGED em f887d5f (na main: sim) | revisor: evertonfoz | commits com teste ou código: 9b09fff test, 888c5b3 feat | teste antes do código: sim | testes da tabela achados: 1/1
+
+## CI na main
+celilac-backend CI: completed/success em 599b159
+fluxos de CI na main: .github/workflows/celilac-backend-ci.yml, .github/workflows/curso-app-ci.yml
+  .github/workflows/celilac-backend-ci.yml cita celilac-frontend: não
+  .github/workflows/curso-app-ci.yml cita celilac-frontend: não
+
+itens que não conferiram: nenhum
+```
+
+**Leitura do resultado:** as 15 fatias estão integradas na main (599b159), cada uma com commit de teste antes do commit de código, e os 16 nomes de teste da tabela de cobertura existem na main. A CI do backend passou nesse commit; nenhum fluxo de CI cita o frontend. A conferência vê a ordem dos commits e os nomes dos testes; não repete o RED nem julga se o código que acompanha um commit de teste é o mínimo.
