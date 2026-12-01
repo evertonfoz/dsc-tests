@@ -1,0 +1,41 @@
+**O que foi executado:** README, perfil e roteiro (#226): verificação dos dois projetos na branch, em cópia limpa, antes de enviar a correção.<br>
+**Data e hora UTC:** 2026-11-30T22:09:07Z<br>
+**Commit de base:** 6e0062af5926bd9362e94e978853007c2a777c8d<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+pasta de trabalho separada em 6e0062a, sem arquivo .env: backend não existe, frontend não existe | alterações: 0
+arquivos do commit da correção: 5, todos em celilac-backend/docs: sim
+
+$ scripts/verify.sh --remote  (celilac-backend, na branch)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (2s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (56s)
+----------------------------------------------------------------------
+RESULTADO: 6 passo(s), todos OK.
+código de saída: 0
+
+$ scripts/verify.sh --remote  (celilac-frontend, na branch)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Executado nesta fase: em cópia limpa no commit 6e0062a, sem arquivo .env, a verificação do backend teve 6 de 6 passos aprovados e a do frontend, 7 de 7, sem alterar arquivos. O commit da correção tem 5 arquivos, todos de registro no backend.

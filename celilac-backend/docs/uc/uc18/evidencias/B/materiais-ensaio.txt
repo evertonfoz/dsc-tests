@@ -1,0 +1,72 @@
+**O que foi executado:** Ensaio do envio dos materiais em cópia temporária: os quatro commits propostos, a verificação dos dois projetos e a busca de dados indevidos; nada criado no repositório de trabalho nem no GitHub<br>
+**Data e hora UTC:** 2026-12-01T11:03:55Z<br>
+**Commit de base:** 6e0062af5926bd9362e94e978853007c2a777c8d<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+commits ensaiados (só na cópia):
+- docs(uc18): documento de apoio do módulo 3, fatias e main verde (refs #179)
+ 1 file changed, 303 insertions(+)
+- docs(uc18): prompt para entregar um caso de uso em fatias (refs #179)
+ 1 file changed, 252 insertions(+)
+- docs(uc18): resumo da execução, roteiro de conclusão e mapa de fontes (refs #179)
+ 3 files changed, 340 insertions(+)
+- docs(uc18): registra a integração do PR #227 e o envio dos materiais (refs #179)
+ 7 files changed, 295 insertions(+), 5 deletions(-)
+
+total contra a main (8eb0941):
+ 12 files changed, 1190 insertions(+), 5 deletions(-)
+arquivos fora de celilac-backend/: 0
+arquivos .env: backend não existe, frontend não existe
+mensagens com palavra de fechamento: 0
+
+$ scripts/verify.sh --instalar --remote  (celilac-backend)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Instalar dependências (lockfile congelado)                OK    (1s)
+[02] Lint                                                       OK    (2s)
+[03] Build                                                      OK    (1s)
+[04] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (3s)
+[05] Testes dos validadores do método (estado e links)         OK    (0s)
+[06] Documentos: links e caminhos citados existem               OK    (0s)
+[07] Estado dos casos de uso (state.yaml)                       OK    (55s)
+----------------------------------------------------------------------
+RESULTADO: 7 passo(s), todos OK.
+código de saída: 0
+
+$ scripts/verify.sh --remote  (celilac-frontend)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+
+$ node method/scripts/check-links.mjs prompts/uc-18  (celilac-backend)
+
+OK: 8 documento(s), 144 referência(s) verificada(s), nenhuma quebrada.
+código de saída: 0
+
+$ busca de caminhos, usuário, chaves e arquivos indevidos
+linhas lidas: 1305 | senhas procuradas: 0 | arquivos: 12 | achados: 0 | arquivos indevidos: 0
+endereços de e-mail presentes: ['noreply@anthropic.com']
+código de saída: 0
+
+$ busca dos valores dos arquivos temporários de segredos, sem exibi-los
+commits do ensaio: 1318 linhas lidas, valores encontrados: 0
+commits já publicados do UC18: 29616 linhas lidas, valores encontrados: 0
+arquivos de segredos temporários lidos: 2 | valores distintos procurados: 6
+controle (um texto que está nos commits é achado): True
+código de saída: 0
+
+arquivos alterados na cópia depois: 0
+```
+
+**Leitura do resultado:** Executado nesta fase: em uma cópia temporária a partir da main (8eb0941), os quatro commits propostos somam 12 arquivos, sem contar esta evidência. A verificação do backend passou nos 7 passos e a do frontend, nos 7; os links dos materiais estão íntegros; nenhum caminho da máquina, usuário, chave, arquivo indevido ou valor dos dois arquivos temporários de segredos foi achado. A busca padrão procurou 0 senhas, porque os arquivos que ela lê não existem mais; por isso entrou a busca separada, também sobre os commits já publicados do UC18. Uma primeira execução chamou a verificação do frontend com uma opção que ela não aceita e foi substituída por esta. Nada foi criado no repositório de trabalho nem no GitHub.

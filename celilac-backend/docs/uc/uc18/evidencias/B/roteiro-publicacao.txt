@@ -1,0 +1,25 @@
+**O que foi executado:** README, perfil e roteiro (#226): CI do PR #227 com a correção e marcação como pronto, sem integrar.<br>
+**Data e hora UTC:** 2026-11-30T22:12:16Z<br>
+**Commit de base:** 6e0062af5926bd9362e94e978853007c2a777c8d<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+antes de marcar como pronto:
+  commit na ponta | checagens | sem sucesso: 6e0062a 4 0
+
+$ gh pr ready 227   (depois da verificação local e da busca por segredos e caminhos)
+✓ Pull request evertonfoz/dsc-tests#227 is marked as "ready for review"
+
+PR #227: OPEN | rascunho: false | docs/uc18-frontend-com-login (6e0062a) para main | mesclável: MERGEABLE | issues que o merge fecharia: 0
+  Qualidade (lint, build, testes rápidos, método): SUCCESS
+  Integração e E2E (PostgreSQL de testes): SUCCESS
+  Smoke do Docker Compose (API + banco + run-checks): SUCCESS
+  GitGuardian Security Checks: SUCCESS
+
+#226: OPEN
+#179: OPEN
+main no GitHub: 4ed537f (sem alteração: sim)
+```
+
+**Leitura do resultado:** Executado nesta fase: com a CI do PR #227 aprovada nas 4 checagens no commit 6e0062a, o PR foi marcado como pronto. Está aberto, mesclável e sem fechamento automático de issue; as issues #226 e #179 seguem abertas e a main continua em 4ed537f.

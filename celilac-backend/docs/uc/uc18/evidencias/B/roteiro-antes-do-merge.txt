@@ -1,0 +1,70 @@
+**O que foi executado:** README, perfil e roteiro (#226): descrição do PR #227 atualizada e conferências antes da integração.<br>
+**Data e hora UTC:** 2026-11-30T22:16:55Z<br>
+**Commit de base:** 6e0062af5926bd9362e94e978853007c2a777c8d<br>
+**Diretório/ambiente:** raiz do repositório<br>
+**Código de saída:** 0
+
+```text
+$ gh api -X PATCH .../pulls/227  (descrição: somente a linha do quarto commit)
+atualizada em 2026-11-30T22:16:56Z
+diferença entre a descrição anterior e a publicada:
+  17a18
+  > 4. `6e0062a` — corrige no relatório um nome de branch que a CI leu como caminho inexistente e registra a falha.
+  34a36
+  >
+
+outras issues antes do merge:
+  179 OPEN 2026-11-29T15:44:50Z
+  27 OPEN 2026-11-29T17:08:52Z
+
+$ gh pr view 227
+PR #227: OPEN, rascunho=false, docs/uc18-frontend-com-login -> main, ponta 6e0062a, MERGEABLE/CLEAN, 21 arquivos +1007 -37, revisões registradas no GitHub: 0, comentários: 0, issues que o merge fecharia: 0
+
+$ gh pr checks 227
+GitGuardian Security Checks: pass (1s)
+Integração e E2E (PostgreSQL de testes): pass (37s)
+Qualidade (lint, build, testes rápidos, método): pass (28s)
+Smoke do Docker Compose (API + banco + run-checks): pass (1m4s)
+
+$ main, branch e configuração
+origin/main: 4ed537f
+base comum com a branch: 4ed537f
+ponta remota da branch: 6e0062a | ponta local: 6e0062a
+apagar a branch automaticamente depois do merge: false
+#226: OPEN
+
+pasta de trabalho separada em 6e0062a, sem arquivo .env: não existe
+$ scripts/verify.sh  (celilac-frontend, na ponta da branch, antes da integração; ADR-007)
+Verificação de celilac-frontend — Node v24.21.0, pnpm 12.8.1
+----------------------------------------------------------------------
+[1] OK      Instalar dependências (arquivo de travamento)
+[2] OK      Lint
+[3] OK      Testes
+[4] OK      Build
+[5] OK      Testes dos validadores do método
+[6] OK      Documentos: links e caminhos citados existem
+[7] OK      Estado dos casos de uso (state.yaml)
+----------------------------------------------------------------------
+RESULTADO: 7 passos, todos OK.
+código de saída: 0
+$ pnpm test (somente totais)
+ Test Files  5 passed (5)
+      Tests  35 passed (35)
+arquivos alterados depois: 0
+
+$ scripts/verify.sh --remote  (celilac-backend, na ponta da branch)
+Verificação de celilac-backend — modo: rápido
+----------------------------------------------------------------------
+[01] Lint                                                       OK    (0s)
+[02] Build                                                      OK    (1s)
+[03] Testes rápidos (sem as falhas conhecidas, ADR-001)        OK    (1s)
+[04] Testes dos validadores do método (estado e links)         OK    (1s)
+[05] Documentos: links e caminhos citados existem               OK    (0s)
+[06] Estado dos casos de uso (state.yaml)                       OK    (52s)
+----------------------------------------------------------------------
+RESULTADO: 6 passo(s), todos OK.
+código de saída: 0
+arquivos alterados depois: 0
+```
+
+**Leitura do resultado:** Executado nesta fase: a descrição do PR #227 recebeu a linha do quarto commit; a única outra diferença é uma quebra de linha no fim, sem efeito visível. Antes da integração, o PR estava mesclável na ponta 6e0062a, com 4 checagens aprovadas, sem fechamento automático de issue e com a main igual à base da branch. Na ponta da branch, em cópia sem .env, a verificação do frontend teve 7 passos aprovados e 35 testes, e a do backend, 6 passos aprovados.
