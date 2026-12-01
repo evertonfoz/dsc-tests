@@ -14,7 +14,7 @@ No UC17, a tela de login existia, mas não enviava nada. O UC18 faz o login acon
 
 Você chega aqui com a especificação, a tabela de cobertura, as decisões em ADRs (*Architecture Decision Record*, registros de decisão arquitetural) e o `state.yaml`. Os itens da [especificação](../../docs/planejamento/uc18-entrar-com-email-e-senha/uc-18.md) aparecem com os rótulos CA (critério de aceite), RN (regra de negócio), RF (requisito funcional), FA (fluxo alternativo) e FE (fluxo de exceção).
 
-**Situação em 2026-11-30:** as 15 fatias estão integradas. O caso de uso continua aberto, e o *gate* (a conferência de saída) da fase das fatias não foi aprovado.
+**Situação em 2026-12-01:** as 15 fatias estão integradas. O caso de uso continua aberto: no *gate* (a conferência de saída) da fase das fatias, quatro itens foram aprovados, e o de CI do frontend segue pendente.
 
 Os números e as saídas deste documento vêm dos [registros desta execução](../../docs/uc/uc18/relatorios/B.md).
 
@@ -229,7 +229,7 @@ Os PRs #210 e #211 não são fatias, e passaram das 300 linhas mesmo sem contar 
 ## 12. O que este exemplo não prova
 
 - **Não houve revisão independente.** Quem decidiu também revisou.
-- O ***gate* da fase das fatias não foi aprovado**.
+- O ***gate* da fase das fatias não está completo**: o item de CI do frontend segue pendente.
 - O frontend **não tem CI**.
 - As fatias de tela foram integradas **sem** a conferência contra a API real, que só veio depois da última ([relatório, seção 2.19](../../docs/uc/uc18/relatorios/B.md)). Os testes de tela simulam a resposta ou o servidor.
 - A ordem e o corte são os deste caso. O seu pode ter duas ou três fatias, e tudo bem: não crie fatias artificiais.
