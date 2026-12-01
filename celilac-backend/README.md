@@ -56,7 +56,14 @@ $ openssl rand -hex 32
 # (exige as migrations aplicadas e o build feito)
 $ pnpm run build && pnpm run user:create
 
-# no contêiner da API, repassando as variáveis definidas no terminal
+# no contêiner da API: sobe o banco e a API, construindo a imagem
+# (exige DB_PASSWORD, TEST_DB_PASSWORD e JWT_SECRET no .env)
+$ docker compose up -d --build api postgres
+
+# aplica as migrations no banco do contêiner
+$ docker compose exec api pnpm migration:run:prod
+
+# cria o usuário, repassando as variáveis definidas no terminal
 $ docker compose exec -e SEED_USER_NAME -e SEED_USER_EMAIL -e SEED_USER_PASSWORD -e SEED_USER_ROLE api pnpm user:create
 ```
 
