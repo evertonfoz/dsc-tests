@@ -9,7 +9,7 @@
 | Projeto | CeliLac (frontend) |
 | Repositório | `evertonfoz/dsc-tests` (raiz do git: `dsc-tests/`). Este projeto: pasta `celilac-frontend/` |
 | Branch principal | `main` |
-| GitHub Project | #7 — "CeliLac — UC17 Autenticar usuário" (usuário `evertonfoz`) |
+| GitHub Project | um por caso de uso, do usuário `evertonfoz`: #7 — "CeliLac — UC17 Autenticar usuário" e #8 — "CeliLac — UC18 Entrar com e-mail e senha" |
 | Estados do GitHub Project | `Backlog`, `Ready`, `In Progress`, `In Review`, `Done` (campo `Status`) |
 | Perfil de stack base | `method/perfis/react-vite.md` |
 
@@ -35,7 +35,7 @@ Política de versões: `docs/adr/ADR-002-versoes-atuais-e-react-router.md` (inst
 | Testes rápidos | `pnpm test` |
 | Testes de integração / E2E | não se aplica nesta entrega |
 | Subir ambiente (desenvolvimento) | `pnpm dev` |
-| Validar estado do UC | `method/scripts/check-state.sh docs/uc/uc17/state.yaml` |
+| Validar estado do UC | UC17: `method/scripts/check-state.sh docs/uc/uc17/state.yaml`. UC18, com o estado no backend: `method/scripts/check-state.sh ../celilac-backend/docs/uc/uc18/state.yaml`. O `scripts/verify.sh` confere só os estados desta pasta |
 | Validar links dos documentos | `node method/scripts/check-links.mjs method docs project-profile.md prompts README.md` |
 | Verificação local | `scripts/verify.sh` (com `--remote`, confere o estado no GitHub) |
 | Rotas e envio com campos vazios no navegador | com `pnpm dev` no ar, sem precisar da API: `node scripts/verificar-navegador.mjs http://localhost:5173` (exige o Google Chrome; caminho padrão do macOS ou variável `CHROME_PATH`; use a porta que o `pnpm dev` mostrar) |
@@ -57,7 +57,7 @@ Sem contêiner, banco ou volume nesta entrega.
 - `.env` não é versionado.
 
 ## 7. Convenções
-- Branch: `feature/uc17-<resumo>` (fatias) e `docs/uc17-fase-<letra>-<resumo>` (fases sem fatia).
+- Branch: `feature/uc<NN>-<resumo>` (fatias) e `docs/uc<NN>-<resumo>` (documentos; no UC17, as fases sem fatia usam `docs/uc17-fase-<letra>-<resumo>`). Outras mudanças, como no UC18: `fix/<issue>-<resumo>`, `chore/uc<NN>-<resumo>` e `refactor/uc<NN>-<resumo>`.
 - Commit: `<tipo>(<escopo>): <resumo> (refs #N)`, com o número real da issue.
 - PR: título com UC e fatia; descrição com issue, critérios cobertos e evidência.
 
